@@ -1,0 +1,31 @@
+# 
+__pycache__/
+Binaries/
+Build/
+DerivedDataCache/
+Intermediate/
+Saved/
+.vs/
+.vscode/
+.idea/ # For JetBrains Rider users
+*.user
+Libraries/libs/ServerCore
+Libraries/libs/Common
+# Visual Studio
+.vs/
+x64/
+x86/
+Debug/
+Release/
+*.pch
+*.ipch
+*.obj
+*.pdb
+*.ilk
+*.idb
+*.iobj
+*.ipdb
+*.tlog
+*.lastbuildstate
+*.log
+*.user

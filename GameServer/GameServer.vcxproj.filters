@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="0_Main">
+      <UniqueIdentifier>{34193927-9cc3-4bd4-a789-51945ac500d5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="99_Utils">
+      <UniqueIdentifier>{980c140d-b4ab-4950-a320-5743023a6a7b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="1_Private">
+      <UniqueIdentifier>{858066d0-3f4c-446f-aa72-93d28ba1092d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="2_Protocol">
+      <UniqueIdentifier>{1271c4a1-1e46-49ea-8ed6-0909e3fada9b}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="GameServer.cpp">
+      <Filter>0_Main</Filter>
+    </ClCompile>
+    <ClCompile Include="pch.cpp">
+      <Filter>1_Private</Filter>
+    </ClCompile>
+    <ClCompile Include="GameSession.cpp">
+      <Filter>0_Main</Filter>
+    </ClCompile>
+    <ClCompile Include="GameSessionManager.cpp">
+      <Filter>0_Main</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="pch.h">
+      <Filter>1_Private</Filter>
+    </ClInclude>
+    <ClInclude Include="GameSession.h">
+      <Filter>0_Main</Filter>
+    </ClInclude>
+    <ClInclude Include="GameSessionManager.h">
+      <Filter>0_Main</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>

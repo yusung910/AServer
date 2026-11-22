@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="0_Main">
+      <UniqueIdentifier>{fa5df37a-7bb3-4dc7-aeb2-0bf3d4d3ff0a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="99_Utils">
+      <UniqueIdentifier>{88fa6288-82e4-4c73-a5dd-0a35dab0e5b5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="1_Private">
+      <UniqueIdentifier>{9c1fc2e2-808b-4a12-90f3-15e1bf2f7eee}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="2_Protocol">
+      <UniqueIdentifier>{214f851f-a458-44b8-96a7-47e2f1695e7f}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="DummyClient.cpp">
+      <Filter>0_Main</Filter>
+    </ClCompile>
+    <ClCompile Include="pch.cpp">
+      <Filter>1_Private</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="pch.h">
+      <Filter>1_Private</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>

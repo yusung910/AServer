@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="0_Private">
+      <UniqueIdentifier>{cb976e7f-f4ad-4848-9af5-29709b40642f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="1_Generated">
+      <UniqueIdentifier>{62364d20-43f9-4711-b74c-9cc86db741ec}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="2_Proto">
+      <UniqueIdentifier>{a428c275-0c1c-45c1-8255-0972fe72144c}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Struct.proto">
+      <Filter>2_Proto</Filter>
+    </None>
+    <None Include="Enum.proto">
+      <Filter>2_Proto</Filter>
+    </None>
+    <None Include="Protocol.proto">
+      <Filter>2_Proto</Filter>
+    </None>
+  </ItemGroup>
+</Project>

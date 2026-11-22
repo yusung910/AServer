@@ -1,0 +1,192 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="1_Private">
+      <UniqueIdentifier>{f9c383c4-9309-40a3-b30a-76b6de0c0dd0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="2_Define">
+      <UniqueIdentifier>{39fdbdae-1cd9-41cc-86d6-d5d348404751}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="0_Main">
+      <UniqueIdentifier>{0351ffe9-cd3c-43c0-b023-f143ae4899c6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="3_Macro">
+      <UniqueIdentifier>{5d1427d4-dfce-4227-9c06-df98cd4f5a6c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="4_Global">
+      <UniqueIdentifier>{caf6ce34-1c5f-415a-8d27-36d680910091}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="5_Thread">
+      <UniqueIdentifier>{c1abfb77-9b6a-409b-91cf-c6c9d678f82d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="6_Memory">
+      <UniqueIdentifier>{9f824f50-2c5d-438b-a934-006e344fa080}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="7_Network">
+      <UniqueIdentifier>{43e76a5d-5a17-43fc-96c5-a3cc20de923c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="99_Utils">
+      <UniqueIdentifier>{d19d06ea-3510-4d51-aae6-66c02402e869}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Types.h">
+      <Filter>2_Define</Filter>
+    </ClInclude>
+    <ClInclude Include="pch.h">
+      <Filter>1_Private</Filter>
+    </ClInclude>
+    <ClInclude Include="CorePCH.h">
+      <Filter>1_Private</Filter>
+    </ClInclude>
+    <ClInclude Include="CoreMacro.h">
+      <Filter>3_Macro</Filter>
+    </ClInclude>
+    <ClInclude Include="ThreadManager.h">
+      <Filter>5_Thread</Filter>
+    </ClInclude>
+    <ClInclude Include="CoreGlobal.h">
+      <Filter>4_Global</Filter>
+    </ClInclude>
+    <ClInclude Include="Lock.h">
+      <Filter>5_Thread</Filter>
+    </ClInclude>
+    <ClInclude Include="DeadLockProfiler.h">
+      <Filter>5_Thread</Filter>
+    </ClInclude>
+    <ClInclude Include="RefCounting.h">
+      <Filter>6_Memory</Filter>
+    </ClInclude>
+    <ClInclude Include="Allocator.h">
+      <Filter>6_Memory</Filter>
+    </ClInclude>
+    <ClInclude Include="Memory.h">
+      <Filter>6_Memory</Filter>
+    </ClInclude>
+    <ClInclude Include="Container.h">
+      <Filter>6_Memory</Filter>
+    </ClInclude>
+    <ClInclude Include="MemoryPool.h">
+      <Filter>6_Memory</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjectPool.h">
+      <Filter>6_Memory</Filter>
+    </ClInclude>
+    <ClInclude Include="TypeCast.h">
+      <Filter>6_Memory</Filter>
+    </ClInclude>
+    <ClInclude Include="SocketUtils.h">
+      <Filter>7_Network</Filter>
+    </ClInclude>
+    <ClInclude Include="NetworkAddress.h">
+      <Filter>7_Network</Filter>
+    </ClInclude>
+    <ClInclude Include="IOCPCore.h">
+      <Filter>7_Network</Filter>
+    </ClInclude>
+    <ClInclude Include="IOCPEvent.h">
+      <Filter>7_Network</Filter>
+    </ClInclude>
+    <ClInclude Include="Listener.h">
+      <Filter>7_Network</Filter>
+    </ClInclude>
+    <ClInclude Include="Session.h">
+      <Filter>7_Network</Filter>
+    </ClInclude>
+    <ClInclude Include="Service.h">
+      <Filter>7_Network</Filter>
+    </ClInclude>
+    <ClInclude Include="RecvBuffer.h">
+      <Filter>7_Network</Filter>
+    </ClInclude>
+    <ClInclude Include="SendBuffer.h">
+      <Filter>7_Network</Filter>
+    </ClInclude>
+    <ClInclude Include="CoreTLS.h">
+      <Filter>5_Thread</Filter>
+    </ClInclude>
+    <ClInclude Include="BufferWriter.h">
+      <Filter>99_Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="BufferReader.h">
+      <Filter>99_Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="PacketHandler.h">
+      <Filter>7_Network</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="CorePCH.cpp">
+      <Filter>1_Private</Filter>
+    </ClCompile>
+    <ClCompile Include="pch.cpp">
+      <Filter>1_Private</Filter>
+    </ClCompile>
+    <ClCompile Include="ThreadManager.cpp">
+      <Filter>5_Thread</Filter>
+    </ClCompile>
+    <ClCompile Include="CoreGlobal.cpp">
+      <Filter>4_Global</Filter>
+    </ClCompile>
+    <ClCompile Include="Lock.cpp">
+      <Filter>5_Thread</Filter>
+    </ClCompile>
+    <ClCompile Include="DeadLockProfiler.cpp">
+      <Filter>5_Thread</Filter>
+    </ClCompile>
+    <ClCompile Include="RefCounting.cpp">
+      <Filter>6_Memory</Filter>
+    </ClCompile>
+    <ClCompile Include="Allocator.cpp">
+      <Filter>6_Memory</Filter>
+    </ClCompile>
+    <ClCompile Include="Memory.cpp">
+      <Filter>6_Memory</Filter>
+    </ClCompile>
+    <ClCompile Include="MemoryPool.cpp">
+      <Filter>6_Memory</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjectPool.cpp">
+      <Filter>6_Memory</Filter>
+    </ClCompile>
+    <ClCompile Include="SocketUtils.cpp">
+      <Filter>7_Network</Filter>
+    </ClCompile>
+    <ClCompile Include="NetworkAddress.cpp">
+      <Filter>7_Network</Filter>
+    </ClCompile>
+    <ClCompile Include="IOCPCore.cpp">
+      <Filter>7_Network</Filter>
+    </ClCompile>
+    <ClCompile Include="IOCPEvent.cpp">
+      <Filter>7_Network</Filter>
+    </ClCompile>
+    <ClCompile Include="Listener.cpp">
+      <Filter>7_Network</Filter>
+    </ClCompile>
+    <ClCompile Include="Session.cpp">
+      <Filter>7_Network</Filter>
+    </ClCompile>
+    <ClCompile Include="Service.cpp">
+      <Filter>7_Network</Filter>
+    </ClCompile>
+    <ClCompile Include="RecvBuffer.cpp">
+      <Filter>7_Network</Filter>
+    </ClCompile>
+    <ClCompile Include="SendBuffer.cpp">
+      <Filter>7_Network</Filter>
+    </ClCompile>
+    <ClCompile Include="CoreTLS.cpp">
+      <Filter>5_Thread</Filter>
+    </ClCompile>
+    <ClCompile Include="BufferReader.cpp">
+      <Filter>99_Utils</Filter>
+    </ClCompile>
+    <ClCompile Include="BufferWriter.cpp">
+      <Filter>99_Utils</Filter>
+    </ClCompile>
+    <ClCompile Include="PacketHandler.cpp">
+      <Filter>7_Network</Filter>
+    </ClCompile>
+  </ItemGroup>
+</Project>
