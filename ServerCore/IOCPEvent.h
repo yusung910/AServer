@@ -16,7 +16,7 @@ enum class EventType : uint8
 // IOCP Event
 //---------------------------------------------
 // IOCPEvent 클래스는 OVERLAPPED 클래스를 상속 받는다
-// 이때 IOCPEvent를 다시 상속 받아 ConnectEvent, AcceptEvent 클래스를 생성학 ㅔ되는데
+// 이때 IOCPEvent를 다시 상속 받아 ConnectEvent, AcceptEvent 클래스를 생성하게되는데
 // virtual 함수를 사용해서는 안된다
 // 이유는 vtable(가상 함수 테이블) 생성으로 인해
 // 클래스 포인터 주소 맨 첫자리가 OVERLAPPED를 가리켜야 하는데
