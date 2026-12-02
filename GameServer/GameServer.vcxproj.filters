@@ -10,8 +10,20 @@
     <Filter Include="1_Private">
       <UniqueIdentifier>{858066d0-3f4c-446f-aa72-93d28ba1092d}</UniqueIdentifier>
     </Filter>
-    <Filter Include="2_Protocol">
+    <Filter Include="2_PacketHandler">
       <UniqueIdentifier>{1271c4a1-1e46-49ea-8ed6-0909e3fada9b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="3_Session">
+      <UniqueIdentifier>{82a81298-f746-45a4-a462-b17deeda6404}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="4_Entity">
+      <UniqueIdentifier>{ac9273dc-5a24-4e00-a833-6882d2532813}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="4_Entity\0_PC">
+      <UniqueIdentifier>{e884331b-d6fa-4460-b3f4-0d422d04164f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="5_Contents">
+      <UniqueIdentifier>{03799611-58fd-458d-885a-54ea1d3a2ba8}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -21,22 +33,40 @@
     <ClCompile Include="pch.cpp">
       <Filter>1_Private</Filter>
     </ClCompile>
-    <ClCompile Include="GameSession.cpp">
-      <Filter>0_Main</Filter>
+    <ClCompile Include="ClientPacketHandler.cpp">
+      <Filter>2_PacketHandler</Filter>
     </ClCompile>
-    <ClCompile Include="GameSessionManager.cpp">
-      <Filter>0_Main</Filter>
+    <ClCompile Include="PC.cpp">
+      <Filter>4_Entity\0_PC</Filter>
+    </ClCompile>
+    <ClCompile Include="PlayerSession.cpp">
+      <Filter>3_Session</Filter>
+    </ClCompile>
+    <ClCompile Include="PlayerSessionManager.cpp">
+      <Filter>3_Session</Filter>
+    </ClCompile>
+    <ClCompile Include="Lobby.cpp">
+      <Filter>5_Contents</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h">
       <Filter>1_Private</Filter>
     </ClInclude>
-    <ClInclude Include="GameSession.h">
-      <Filter>0_Main</Filter>
+    <ClInclude Include="ClientPacketHandler.h">
+      <Filter>2_PacketHandler</Filter>
     </ClInclude>
-    <ClInclude Include="GameSessionManager.h">
-      <Filter>0_Main</Filter>
+    <ClInclude Include="PC.h">
+      <Filter>4_Entity\0_PC</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayerSessionManager.h">
+      <Filter>3_Session</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayerSession.h">
+      <Filter>3_Session</Filter>
+    </ClInclude>
+    <ClInclude Include="Lobby.h">
+      <Filter>5_Contents</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

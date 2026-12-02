@@ -26,15 +26,15 @@ class Lock
     };
 
 public:
-    void WriteLock(const char* name);
-    void WriteUnlock(const char* name);
+    void WriteLock(const char* szName);
+    void WriteUnlock(const char* szName);
 
-    void ReadLock(const char* name);
-    void ReadUnlock(const char* name);
+    void ReadLock(const char* szName);
+    void ReadUnlock(const char* szName);
 
 private:
-    Atomic<uint32> _lockFlag = EMPTY_FLAG;
-    uint16 _writeCount = 0;
+    Atomic<uint32> m_iLockFlag = EMPTY_FLAG;
+    uint16 m_iWriteCount = 0;
 
 };
 
@@ -45,20 +45,20 @@ private:
 class ReadLockGuard
 {
 public:
-    ReadLockGuard(Lock& lock, const char* name) : _lock(lock), _name(name){ _lock.ReadLock(name); }
-    ~ReadLockGuard() { _lock.ReadUnlock(_name); }
+    ReadLockGuard(Lock& cTargetLock, const char* szName) : m_cLock(cTargetLock), m_szName(szName){ m_cLock.ReadLock(szName); }
+    ~ReadLockGuard() { m_cLock.ReadUnlock(m_szName); }
 private:
-    Lock& _lock;
-    const char* _name;
+    Lock& m_cLock;
+    const char* m_szName;
 };
 
 
 class WriteLockGuard
 {
 public:
-    WriteLockGuard(Lock& lock, const char* name) : _lock(lock), _name(name) { _lock.WriteLock(name); }
-    ~WriteLockGuard() { _lock.WriteUnlock(_name); }
+    WriteLockGuard(Lock& cTargetLock, const char* szName) : m_cLock(cTargetLock), m_szName(szName) { m_cLock.WriteLock(szName); }
+    ~WriteLockGuard() { m_cLock.WriteUnlock(m_szName); }
 private:
-    Lock& _lock;
-    const char* _name;
+    Lock& m_cLock;
+    const char* m_szName;
 };

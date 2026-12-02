@@ -4,90 +4,90 @@
 
 MemoryManager::MemoryManager()
 {
-    int32 size = 0;
-    int32 tableIdx = 0;
-    for (size = 32; size <= 1024; size += 32)
+    int32 iSize = 0;
+    int32 iTableIdx = 0;
+    for (iSize = 32; iSize <= 1024; iSize += 32)
     {
-        MemoryPool* pool = new MemoryPool(size);
-        _pools.push_back(pool);
-        while (tableIdx <= size)
+        MemoryPool* pPool = new MemoryPool(iSize);
+        m_vPools.push_back(pPool);
+        while (iTableIdx <= iSize)
         {
-            _poolTable[tableIdx] = pool;
-            tableIdx++;
+            m_arrPoolTable[iTableIdx] = pPool;
+            iTableIdx++;
         }
     }
 
-    for (; size <= 2048; size += 128)
+    for (; iSize <= 2048; iSize += 128)
     {
-        MemoryPool* pool = new MemoryPool(size);
-        _pools.push_back(pool);
-        while (tableIdx <= size)
+        MemoryPool* pPool = new MemoryPool(iSize);
+        m_vPools.push_back(pPool);
+        while (iTableIdx <= iSize)
         {
-            _poolTable[tableIdx] = pool;
-            tableIdx++;
+            m_arrPoolTable[iTableIdx] = pPool;
+            iTableIdx++;
         }
     }
 
-    for (; size <= 2048; size += 256)
+    for (; iSize <= 2048; iSize += 256)
     {
-        MemoryPool* pool = new MemoryPool(size);
-        _pools.push_back(pool);
-        while (tableIdx <= size)
+        MemoryPool* pPool = new MemoryPool(iSize);
+        m_vPools.push_back(pPool);
+        while (iTableIdx <= iSize)
         {
-            _poolTable[tableIdx] = pool;
-            tableIdx++;
+            m_arrPoolTable[iTableIdx] = pPool;
+            iTableIdx++;
         }
     }
 }
 
 MemoryManager::~MemoryManager()
 {
-    for (MemoryPool* pool : _pools)
+    for (MemoryPool* pPool : m_vPools)
     {
-        delete pool;
+        delete pPool;
     }
 
-    _pools.clear();
+    m_vPools.clear();
 }
 
-void* MemoryManager::Allocate(int32 size)
+void* MemoryManager::Allocate(int32 iSize)
 {
-    MemoryHeader* header = nullptr;
-    const int32 allocSize = size + sizeof(MemoryHeader);
+    MemoryHeader* pcHeader = nullptr;
+    const int32 iAllocSize = iSize + sizeof(MemoryHeader);
 
 #ifdef _STOMP
-    header = reinterpret_cast<MemoryHeader*>(StompAllocator::Alloc(allocSize));
+    pcHeader = reinterpret_cast<MemoryHeader*>(StompAllocator::Alloc(iAllocSize));
 #else
-    if (allocSize > MAX_ALLOC_SIZE)
+    if (iAllocSize > MAX_ALLOC_SIZE)
     {
         // 메모리 풀링 최대 크기 벗어나면 일반 크기로 할당
-        header = reinterpret_cast<MemoryHeader*>(::_aligned_malloc(allocSize, SLIST_ALIGNMENT));
+        pcHeader = reinterpret_cast<MemoryHeader*>(::_aligned_malloc(iAllocSize, SLIST_ALIGNMENT));
     }
     else
     {
-        header = _poolTable[allocSize]->Pop();
+        pcHeader = m_arrPoolTable[iAllocSize]->Pop();
     }
 #endif
-    return MemoryHeader::AttachHeader(header, allocSize);
+    return MemoryHeader::AttachHeader(pcHeader, iAllocSize);
 }
 
-void MemoryManager::Release(void* ptr)
+void MemoryManager::Release(void* pPtr)
 {
-    MemoryHeader* header = MemoryHeader::DetachHeader(ptr);
-    const int32 allocSize = header->allocSize;
+    MemoryHeader* pcHeader = MemoryHeader::DetachHeader(pPtr);
+    const int32 iAllocSize = pcHeader->m_iAllocSize;
 
-    ASSERT_CRASH(allocSize > 0);
+    ASSERT_CRASH(iAllocSize > 0);
 
 #ifdef _STOMP
-    StompAllocator::Release(ptr);
+    StompAllocator::Release(pPtr);
 #else
-    if (allocSize > MAX_ALLOC_SIZE)
+    if (iAllocSize > MAX_ALLOC_SIZE)
     {
-        _aligned_free(header);
+        _aligned_free(pcHeader);
     }
     else
     {
-        _poolTable[allocSize]->Push(header);
+        m_arrPoolTable[iAllocSize]->Push(pcHeader);
     }
 #endif
 

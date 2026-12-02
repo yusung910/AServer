@@ -14,7 +14,11 @@
     <File Path=".gitignore" />
   </Folder>
   <Project Path="Common/Common.vcxproj" Id="bab79d46-fa1f-4574-be9f-d28275133ceb" />
-  <Project Path="DummyClient/DummyClient.vcxproj" Id="0e6f94b9-4304-4944-b2b9-b9ee33403583" />
-  <Project Path="GameServer/GameServer.vcxproj" Id="34658bff-c941-492b-a247-33f53702b9cc" />
+  <Project Path="DummyClient/DummyClient.vcxproj" Id="0e6f94b9-4304-4944-b2b9-b9ee33403583">
+    <BuildDependency Project="Common/Common.vcxproj" />
+  </Project>
+  <Project Path="GameServer/GameServer.vcxproj" Id="34658bff-c941-492b-a247-33f53702b9cc">
+    <BuildDependency Project="Common/Common.vcxproj" />
+  </Project>
   <Project Path="ServerCore/ServerCore.vcxproj" Id="6af1815f-9cd0-4251-998b-8f93eff6724f" />
 </Solution>

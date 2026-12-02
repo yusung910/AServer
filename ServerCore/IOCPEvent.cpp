@@ -1,7 +1,7 @@
 #include "pch.h"
 #include "IOCPEvent.h"
 
-IOCPEvent::IOCPEvent(EventType t) : eventType(t)
+IOCPEvent::IOCPEvent(EventType eType) : m_eEventType(eType)
 {
     Init();
 }

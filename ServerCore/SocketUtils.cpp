@@ -4,21 +4,21 @@
 //----------------------------------------------------------
 // SoketUtils
 //----------------------------------------------------------
-LPFN_CONNECTEX SocketUtils::ConnectEx = nullptr;
-LPFN_DISCONNECTEX SocketUtils::DisconnectEx = nullptr;
-LPFN_ACCEPTEX SocketUtils::AcceptEx = nullptr;
+LPFN_CONNECTEX SocketUtils::s_fnConnectEx = nullptr;
+LPFN_DISCONNECTEX SocketUtils::s_fnDisconnectEx = nullptr;
+LPFN_ACCEPTEX SocketUtils::s_fnAcceptEx = nullptr;
 
 void SocketUtils::Init()
 {
-    WSADATA wsaData;
-    ASSERT_CRASH(::WSAStartup(MAKEWORD(2, 2), OUT & wsaData) == 0);
+    WSADATA cWsaData;
+    ASSERT_CRASH(::WSAStartup(MAKEWORD(2, 2), OUT & cWsaData) == 0);
 
     // 런타임에 주소 얻어오는 API
-    SOCKET dummySocket = CreateSocket();
-    ASSERT_CRASH(BindWindowsFunction(dummySocket, WSAID_CONNECTEX, reinterpret_cast<LPVOID*>(&ConnectEx)));
-    ASSERT_CRASH(BindWindowsFunction(dummySocket, WSAID_DISCONNECTEX, reinterpret_cast<LPVOID*>(&DisconnectEx)));
-    ASSERT_CRASH(BindWindowsFunction(dummySocket, WSAID_ACCEPTEX, reinterpret_cast<LPVOID*>(&AcceptEx)));
-    Close(dummySocket);
+    SOCKET hDummySocket = CreateSocket();
+    ASSERT_CRASH(BindWindowsFunction(hDummySocket, WSAID_CONNECTEX, reinterpret_cast<LPVOID*>(&s_fnConnectEx)));
+    ASSERT_CRASH(BindWindowsFunction(hDummySocket, WSAID_DISCONNECTEX, reinterpret_cast<LPVOID*>(&s_fnDisconnectEx)));
+    ASSERT_CRASH(BindWindowsFunction(hDummySocket, WSAID_ACCEPTEX, reinterpret_cast<LPVOID*>(&s_fnAcceptEx)));
+    Close(hDummySocket);
 }
 
 void SocketUtils::Clear()
@@ -26,14 +26,14 @@ void SocketUtils::Clear()
     ::WSACleanup();
 }
 
-bool SocketUtils::BindWindowsFunction(SOCKET socket, GUID guid, LPVOID* fn)
+bool SocketUtils::BindWindowsFunction(SOCKET hSocket, GUID cGuid, LPVOID* pFn)
 {
-    DWORD bytes = 0;
+    DWORD iBytes = 0;
 
     //ConnectEX, DisconnectEx, AcceptEx의 포인터 주소를 반환하는 함수
     //자
 
-    return SOCKET_ERROR != ::WSAIoctl(socket, SIO_GET_EXTENSION_FUNCTION_POINTER, &guid, sizeof(guid), fn, sizeof(*fn), OUT & bytes, NULL, NULL);
+    return SOCKET_ERROR != ::WSAIoctl(hSocket, SIO_GET_EXTENSION_FUNCTION_POINTER, &cGuid, sizeof(cGuid), pFn, sizeof(*pFn), OUT & iBytes, NULL, NULL);
 }
 
 SOCKET SocketUtils::CreateSocket()
@@ -41,65 +41,65 @@ SOCKET SocketUtils::CreateSocket()
     return ::WSASocket(AF_INET, SOCK_STREAM, IPPROTO_TCP, NULL, 0, WSA_FLAG_OVERLAPPED);
 }
 
-bool SocketUtils::SetLinger(SOCKET socket, uint16 onoff, uint16 linger)
+bool SocketUtils::SetLinger(SOCKET hSocket, uint16 iOnoff, uint16 iLinger)
 {
-    LINGER option;
-    option.l_onoff = onoff;
-    option.l_linger = linger;
-    return SetSocketOption(socket, SOL_SOCKET, SO_LINGER, option);
+    LINGER cOption;
+    cOption.l_onoff = iOnoff;
+    cOption.l_linger = iLinger;
+    return SetSocketOption(hSocket, SOL_SOCKET, SO_LINGER, cOption);
 }
 
-bool SocketUtils::SetReuseAddress(SOCKET socket, bool flag)
+bool SocketUtils::SetReuseAddress(SOCKET hSocket, bool bFlag)
 {
-    return SetSocketOption(socket, SOL_SOCKET, SO_REUSEADDR, flag);
+    return SetSocketOption(hSocket, SOL_SOCKET, SO_REUSEADDR, bFlag);
 }
 
-bool SocketUtils::SetRecvBufferSize(SOCKET socket, int32 size)
+bool SocketUtils::SetRecvBufferSize(SOCKET hSocket, int32 iSize)
 {
-    return SetSocketOption(socket, SOL_SOCKET, SO_RCVBUF, size);
+    return SetSocketOption(hSocket, SOL_SOCKET, SO_RCVBUF, iSize);
 }
 
-bool SocketUtils::SetSendBufferSize(SOCKET socket, int32 size)
+bool SocketUtils::SetSendBufferSize(SOCKET hSocket, int32 iSize)
 {
-    return SetSocketOption(socket, SOL_SOCKET, SO_SNDBUF, size);
+    return SetSocketOption(hSocket, SOL_SOCKET, SO_SNDBUF, iSize);
 }
 
-bool SocketUtils::SetTcpNoDelay(SOCKET socket, bool flag)
+bool SocketUtils::SetTcpNoDelay(SOCKET hSocket, bool bFlag)
 {
-    return SetSocketOption(socket, SOL_SOCKET, TCP_NODELAY, flag);
+    return SetSocketOption(hSocket, SOL_SOCKET, TCP_NODELAY, bFlag);
 }
 
 //ListenSocket의 특성을 ClientSocket에 그대로 적용
-bool SocketUtils::SetUpdateAcceptSocket(SOCKET socket, SOCKET listenSocket)
+bool SocketUtils::SetUpdateAcceptSocket(SOCKET hSocket, SOCKET hListenSocket)
 {
-    return SetSocketOption(socket, SOL_SOCKET, SO_UPDATE_ACCEPT_CONTEXT, listenSocket);
+    return SetSocketOption(hSocket, SOL_SOCKET, SO_UPDATE_ACCEPT_CONTEXT, hListenSocket);
 }
 
-bool SocketUtils::Bind(SOCKET socket, NetworkAddress netAddr)
+bool SocketUtils::Bind(SOCKET hSocket, NetworkAddress cNetAddr)
 {
-    return SOCKET_ERROR != ::bind(socket, reinterpret_cast<const SOCKADDR*>(&netAddr.GetSockAddr()), sizeof(SOCKADDR_IN));
+    return SOCKET_ERROR != ::bind(hSocket, reinterpret_cast<const SOCKADDR*>(&cNetAddr.GetSockAddr()), sizeof(SOCKADDR_IN));
 }
 
-bool SocketUtils::BindAnyAddress(SOCKET socket, uint16 port)
+bool SocketUtils::BindAnyAddress(SOCKET hSocket, uint16 iPort)
 {
-    SOCKADDR_IN myAddr;
-    myAddr.sin_family = AF_INET;
-    myAddr.sin_addr.s_addr = ::htonl(INADDR_ANY);
-    myAddr.sin_port = ::htons(port);
+    SOCKADDR_IN cMyAddr;
+    cMyAddr.sin_family = AF_INET;
+    cMyAddr.sin_addr.s_addr = ::htonl(INADDR_ANY);
+    cMyAddr.sin_port = ::htons(iPort);
 
 
-    return SOCKET_ERROR != ::bind(socket, reinterpret_cast<const SOCKADDR*>(&myAddr), sizeof(myAddr));
+    return SOCKET_ERROR != ::bind(hSocket, reinterpret_cast<const SOCKADDR*>(&cMyAddr), sizeof(cMyAddr));
 }
 
-bool SocketUtils::Listen(SOCKET socket, int32 backlog)
+bool SocketUtils::Listen(SOCKET hSocket, int32 iBacklog)
 {
-    return SOCKET_ERROR != ::listen(socket, backlog);
+    return SOCKET_ERROR != ::listen(hSocket, iBacklog);
 }
 
-void SocketUtils::Close(SOCKET& socket)
+void SocketUtils::Close(SOCKET& hSocket)
 {
-    if(socket != INVALID_SOCKET)
-        ::closesocket(socket);
-    socket = INVALID_SOCKET;
+    if(hSocket != INVALID_SOCKET)
+        ::closesocket(hSocket);
+    hSocket = INVALID_SOCKET;
 }
 

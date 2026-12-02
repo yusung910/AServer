@@ -28,6 +28,9 @@
     <Filter Include="99_Utils">
       <UniqueIdentifier>{d19d06ea-3510-4d51-aae6-66c02402e869}</UniqueIdentifier>
     </Filter>
+    <Filter Include="8_Task">
+      <UniqueIdentifier>{41c1db89-346f-4fea-9891-5e662de564a0}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Types.h">
@@ -114,6 +117,21 @@
     <ClInclude Include="PacketHandler.h">
       <Filter>7_Network</Filter>
     </ClInclude>
+    <ClInclude Include="Task.h">
+      <Filter>8_Task</Filter>
+    </ClInclude>
+    <ClInclude Include="TaskQueue.h">
+      <Filter>8_Task</Filter>
+    </ClInclude>
+    <ClInclude Include="LockQueue.h">
+      <Filter>99_Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="GlobalTaskQueue.h">
+      <Filter>8_Task</Filter>
+    </ClInclude>
+    <ClInclude Include="TaskTimer.h">
+      <Filter>8_Task</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="CorePCH.cpp">
@@ -187,6 +205,21 @@
     </ClCompile>
     <ClCompile Include="PacketHandler.cpp">
       <Filter>7_Network</Filter>
+    </ClCompile>
+    <ClCompile Include="Task.cpp">
+      <Filter>8_Task</Filter>
+    </ClCompile>
+    <ClCompile Include="TaskQueue.cpp">
+      <Filter>8_Task</Filter>
+    </ClCompile>
+    <ClCompile Include="LockQueue.cpp">
+      <Filter>99_Utils</Filter>
+    </ClCompile>
+    <ClCompile Include="GlobalTaskQueue.cpp">
+      <Filter>8_Task</Filter>
+    </ClCompile>
+    <ClCompile Include="TaskTimer.cpp">
+      <Filter>8_Task</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

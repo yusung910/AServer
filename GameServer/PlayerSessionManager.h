@@ -1,17 +1,17 @@
 #pragma once
-class GameSession;
+class PlayerSession;
 
-using GameSessionRef = std::shared_ptr<GameSession>;
-class GameSessionManager
+using PlayerSessionRef = std::shared_ptr<PlayerSession>;
+class PlayerSessionManager
 {
 public:
-    void Add(GameSessionRef session);
-    void Remove(GameSessionRef session);
-    void Broadcast(SendBufferRef sendBuffer);
+    void Add(PlayerSessionRef pSession);
+    void Remove(PlayerSessionRef pSession);
+    void Broadcast(SendBufferRef pSendBuffer);
 private:
     USE_LOCK;
-    Set<GameSessionRef> _sessions;
+    Set<PlayerSessionRef> m_setSessions;
 };
 
 
-extern GameSessionManager GSessionManager;
+extern PlayerSessionManager g_cSessionManager;

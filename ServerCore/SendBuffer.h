@@ -10,21 +10,21 @@ class SendBufferChunk;
 class SendBuffer
 {
 public:
-    SendBuffer(SendBufferChunkRef owner, BYTE* buffer, uint32 allocSize);
+    SendBuffer(SendBufferChunkRef pOwner, BYTE* pBuffer, uint32 iAllocSize);
     ~SendBuffer();
 
-    BYTE* Buffer() { return _buffer; }
-    uint32 AllocSize() { return _allocSize; }
-    uint32 WriteSize() { return _writeSize; }
+    BYTE* Buffer() { return m_pBuffer; }
+    uint32 AllocSize() { return m_iAllocSize; }
+    uint32 WriteSize() { return m_iWriteSize; }
     
-    void Close(uint32 writeSize);
+    void Close(uint32 iWriteSize);
 private:
-    BYTE* _buffer;
-    uint32 _allocSize = 0;
+    BYTE* m_pBuffer;
+    uint32 m_iAllocSize = 0;
     //버퍼를 사용하는 크기
-    uint32 _writeSize = 0;
+    uint32 m_iWriteSize = 0;
 
-    SendBufferChunkRef _owner;
+    SendBufferChunkRef m_pOwner;
     
 };
 
@@ -44,17 +44,17 @@ public:
     ~SendBufferChunk();
 
     void Reset();
-    SendBufferRef Open(uint32 allocSize);
-    void Close(uint32 writeSize);
+    SendBufferRef Open(uint32 iAllocSize);
+    void Close(uint32 iWriteSize);
 
-    bool IsOpen() { return _open; }
-    BYTE* Buffer() { return &_buffer[_usedSize]; }
-    uint32 FreeSize() { return static_cast<uint32>(_buffer.size() - _usedSize); }
+    bool IsOpen() { return m_bOpen; }
+    BYTE* Buffer() { return &m_arrBuffer[m_iUsedSize]; }
+    uint32 FreeSize() { return static_cast<uint32>(m_arrBuffer.size() - m_iUsedSize); }
 
 private:
-    Array<BYTE, SEND_BUFFER_CHUNK_SIZE> _buffer = {};
-    bool _open = false;
-    uint32 _usedSize = 0;
+    Array<BYTE, SEND_BUFFER_CHUNK_SIZE> m_arrBuffer = {};
+    bool m_bOpen = false;
+    uint32 m_iUsedSize = 0;
 
 
 };
@@ -66,16 +66,16 @@ private:
 class SendBufferManager
 {
 public:
-    SendBufferRef Open(uint32 size);
+    SendBufferRef Open(uint32 iSize);
 
 private:
     SendBufferChunkRef Pop();
-    void Push(SendBufferChunkRef buffer);
+    void Push(SendBufferChunkRef pBuffer);
 
-    static void PushGlobal(SendBufferChunk* buffer);
+    static void PushGlobal(SendBufferChunk* pBuffer);
 
 private:
     USE_LOCK;
-    Vector<SendBufferChunkRef> _sendBufferChunk;
+    Vector<SendBufferChunkRef> m_vSendBufferChunk;
 
 };

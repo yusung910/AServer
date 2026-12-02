@@ -3,47 +3,56 @@
 #include "ThreadManager.h"
 #include "Service.h"
 #include "Session.h"
-#include "GameSession.h"
-#include "GameSessionManager.h"
+#include "PlayerSession.h"
+#include "PlayerSessionManager.h"
 #include "BufferWriter.h"
-#include "ServerPacketHandler.h"
+#include "ClientPacketHandler.h"
 #include <tchar.h>
+#include "Protocol.pb.h"
+#include "Task.h"
+#include "TaskQueue.h"
+#include "Lobby.h"
+enum
+{
+    WORKER_TICK = 64
+};
+
+void DoWorkerTask(ServerServiceRef& pService)
+{
+    while (true)
+    {
+        l_i64EndTickCount = ::GetTickCount64();
+        pService->GetIOCPCore()->Dispatch();
+
+        ThreadManager::DistributeReservedTasks();
+
+        ThreadManager::DoGlobalTaskQueue();
+    }
+}
 
 int main()
 {
-    ServerPacketHandler::Init();
+    ClientPacketHandler::Init();
 
-    ServerServiceRef service = MakeShared<ServerService>(
+    ServerServiceRef pService = MakeShared<ServerService>(
         NetworkAddress(L"127.0.0.1", 7878),
         MakeShared<IOCPCore>(),
-        MakeShared<GameSession>,
+        MakeShared<PlayerSession>,
         100
     );
 
-    ASSERT_CRASH(service->Start());
+    ASSERT_CRASH(pService->Start());
 
-    for (int32 i = 0; i < 5; i++)
+    for (int i = 0; i < 5; i++)
     {
-        GThreadManager->Launch([=]() {
+        g_pThreadManager->Launch([&pService]() {
             while (true)
             {
-                service->GetIOCPCore()->Dispatch();
-                //std::this_thread::sleep_for(std::chrono::milliseconds(1000));
+                DoWorkerTask(pService);
             }
-            });
+        });
     }
 
-    WCHAR sendData3[1000] = L"가나다라"; //UTF-16
-
-    while (true)
-    {
-        //SendBufferRef sendBuffer = ServerPacketHandler::MakeSendBuffer(pkt);
-
-        //GSessionManager.Broadcast(sendBuffer);
-
-        //std::this_thread::sleep_for(std::chrono::milliseconds(250));
-    }
-
-    GThreadManager->Join();
+    g_pThreadManager->Join();
     return 0;
 }

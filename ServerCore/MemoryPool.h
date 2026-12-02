@@ -10,22 +10,22 @@ DECLSPEC_ALIGN(SLIST_ALIGNMENT)
 struct MemoryHeader : public SLIST_ENTRY
 {
     // [MemoryHeader][Data]
-    MemoryHeader(int32 size) : allocSize(size) {}
+    MemoryHeader(int32 iSize) : m_iAllocSize(iSize) {}
 
-    static void* AttachHeader(MemoryHeader* header, int32 size)
+    static void* AttachHeader(MemoryHeader* pcHeader, int32 iSize)
     {
-        new(header)MemoryHeader(size);
-        return reinterpret_cast<void*>(++header);
+        new(pcHeader)MemoryHeader(iSize);
+        return reinterpret_cast<void*>(++pcHeader);
     }
 
-    static MemoryHeader* DetachHeader(void* ptr)
+    static MemoryHeader* DetachHeader(void* pPtr)
     {
-        MemoryHeader* header = reinterpret_cast<MemoryHeader*> (ptr) - 1;
+        MemoryHeader* pcHeader = reinterpret_cast<MemoryHeader*> (pPtr) - 1;
 
-        return header;
+        return pcHeader;
     }
 
-    int32 allocSize;
+    int32 m_iAllocSize;
 
 
 };
@@ -36,19 +36,19 @@ struct MemoryHeader : public SLIST_ENTRY
 class MemoryPool
 {
 public:
-    MemoryPool(int32 allocSize);
+    MemoryPool(int32 iAllocSize);
     ~MemoryPool();
 
-    void Push(MemoryHeader* ptr);
+    void Push(MemoryHeader* pcPtr);
     MemoryHeader* Pop();
 private:
-    SLIST_HEADER _header;
+    SLIST_HEADER m_cHeader;
 
-    int32 _allocSize = 0;
-    std::atomic<int32> _useCount = 0;
-    std::atomic<int32> _reserveCount = 0;
+    int32 m_iAllocSize = 0;
+    std::atomic<int32> m_iUseCount = 0;
+    std::atomic<int32> m_iReserveCount = 0;
 
     USE_LOCK;
-    std::queue<MemoryHeader*> _queue;
+    std::queue<MemoryHeader*> m_qQueue;
 };
 

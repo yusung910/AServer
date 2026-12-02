@@ -18,14 +18,14 @@
 // (*플랫버퍼 IDL을 이용하지 않더라도 같은 규칙임)
 // 
 // 2. Suffix
-// REQ				- 요청
-// ACK				- 요청에 의한 응답 (Request 패킷은 반드시 Response가 있다)
+// Req				- 요청
+// Ack				- 요청에 의한 응답 (Request 패킷은 반드시 Response가 있다)
 // NTF				- 알림
 //
 // 3. Message는 접두사 Prefix룰을 따른다.
 //
 // *Example
-// table SCAuthACK		<-- 접두사 Client -> Server, 접미사 Response로 요청에 의한 응답임
+// table SCAuthAck		<-- 접두사 Client -> Server, 접미사 Response로 요청에 의한 응답임
 // {
 //   HeroInfoList:[MHeroInfo];
 //   HeroSlotCount:int;
@@ -47,18 +47,51 @@ import "Enum.proto";
 import "Struct.proto";
 
 
-message SCHostHelloACK
+message CSHostHelloReq
 {
-    uint64 id = 1;
-    uint32 hp = 2;
-    uint32 attack = 3;
-    repeated BuffData buffs = 4;
+	bool isConnected = 1;
 }
 
-message CSHostHelloREQ
+message SCHostHelloAck
 {
-    uint64 id = 1;
-    uint32 hp = 2;
-    uint32 attack = 3;
-    repeated BuffData buffs = 4;
+    bool isConnected = 1;
+}
+
+
+message CSLoginReq
+{
+	string account = 1;
+	string password = 2;
+}
+
+message SCLoginAck
+{
+	bool isSuccess = 1;
+	string message = 2;
+	repeated PlayerInfo playerInfo = 3;
+}
+
+message CSEnterGameReq
+{
+	uint64 playerId = 1;
+}
+
+message SCEnterGameAck
+{
+	bool isSuccess = 1;
+	string message = 2;
+	repeated PlayerInfo playerInfo = 3;
+}
+
+message CSChatReq
+{
+	uint64 playerId = 1;
+	string message = 2;
+}
+
+message SCChatAck
+{
+	bool isSuccess = 1;
+	string message = 2;
+	PlayerInfo playerInfo = 3;
 }

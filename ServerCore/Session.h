@@ -24,27 +24,27 @@ public:
 
 public:
     //외부에서 사용할 함수들
-    void Send(SendBufferRef buffer);
+    void Send(SendBufferRef pBuffer);
 
     //서버간 연결해야할 필요가 생길 수 있음
     bool Connect();
 
-    void Disconnect(const WCHAR* cause);
-    std::shared_ptr<Service> GetService() { return _service.lock(); }
-    void SetService(std::shared_ptr<Service> service) { _service = service; }
+    void Disconnect(const WCHAR* szCause);
+    std::shared_ptr<Service> GetService() { return m_pService.lock(); }
+    void SetService(std::shared_ptr<Service> pService) { m_pService = pService; }
 
 public:
     //세션 정보 관련
-    void SetNetworkAddress(NetworkAddress addr) { _netAddr = addr; }
-    NetworkAddress GetNetworkAddress() { return _netAddr; }
-    SOCKET GetSocket() { return _socket; }
-    bool IsConnected() { return _connected; }
+    void SetNetworkAddress(NetworkAddress cAddr) { m_cNetAddr = cAddr; }
+    NetworkAddress GetNetworkAddress() { return m_cNetAddr; }
+    SOCKET GetSocket() { return m_hSocket; }
+    bool IsConnected() { return m_bConnected; }
     SessionRef GetSessionRef() { return std::static_pointer_cast<Session>(shared_from_this()); }
 
 private:
     //interface
     virtual HANDLE GetHandle() override;
-    virtual void Dispatch(class IOCPEvent* iocpEvent, int32 numOfBytes = 0) override;
+    virtual void Dispatch(class IOCPEvent* pIocpEvent, int32 iNumOfBytes = 0) override;
 
 private:
     //전송관련
@@ -54,43 +54,43 @@ private:
     bool RegisterDisconnect();
 
     void ProcessConnect();
-    void ProcessRecv(int32 numOfBytes);
-    void ProcessSend(int32 numOfBytes);
+    void ProcessRecv(int32 iNumOfBytes);
+    void ProcessSend(int32 iNumOfBytes);
     void ProcessDisconnect();
 
-    void HandleError(int32 errorCode);
+    void HandleError(int32 iErrorCode);
 
 protected:
     // 컨텐츠 코드에서 오버로딩 함수
     virtual void OnConnected() {}
-    virtual int32 OnRecv(BYTE* buffer, int32 len) { return len; }
-    virtual void OnSend(int32 len) {}
+    virtual int32 OnRecv(BYTE* pBuffer, int32 iLen) { return iLen; }
+    virtual void OnSend(int32 iLen) {}
     virtual void OnDisconnected() {}
 
 private:
     //shared_ptr의 순환을 방지하기 위한 weak_ptr을 사용
-    std::weak_ptr<Service> _service;
+    std::weak_ptr<Service> m_pService;
 
-    SOCKET _socket = INVALID_SOCKET;
-    NetworkAddress _netAddr = {};
-    Atomic<bool> _connected = false;
+    SOCKET m_hSocket = INVALID_SOCKET;
+    NetworkAddress m_cNetAddr = {};
+    Atomic<bool> m_bConnected = false;
 
 private:
     USE_LOCK;
 
     // 수신 관련
-    RecvBuffer _recvBuffer;
+    RecvBuffer m_cRecvBuffer;
 
     // 송신 관련
-    Queue<SendBufferRef> _sendQueue;
-    Atomic<bool> _sendRegistered = false;
+    Queue<SendBufferRef> m_qSendQueue;
+    Atomic<bool> m_bSendRegistered = false;
 
 private:
     // IOCPEvent 재사용
-    ConnectEvent _connectEvent;
-    DisconnectEvent _disconnectEvent;
-    RecvEvent _recvEvent;
-    SendEvent _sendEvent;
+    ConnectEvent m_cConnectEvent;
+    DisconnectEvent m_cDisconnectEvent;
+    RecvEvent m_cRecvEvent;
+    SendEvent m_cSendEvent;
 };
 
 //----------------------------------------------------------
@@ -98,8 +98,8 @@ private:
 //----------------------------------------------------------
 struct PacketHeader
 {
-    uint16 size;
-    uint16 id; //프로토콜 ID, 패킷을 구분하기 위한 uniqueID
+    uint16 m_iSize;
+    uint16 m_iId; //프로토콜 ID, 패킷을 구분하기 위한 uniqueID
 };
 
 //[Size(2Byte)][ID(2Byte)][Data...]
@@ -113,6 +113,6 @@ public:
     PacketSessionRef GetPacketSessionRef() { return std::static_pointer_cast<PacketSession>(shared_from_this()); }
 
 protected:
-    virtual int32 OnRecv(BYTE* buffer, int32 len) sealed;
-    virtual void OnRecvPacket(BYTE* buffer, int32 len) abstract;
+    virtual int32 OnRecv(BYTE* pBuffer, int32 iLen) sealed;
+    virtual void OnRecvPacket(BYTE* pBuffer, int32 iLen) abstract;
 };

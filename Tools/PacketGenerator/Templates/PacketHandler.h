@@ -2,7 +2,7 @@
 #include "Protocol.pb.h"
 
 using PacketHandlerFunc = std::function<bool(PacketSessionRef&, BYTE*, int32)>;
-extern PacketHandlerFunc GPacketHandler[UINT16_MAX];
+extern PacketHandlerFunc g_arrPacketHandler[UINT16_MAX];
 
 enum MessageID : uint16
 {
@@ -11,9 +11,9 @@ enum MessageID : uint16
 {%- endfor %}
 };
 
-bool INVALID(PacketSessionRef& session, BYTE* buffer, int32 len);
+bool INVALID(PacketSessionRef& pSession, BYTE* pBuffer, int32 iLen);
 {%- for pkt in parser.recv_pkt%}
-bool {{pkt.name}}(PacketSessionRef& session, Protocol::{{pkt.name}}& pkt);
+bool Handle_{{pkt.name}}(PacketSessionRef& pSession, Protocol::{{pkt.name}}& cPkt);
 {%- endfor %}
 
 class {{output}}
@@ -23,48 +23,48 @@ public:
     {
         for (int32 i = 0; i < UINT16_MAX; i++)
         {
-            GPacketHandler[0] = INVALID;
+            g_arrPacketHandler[i] = INVALID;
         }
 
 {%- for pkt in parser.recv_pkt %}
-        GPacketHandler[MessageID::{{pkt.name}}] = [](PacketSessionRef& session, BYTE* buffer, int32 len){return HandlePacket<Protocol::{{pkt.name}}>({{pkt.name}}, session, buffer, len);};
+        g_arrPacketHandler[MessageID::{{pkt.name}}] = [](PacketSessionRef& pSession, BYTE* pBuffer, int32 iLen){return HandlePacket<Protocol::{{pkt.name}}>(Handle_{{pkt.name}}, pSession, pBuffer, iLen);};
 {%- endfor %}
     }
-    static bool HandlePacket(PacketSessionRef& session, BYTE* buffer, int32 len)
+    static bool HandlePacket(PacketSessionRef& pSession, BYTE* pBuffer, int32 iLen)
     {
-        PacketHeader* header = reinterpret_cast<PacketHeader*>(buffer);
-        return GPacketHandler[header->id](session, buffer, len);
+        PacketHeader* pcHeader = reinterpret_cast<PacketHeader*>(pBuffer);
+        return g_arrPacketHandler[pcHeader->m_iId](pSession, pBuffer, iLen);
     }
 
 {%- for pkt in parser.send_pkt%}
-    static SendBufferRef MakeSendBuffer(Protocol::{{pkt.name}}& pkt) { return MakeSendBuffer(pkt, MessageID::{{pkt.name}}); }
+    static SendBufferRef MakeSendBuffer(Protocol::{{pkt.name}}& cPkt) { return MakeSendBuffer(cPkt, MessageID::{{pkt.name}}); }
 {%- endfor%}
 
 private:
 
     template<typename PacketType, typename ProcessFunc>
-    static bool HandlePacket(ProcessFunc func, PacketSessionRef& session, BYTE* buffer, int32 len)
+    static bool HandlePacket(ProcessFunc fnFunc, PacketSessionRef& pSession, BYTE* pBuffer, int32 iLen)
     {
-        PacketType pkt;
-        if (pkt.ParseFromArray(&buffer[sizeof(PacketHeader)], len - sizeof(PacketHeader)) == false)
+        PacketType cPkt;
+        if (cPkt.ParseFromArray(&pBuffer[sizeof(PacketHeader)], iLen - sizeof(PacketHeader)) == false)
             return false;
-        return func(session, pkt);
+        return fnFunc(pSession, cPkt);
     }
 
     template<typename T>
-    static SendBufferRef MakeSendBuffer(T& pkt, uint16 pktID)
+    static SendBufferRef MakeSendBuffer(T& cPkt, uint16 iPktID)
     {
-        const uint16 dataSize = static_cast<uint16>(pkt.ByteSizeLong());
-        const uint16 packetSize = dataSize + sizeof(PacketHeader);
+        const uint16 iDataSize = static_cast<uint16>(cPkt.ByteSizeLong());
+        const uint16 iPacketSize = iDataSize + sizeof(PacketHeader);
 
-        SendBufferRef sendBuffer = GSendBufferManager->Open(packetSize);
-        PacketHeader* header = reinterpret_cast<PacketHeader*>(sendBuffer->Buffer());
-        header->size = packetSize;
-        header->id = pktID;
+        SendBufferRef pSendBuffer = g_pSendBufferManager->Open(iPacketSize);
+        PacketHeader* pcHeader = reinterpret_cast<PacketHeader*>(pSendBuffer->Buffer());
+        pcHeader->m_iSize = iPacketSize;
+        pcHeader->m_iId = iPktID;
 
-        ASSERT_CRASH(pkt.SerializeToArray(&header[1], dataSize));
+        ASSERT_CRASH(cPkt.SerializeToArray(&pcHeader[1], iDataSize));
 
-        sendBuffer->Close(packetSize);
-        return sendBuffer;
+        pSendBuffer->Close(iPacketSize);
+        return pSendBuffer;
     }
 };

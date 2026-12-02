@@ -5,8 +5,8 @@ BufferReader::BufferReader()
 {
 }
 
-BufferReader::BufferReader(BYTE* buffer, uint32 size, uint32 pos)
-    :_buffer(buffer), _size(size), _pos(pos)
+BufferReader::BufferReader(BYTE* pBuffer, uint32 iSize, uint32 iPos)
+    :m_pBuffer(pBuffer), m_iSize(iSize), m_iPos(iPos)
 {
 }
 
@@ -14,19 +14,19 @@ BufferReader::~BufferReader()
 {
 }
 
-bool BufferReader::Peek(void* dest, uint32 len)
+bool BufferReader::Peek(void* pDest, uint32 iLen)
 {
-    if (FreeSize() < len)
+    if (FreeSize() < iLen)
         return false;
-    ::memcpy(dest, &_buffer[_pos], len);
+    ::memcpy(pDest, &m_pBuffer[m_iPos], iLen);
     return true;
 }
 
-bool BufferReader::Read(void* dest, uint32 len)
+bool BufferReader::Read(void* pDest, uint32 iLen)
 {
-    if (Peek(dest, len) == false)
+    if (Peek(pDest, iLen) == false)
         return false;
 
-    _pos += len;
+    m_iPos += iLen;
     return true;
 }

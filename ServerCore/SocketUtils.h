@@ -8,33 +8,33 @@
 class SocketUtils
 {
 public:
-    static LPFN_CONNECTEX ConnectEx;
-    static LPFN_DISCONNECTEX DisconnectEx;
-    static LPFN_ACCEPTEX AcceptEx;
+    static LPFN_CONNECTEX s_fnConnectEx;
+    static LPFN_DISCONNECTEX s_fnDisconnectEx;
+    static LPFN_ACCEPTEX s_fnAcceptEx;
 
 public:
     static void Init();
     static void Clear();
 
-    static bool BindWindowsFunction(SOCKET socket, GUID guid, LPVOID* fn);
+    static bool BindWindowsFunction(SOCKET hSocket, GUID cGuid, LPVOID* pFn);
     static SOCKET CreateSocket();
 
-    static bool SetLinger(SOCKET socket, uint16 onoff, uint16 linger);
-    static bool SetReuseAddress(SOCKET socket, bool flag);
-    static bool SetRecvBufferSize(SOCKET socket, int32 size);
-    static bool SetSendBufferSize(SOCKET socket, int32 size);
-    static bool SetTcpNoDelay(SOCKET socket, bool flag);
-    static bool SetUpdateAcceptSocket(SOCKET socket, SOCKET listenSocket);
+    static bool SetLinger(SOCKET hSocket, uint16 iOnoff, uint16 iLinger);
+    static bool SetReuseAddress(SOCKET hSocket, bool bFlag);
+    static bool SetRecvBufferSize(SOCKET hSocket, int32 iSize);
+    static bool SetSendBufferSize(SOCKET hSocket, int32 iSize);
+    static bool SetTcpNoDelay(SOCKET hSocket, bool bFlag);
+    static bool SetUpdateAcceptSocket(SOCKET hSocket, SOCKET hListenSocket);
 
-    static bool Bind(SOCKET socket, NetworkAddress netAddr);
-    static bool BindAnyAddress(SOCKET socket, uint16 port);
-    static bool Listen(SOCKET socket, int32 backlog = SOMAXCONN);
-    static void Close(SOCKET& socket);
+    static bool Bind(SOCKET hSocket, NetworkAddress cNetAddr);
+    static bool BindAnyAddress(SOCKET hSocket, uint16 iPort);
+    static bool Listen(SOCKET hSocket, int32 iBacklog = SOMAXCONN);
+    static void Close(SOCKET& hSocket);
 
 };
 
 template<typename T>
-static inline bool SetSocketOption(SOCKET socket, int32 level, int32 optName, T optVal)
+static inline bool SetSocketOption(SOCKET hSocket, int32 iLevel, int32 iOptName, T OptVal)
 {
-    return SOCKET_ERROR != ::setsockopt(socket, level, optName, reinterpret_cast<char*>(&optVal), sizeof(optVal));
+    return SOCKET_ERROR != ::setsockopt(hSocket, iLevel, iOptName, reinterpret_cast<char*>(&OptVal), sizeof(OptVal));
 }

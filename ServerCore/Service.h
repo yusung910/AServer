@@ -19,38 +19,39 @@ using SessionFactory = std::function<SessionRef(void)>;
 class Service : public std::enable_shared_from_this<Service>
 {
 public:
-    Service(ServiceType type, NetworkAddress address, IOCPCoreRef core, SessionFactory factory, int32 maxSessionCount = 1);
+    Service(ServiceType eType, NetworkAddress cAddress, IOCPCoreRef pCore, SessionFactory fnFactory, int32 iMaxSessionCount = 1);
 
     virtual bool Start() abstract;
     virtual ~Service();
     virtual void CloseService();
 
-    bool CanStart() { return _sessionFactory != nullptr; };
-    void SetSessionFactory(SessionFactory func) { _sessionFactory = func; }
+    bool CanStart() { return m_fnSessionFactory != nullptr; };
+    void SetSessionFactory(SessionFactory fnFunc) { m_fnSessionFactory = fnFunc; }
 
+    void Broadcast(SendBufferRef pSendBuffer);
     SessionRef CreateSession();
-    void AddSession(SessionRef session);
-    void ReleaseSession(SessionRef session);
-    int32 GetCurrentSessionCount() { return _sessionCount; }
-    int32 GetMaxSessionCount() { return _maxSessionCount; }
+    void AddSession(SessionRef pSession);
+    void ReleaseSession(SessionRef pSession);
+    int32 GetCurrentSessionCount() { return m_iSessionCount; }
+    int32 GetMaxSessionCount() { return m_iMaxSessionCount; }
 
 public:
-    ServiceType GetServiceType() { return _type; }
-    NetworkAddress GetNetworkAddress() { return _netAddr; }
-    IOCPCoreRef& GetIOCPCore() { return _iocpCore; }
+    ServiceType GetServiceType() { return m_eType; }
+    NetworkAddress GetNetworkAddress() { return m_cNetAddr; }
+    IOCPCoreRef& GetIOCPCore() { return m_pIocpCore; }
 
 
 protected:
     USE_LOCK;
 
-    ServiceType _type;
-    NetworkAddress _netAddr = {};
-    IOCPCoreRef _iocpCore;
+    ServiceType m_eType;
+    NetworkAddress m_cNetAddr = {};
+    IOCPCoreRef m_pIocpCore;
 
-    Set<SessionRef> _sessions;
-    int32 _sessionCount = 0;
-    int32 _maxSessionCount = 0;
-    SessionFactory _sessionFactory;
+    Set<SessionRef> m_setSessions;
+    int32 m_iSessionCount = 0;
+    int32 m_iMaxSessionCount = 0;
+    SessionFactory m_fnSessionFactory;
 
 };
 
@@ -60,7 +61,7 @@ protected:
 class ClientService : public Service
 {
 public:
-    ClientService(NetworkAddress targetAddr, IOCPCoreRef core, SessionFactory factory, int32 maxSessionCount = 1);
+    ClientService(NetworkAddress cTargetAddr, IOCPCoreRef pCore, SessionFactory fnFactory, int32 iMaxSessionCount = 1);
     virtual ~ClientService() {};
     virtual bool Start() override;
 };
@@ -71,11 +72,11 @@ public:
 class ServerService : public Service
 {
 public:
-    ServerService(NetworkAddress addr, IOCPCoreRef core, SessionFactory factory, int32 maxSessionCount = 1);
+    ServerService(NetworkAddress cAddr, IOCPCoreRef pCore, SessionFactory fnFactory, int32 iMaxSessionCount = 1);
     virtual ~ServerService() {};
     virtual bool Start() override;
     virtual void CloseService();
 
 private:
-    ListenerRef _listener = nullptr;
+    ListenerRef m_pListener = nullptr;
 };

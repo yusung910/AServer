@@ -5,8 +5,8 @@
 class BaseAllocator
 {
 public:
-    static void* Alloc(int32 size);
-    static void Release(void* ptr);
+    static void* Alloc(int32 iSize);
+    static void Release(void* pPtr);
 };
 
 
@@ -17,8 +17,8 @@ class StompAllocator
 {
     enum { PAGE_SIZE = 0x1000 };  //4byte
 public:
-    static void* Alloc(int32 size);
-    static void Release(void* ptr);
+    static void* Alloc(int32 iSize);
+    static void Release(void* pPtr);
 };
 
 //--------------------------------
@@ -27,8 +27,8 @@ public:
 class PullAllocator
 {
 public:
-    static void* Alloc(int32 size);
-    static void Release(void* ptr);
+    static void* Alloc(int32 iSize);
+    static void Release(void* pPtr);
 };
 
 
@@ -46,15 +46,15 @@ public:
     template<typename Other>
     STLAllocator(const STLAllocator<Other>&) { };
 
-    T* allocate(size_t count)
+    T* allocate(size_t iCount)
     {
-        const int32 size = static_cast<int32>(count * sizeof(T));
-        return static_cast<T*>(PullAllocator::Alloc(size));
+        const int32 iSize = static_cast<int32>(iCount * sizeof(T));
+        return static_cast<T*>(PullAllocator::Alloc(iSize));
     }
 
-    void deallocate(T* ptr, size_t count)
+    void deallocate(T* pPtr, size_t iCount)
     {
-        PullAllocator::Release(ptr);
+        PullAllocator::Release(pPtr);
     }
 
 

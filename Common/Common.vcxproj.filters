@@ -10,6 +10,9 @@
     <Filter Include="2_Proto">
       <UniqueIdentifier>{a428c275-0c1c-45c1-8255-0972fe72144c}</UniqueIdentifier>
     </Filter>
+    <Filter Include="3_ObjectStat">
+      <UniqueIdentifier>{096cbd58-23a1-4646-a182-247eb702f04f}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <None Include="Struct.proto">
@@ -21,5 +24,27 @@
     <None Include="Protocol.proto">
       <Filter>2_Proto</Filter>
     </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Enum.pb.cc">
+      <Filter>1_Generated</Filter>
+    </ClCompile>
+    <ClCompile Include="Protocol.pb.cc">
+      <Filter>1_Generated</Filter>
+    </ClCompile>
+    <ClCompile Include="Struct.pb.cc">
+      <Filter>1_Generated</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Enum.pb.h">
+      <Filter>1_Generated</Filter>
+    </ClInclude>
+    <ClInclude Include="Protocol.pb.h">
+      <Filter>1_Generated</Filter>
+    </ClInclude>
+    <ClInclude Include="Struct.pb.h">
+      <Filter>1_Generated</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

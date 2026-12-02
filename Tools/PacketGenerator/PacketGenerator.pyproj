@@ -29,7 +29,6 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="GeneratePacket.bat" />
-    <Content Include="MakeExe.bat" />
     <Content Include="Templates\PacketHandler.h" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\Python Tools\Microsoft.PythonTools.targets" />

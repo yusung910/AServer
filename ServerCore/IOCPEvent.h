@@ -26,12 +26,12 @@ enum class EventType : uint8
 class IOCPEvent : public OVERLAPPED
 {
 public:
-    IOCPEvent(EventType t);
+    IOCPEvent(EventType eType);
     void Init();
 
 public:
-    EventType eventType;
-    IOCPObjectRef owner;
+    EventType m_eEventType;
+    IOCPObjectRef m_pOwner;
 };
 
 
@@ -66,7 +66,7 @@ public:
 public:
     // TODO
     //Client Session
-    SessionRef session = nullptr;
+    SessionRef m_pSession = nullptr;
 };
 
 
@@ -92,7 +92,7 @@ class SendEvent : public IOCPEvent
 public:
     SendEvent() : IOCPEvent(EventType::Send) {}
 
-    Vector<SendBufferRef> sendBuffers;
+    Vector<SendBufferRef> m_vSendBuffers;
 
 private:
     // TODO

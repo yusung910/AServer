@@ -9,37 +9,37 @@ class BufferReader
 {
 public:
     BufferReader();
-    BufferReader(BYTE* buffer, uint32 size, uint32 pos = 0);
+    BufferReader(BYTE* pBuffer, uint32 iSize, uint32 iPos = 0);
     ~BufferReader();
 
-    BYTE* Buffer() { return _buffer; }
-    uint32 Size() { return _size; }
-    uint32 ReadSize() { return _pos; }
-    uint32 FreeSize() { return _size - _pos; }
+    BYTE* Buffer() { return m_pBuffer; }
+    uint32 Size() { return m_iSize; }
+    uint32 ReadSize() { return m_iPos; }
+    uint32 FreeSize() { return m_iSize - m_iPos; }
 
     template<typename T>
-    bool Peek(T* dest) { return Peek(dest, sizeof(T)); }
-    bool Peek(void* dest, uint32 len);
+    bool Peek(T* pDest) { return Peek(pDest, sizeof(T)); }
+    bool Peek(void* pDest, uint32 iLen);
 
     template<typename T>
-    bool Read(T* dest) { return Read(dest, sizeof(T)); };
+    bool Read(T* pDest) { return Read(pDest, sizeof(T)); };
 
-    bool Read(void* dest, uint32 len);
+    bool Read(void* pDest, uint32 iLen);
 
     template<typename T>
-    BufferReader& operator >> (OUT T& dest);
+    BufferReader& operator >> (OUT T& Dest);
 
 private:
-    BYTE* _buffer = nullptr;
-    uint32 _size = 0;
-    uint32 _pos = 0;
+    BYTE* m_pBuffer = nullptr;
+    uint32 m_iSize = 0;
+    uint32 m_iPos = 0;
 
 };
 
 template<typename T>
-BufferReader& BufferReader::operator>>(OUT T& dest)
+BufferReader& BufferReader::operator>>(OUT T& Dest)
 {
-    dest = *reinterpret_cast<T*>(&_buffer[_pos]);
-    _pos += sizeof(T);
+    Dest = *reinterpret_cast<T*>(&m_pBuffer[m_iPos]);
+    m_iPos += sizeof(T);
     return *this;
 }

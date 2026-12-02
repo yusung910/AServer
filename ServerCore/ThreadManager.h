@@ -13,15 +13,17 @@ public:
     ThreadManager();
     ~ThreadManager();
 
-    void Launch(std::function<void(void)> callback);
+    void Launch(std::function<void(void)> fnCallback);
     void Join();
 
     static void InitTLS();
     static void DestroyTLS();
 
+    static void DoGlobalTaskQueue();
+    static void DistributeReservedTasks();
 
 private:
-    Mutex _lock;
-    std::vector<std::thread> _threads;
+    Mutex m_cLock;
+    std::vector<std::thread> m_vThreads;
 };
 

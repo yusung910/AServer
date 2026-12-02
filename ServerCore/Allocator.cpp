@@ -5,46 +5,46 @@
 // Base Allocater
 //--------------------------------
 
-void* BaseAllocator::Alloc(int32 size)
+void* BaseAllocator::Alloc(int32 iSize)
 {
-    return ::malloc(size);
+    return ::malloc(iSize);
 }
 
-void BaseAllocator::Release(void* ptr)
+void BaseAllocator::Release(void* pPtr)
 {
-    ::free(ptr);
+    ::free(pPtr);
 }
 
 
 //--------------------------------
 // Stomp Allocator
 //--------------------------------
-void* StompAllocator::Alloc(int32 size)
+void* StompAllocator::Alloc(int32 iSize)
 {
-    const int64 pageCount = (size + PAGE_SIZE - 1) / PAGE_SIZE;
-    const int64 dataOffset = pageCount * PAGE_SIZE - size;
-    void* baseAddress = ::VirtualAlloc(NULL, pageCount * PAGE_SIZE, MEM_RESERVE | MEM_COMMIT, PAGE_READWRITE);
+    const int64 iPageCount = (iSize + PAGE_SIZE - 1) / PAGE_SIZE;
+    const int64 iDataOffset = iPageCount * PAGE_SIZE - iSize;
+    void* pBaseAddress = ::VirtualAlloc(NULL, iPageCount * PAGE_SIZE, MEM_RESERVE | MEM_COMMIT, PAGE_READWRITE);
 
-    return static_cast<void*>(static_cast<int8*>(baseAddress) + dataOffset);
+    return static_cast<void*>(static_cast<int8*>(pBaseAddress) + iDataOffset);
 }
 
-void StompAllocator::Release(void* ptr)
+void StompAllocator::Release(void* pPtr)
 {
-    const int64 address = reinterpret_cast<int64>(ptr);
-    const int64 baseAddress = address - (address % PAGE_SIZE);
-    ::VirtualFree(reinterpret_cast<void*>(baseAddress), 0, MEM_RELEASE);
+    const int64 iAddress = reinterpret_cast<int64>(pPtr);
+    const int64 iBaseAddress = iAddress - (iAddress % PAGE_SIZE);
+    ::VirtualFree(reinterpret_cast<void*>(iBaseAddress), 0, MEM_RELEASE);
 }
 
 
 //--------------------------------
 // Pull Allocator
 //--------------------------------
-void* PullAllocator::Alloc(int32 size)
+void* PullAllocator::Alloc(int32 iSize)
 {
-    return GMemoryManager->Allocate(size);
+    return g_pMemoryManager->Allocate(iSize);
 }
 
-void PullAllocator::Release(void* ptr)
+void PullAllocator::Release(void* pPtr)
 {
-    GMemoryManager->Release(ptr);
+    g_pMemoryManager->Release(pPtr);
 }

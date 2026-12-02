@@ -1,12 +1,12 @@
 #include "pch.h"
 #include "Service.h"
 #include "Session.h"
-Service::Service(ServiceType type
-    , NetworkAddress address
-    , IOCPCoreRef core
-    , SessionFactory factory
-    , int32 maxSessionCount)
-    :_type(type), _netAddr(address), _iocpCore(core), _sessionFactory(factory), _maxSessionCount(maxSessionCount)
+Service::Service(ServiceType eType
+    , NetworkAddress cAddress
+    , IOCPCoreRef pCore
+    , SessionFactory fnFactory
+    , int32 iMaxSessionCount)
+    :m_eType(eType), m_cNetAddr(cAddress), m_pIocpCore(pCore), m_fnSessionFactory(fnFactory), m_iMaxSessionCount(iMaxSessionCount)
 {
 
 
@@ -23,37 +23,46 @@ void Service::CloseService()
     //to do
 }
 
+void Service::Broadcast(SendBufferRef pSendBuffer)
+{
+    WRITE_LOCK;
+    for (const auto& session : m_setSessions)
+    {
+        session->Send(pSendBuffer);
+    }
+}
+
 SessionRef Service::CreateSession()
 {
-    SessionRef session = _sessionFactory();
-    session->SetService(shared_from_this());
-    if (_iocpCore->Register(session) == false)
+    SessionRef pSession = m_fnSessionFactory();
+    pSession->SetService(shared_from_this());
+    if (m_pIocpCore->Register(pSession) == false)
         return nullptr;
 
-    return session;
+    return pSession;
 }
 
-void Service::AddSession(SessionRef session)
+void Service::AddSession(SessionRef pSession)
 {
     WRITE_LOCK;
-    _sessionCount++;
-    _sessions.insert(session);
+    m_iSessionCount++;
+    m_setSessions.insert(pSession);
 
 }
 
-void Service::ReleaseSession(SessionRef session)
+void Service::ReleaseSession(SessionRef pSession)
 {
     WRITE_LOCK;
-    ASSERT_CRASH(_sessions.erase(session) != 0);
-    _sessionCount--;
+    ASSERT_CRASH(m_setSessions.erase(pSession) != 0);
+    m_iSessionCount--;
 }
 
 
 //-------------------------------------------------
 // ClientService
 //-------------------------------------------------
-ClientService::ClientService(NetworkAddress targetAddr, IOCPCoreRef core, SessionFactory factory, int32 maxSessionCount)
-    :Service(ServiceType::Client, targetAddr, core, factory, maxSessionCount)
+ClientService::ClientService(NetworkAddress cTargetAddr, IOCPCoreRef pCore, SessionFactory fnFactory, int32 iMaxSessionCount)
+    :Service(ServiceType::Client, cTargetAddr, pCore, fnFactory, iMaxSessionCount)
 {
 }
 
@@ -62,11 +71,11 @@ bool ClientService::Start()
     if(CanStart() == false)
         return false;
 
-    const int32 sessionCount = GetMaxSessionCount();
-    for (int32 i = 0; i < sessionCount; i++)
+    const int32 iSessionCount = GetMaxSessionCount();
+    for (int32 i = 0; i < iSessionCount; i++)
     {
-        SessionRef session = CreateSession();
-        if (session->Connect() == false)
+        SessionRef pSession = CreateSession();
+        if (pSession->Connect() == false)
             return false;
     }
 
@@ -77,8 +86,8 @@ bool ClientService::Start()
 //-------------------------------------------------
 // ServerService
 //-------------------------------------------------
-ServerService::ServerService(NetworkAddress addr, IOCPCoreRef core, SessionFactory factory, int32 maxSessionCount)
-    :Service(ServiceType::Server, addr, core, factory, maxSessionCount)
+ServerService::ServerService(NetworkAddress cAddr, IOCPCoreRef pCore, SessionFactory fnFactory, int32 iMaxSessionCount)
+    :Service(ServiceType::Server, cAddr, pCore, fnFactory, iMaxSessionCount)
 {
 }
 
@@ -87,13 +96,13 @@ bool ServerService::Start()
     if (CanStart() == false)
         return false;
 
-    _listener = MakeShared<Listener>();
+    m_pListener = MakeShared<Listener>();
 
-    if (_listener == nullptr)
+    if (m_pListener == nullptr)
         return false;
 
-    ServerServiceRef service = std::static_pointer_cast<ServerService>(shared_from_this());
-    if (_listener->StartAccept(service) == false)
+    ServerServiceRef pService = std::static_pointer_cast<ServerService>(shared_from_this());
+    if (m_pListener->StartAccept(pService) == false)
         return false;
 
     return true;

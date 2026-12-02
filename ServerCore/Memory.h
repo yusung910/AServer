@@ -19,42 +19,42 @@ public:
     MemoryManager();
     ~MemoryManager();
 
-    void* Allocate(int32 size);
-    void Release(void* ptr);
+    void* Allocate(int32 iSize);
+    void Release(void* pPtr);
 
 public:
-    std::vector<MemoryPool*> _pools;
+    std::vector<MemoryPool*> m_vPools;
 
     //메모리 크기 <> 풀
     // O(1) 빠르게 찾기 위한 테이블
-    MemoryPool* _poolTable[MAX_ALLOC_SIZE + 1];
+    MemoryPool* m_arrPoolTable[MAX_ALLOC_SIZE + 1];
 
 };
 
 template<typename Type, typename... Args>
 //보편 참조형 변수를 인자값으로 전달받아
 //lvalue, rvalue 상관 없이 사용 할 수 있도록 함
-Type* xnew(Args&&... args)
+Type* xnew(Args&&... ArgList)
 {
     //메모리만 할당
-    Type* memory = static_cast<Type*>(PullAllocator::Alloc(sizeof(Type)));
+    Type* pMemory = static_cast<Type*>(PullAllocator::Alloc(sizeof(Type)));
 
     // placement new
     // 메모리 위에 객체 생성자 요청
-    new(memory)Type(std::forward<Args>(args)...);
+    new(pMemory)Type(std::forward<Args>(ArgList)...);
 
-    return memory;
+    return pMemory;
 }
 
 template<typename Type>
-void xdelete(Type* obj)
+void xdelete(Type* pObj)
 {
-    obj->~Type();
-    PullAllocator::Release(obj);
+    pObj->~Type();
+    PullAllocator::Release(pObj);
 }
 
 template<typename Type, typename... Args>
-std::shared_ptr<Type> MakeShared(Args&&... args)
+std::shared_ptr<Type> MakeShared(Args&&... ArgList)
 {
-    return std::shared_ptr<Type>{ xnew<Type>(std::forward<Args>(args)...), xdelete<Type> };
+    return std::shared_ptr<Type>{ xnew<Type>(std::forward<Args>(ArgList)...), xdelete<Type> };
 }

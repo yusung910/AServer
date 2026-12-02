@@ -3,48 +3,48 @@ class BufferWriter
 {
 public:
     BufferWriter();
-    BufferWriter(BYTE* buffer, uint32 size, uint32 pos = 0);
+    BufferWriter(BYTE* pBuffer, uint32 iSize, uint32 iPos = 0);
     ~BufferWriter();
 
-    BYTE* Buffer() { return _buffer; }
-    uint32 Size() { return _size; }
-    uint32 WriteSize() { return _pos; }
-    uint32 FreeSize() { return _size - _pos; }
+    BYTE* Buffer() { return m_pBuffer; }
+    uint32 Size() { return m_iSize; }
+    uint32 WriteSize() { return m_iPos; }
+    uint32 FreeSize() { return m_iSize - m_iPos; }
 
 
     template<typename T>
-    bool Write(T* src) { return Write(src, sizeof(T)); };
-    bool Write(void* src, uint32 len);
+    bool Write(T* pSrc) { return Write(pSrc, sizeof(T)); };
+    bool Write(void* pSrc, uint32 iLen);
 
     template<typename T>
-    T* Reserve(uint16 count = 1);
+    T* Reserve(uint16 iCount = 1);
 
     template<typename T>
-    BufferWriter& operator << (T&& src);
+    BufferWriter& operator << (T&& Src);
 
 private:
-    BYTE* _buffer = nullptr;
-    uint32 _size = 0;
-    uint32 _pos = 0;
+    BYTE* m_pBuffer = nullptr;
+    uint32 m_iSize = 0;
+    uint32 m_iPos = 0;
 };
 
 template<typename T>
-T* BufferWriter::Reserve(uint16 count)
+T* BufferWriter::Reserve(uint16 iCount)
 {
-    if (FreeSize() < sizeof(T) * count)
+    if (FreeSize() < sizeof(T) * iCount)
         return nullptr;
 
-    T* ret = reinterpret_cast<T*>(&_buffer[_pos]);
-    _pos += (sizeof(T) * count);
+    T* pRet = reinterpret_cast<T*>(&m_pBuffer[m_iPos]);
+    m_iPos += (sizeof(T) * iCount);
 
-    return ret;
+    return pRet;
 }
 
 template<typename T>
-inline BufferWriter& BufferWriter::operator<<(T&& src)
+inline BufferWriter& BufferWriter::operator<<(T&& Src)
 {
     using DataType = std::remove_reference_t<T>;
-    *reinterpret_cast<DataType*>(&_buffer[_pos]) = std::forward<DataType>(src);
-    _pos += sizeof(T);
+    *reinterpret_cast<DataType*>(&m_pBuffer[m_iPos]) = std::forward<DataType>(Src);
+    m_iPos += sizeof(T);
     return *this;
 }

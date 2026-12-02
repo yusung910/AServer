@@ -5,121 +5,121 @@
 // DeadLockProfiler
 //-----------------------------------------------
 
-void DeadLockProfiler::PushLock(const char* name)
+void DeadLockProfiler::PushLock(const char* szName)
 {
-    LockGuard guard(_lock);
+    LockGuard cGuard(m_cLock);
 
     //아이디를 찾거나 발급
-    int32 lockID = 0;
+    int32 iLockID = 0;
 
-    auto findIt = _nameToID.find(name);
-    if (findIt == _nameToID.end())
+    auto itFind = m_mapNameToID.find(szName);
+    if (itFind == m_mapNameToID.end())
     {
-        lockID = static_cast<int32>(_nameToID.size());
-        _nameToID[name] = lockID;
+        iLockID = static_cast<int32>(m_mapNameToID.size());
+        m_mapNameToID[szName] = iLockID;
 
-        _idToName[lockID] = name;
+        m_mapIdToName[iLockID] = szName;
     }
     else
     {
-        lockID = findIt->second;
+        iLockID = itFind->second;
     }
 
 
     // 잡고 있는 lock이 있었다면
-    if (LLockStack.empty() == false)
+    if (l_stkLockStack.empty() == false)
     {
         //기존에 발견되지 않은 케이스라면 데드락 여부 다시 확인.
-        const int32 prevID = LLockStack.top();
-        if (lockID != prevID)
+        const int32 iPrevID = l_stkLockStack.top();
+        if (iLockID != iPrevID)
         {
-            std::set<int32>& history = _lockHistory[prevID];
-            if (history.find(lockID) == history.end())
+            std::set<int32>& setHistory = m_mapLockHistory[iPrevID];
+            if (setHistory.find(iLockID) == setHistory.end())
             {
-                history.insert(lockID);
+                setHistory.insert(iLockID);
                 CheckCycle();
             }
         }
     }
     
-    LLockStack.push(lockID);
+    l_stkLockStack.push(iLockID);
 }
 
-void DeadLockProfiler::PopLock(const char* name)
+void DeadLockProfiler::PopLock(const char* szName)
 {
-    LockGuard guard(_lock);
+    LockGuard cGuard(m_cLock);
 
-    if (LLockStack.empty())
+    if (l_stkLockStack.empty())
         CRASH("MULTIPLE_UNLOCK");
 
-    int32 lockID = _nameToID[name];
+    int32 iLockID = m_mapNameToID[szName];
 
-    if(LLockStack.top() != lockID)
+    if(l_stkLockStack.top() != iLockID)
         CRASH("INVALID_UNLOCK");
 
 
-    LLockStack.pop();
+    l_stkLockStack.pop();
 }
 
 void DeadLockProfiler::CheckCycle()
 {
     //사이클 확인을 위한 초기값세팅
-    const int32 lockCount = static_cast<int32>(_nameToID.size());
+    const int32 iLockCount = static_cast<int32>(m_mapNameToID.size());
     //방문이 안된 경우로 세팅(-1)
-    _discoveredOrder = std::vector<int32>(lockCount, -1);
-    _discoveredCount = 0;
-    _finished = std::vector<bool>(lockCount, false);
-    _parent = std::vector<int32>(lockCount, -1);
+    m_vDiscoveredOrder = std::vector<int32>(iLockCount, -1);
+    m_iDiscoveredCount = 0;
+    m_vFinished = std::vector<bool>(iLockCount, false);
+    m_vParent = std::vector<int32>(iLockCount, -1);
 
-    for (int32 lockID = 0; lockID < lockCount; lockID++)
-        DepthFirstSearch(lockID);
+    for (int32 iLockID = 0; iLockID < iLockCount; iLockID++)
+        DepthFirstSearch(iLockID);
 
 
     //연산이 끝났으면 정리
-    _discoveredOrder.clear();
-    _finished.clear();
-    _parent.clear();
+    m_vDiscoveredOrder.clear();
+    m_vFinished.clear();
+    m_vParent.clear();
 }
 
-void DeadLockProfiler::DepthFirstSearch(int32 here)
+void DeadLockProfiler::DepthFirstSearch(int32 iHere)
 {
-    if (_discoveredOrder[here] != -1)
+    if (m_vDiscoveredOrder[iHere] != -1)
         return;
 
-    _discoveredOrder[here] = _discoveredCount++;
+    m_vDiscoveredOrder[iHere] = m_iDiscoveredCount++;
 
-    auto findIt = _lockHistory.find(here);
+    auto itFind = m_mapLockHistory.find(iHere);
 
-    if (findIt == _lockHistory.end())
+    if (itFind == m_mapLockHistory.end())
     {
-        _finished[here] = true;
+        m_vFinished[iHere] = true;
         return;
     }
 
-    std::set<int32>& nextSet = findIt->second;
-    for (int32 there : nextSet)
+    std::set<int32>& setNext = itFind->second;
+    for (int32 iThere : setNext)
     {
-        if (_discoveredOrder[there] == -1)
+        if (m_vDiscoveredOrder[iThere] == -1)
         {
-            _parent[there] = here;
-            DepthFirstSearch(there);
+            m_vParent[iThere] = iHere;
+            DepthFirstSearch(iThere);
             continue;
         }
 
         //here가 there보다 먼저 발견되었다면, there는 here의 후손이다. (순방향 간선)
-        if (_discoveredOrder[here] < _discoveredOrder[there])
+        if (m_vDiscoveredOrder[iHere] < m_vDiscoveredOrder[iThere])
             continue;
 
         //순방향이 아니고, Dfs(there)가 아직 종요하지 않았다면, there는 here의 부모이다.(역방향 간선)
-        if (_finished[there] == false)
+        if (m_vFinished[iThere] == false)
         {
-            printf("%s -> %s\n", _idToName[here], _idToName[there]);
-            int32 now = here;
+            printf("%s -> %s\n", m_mapIdToName[iHere], m_mapIdToName[iThere]);
+            int32 iNow = iHere;
             while (true)
             {
-                printf("%s -> %s\n", _idToName[_parent[now]], _idToName[now]);
-                now = _parent[now];
-                if (now == there)
+                printf("%s -> %s\n", m_mapIdToName[m_vParent[iNow]], m_mapIdToName[iNow]);
+                iNow = m_vParent[iNow];
+                if (iNow == iThere)
                     break;
 
             }
@@ -127,5 +127,5 @@ void DeadLockProfiler::DepthFirstSearch(int32 here)
         }
     }
 
-    _finished[here] = true;
+    m_vFinished[iHere] = true;
 }

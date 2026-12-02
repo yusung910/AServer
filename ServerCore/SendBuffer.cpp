@@ -3,8 +3,8 @@
 //--------------------------------------------
 // Send Buffer
 //--------------------------------------------
-SendBuffer::SendBuffer(SendBufferChunkRef owner, BYTE* buffer, uint32 allocSize)
-    :_owner(owner), _buffer(buffer), _allocSize(allocSize)
+SendBuffer::SendBuffer(SendBufferChunkRef pOwner, BYTE* pBuffer, uint32 iAllocSize)
+    :m_pOwner(pOwner), m_pBuffer(pBuffer), m_iAllocSize(iAllocSize)
 {
     
 }
@@ -13,11 +13,11 @@ SendBuffer::~SendBuffer()
 {
 }
 
-void SendBuffer::Close(uint32 writeSize)
+void SendBuffer::Close(uint32 iWriteSize)
 {
-    ASSERT_CRASH(_allocSize >= writeSize);
-    _writeSize = writeSize;
-    _owner->Close(writeSize);
+    ASSERT_CRASH(m_iAllocSize >= iWriteSize);
+    m_iWriteSize = iWriteSize;
+    m_pOwner->Close(iWriteSize);
 }
 
 //--------------------------------------------
@@ -34,27 +34,27 @@ SendBufferChunk::~SendBufferChunk()
 
 void SendBufferChunk::Reset()
 {
-    _open = false;
-    _usedSize = 0;
+    m_bOpen = false;
+    m_iUsedSize = 0;
 }
-SendBufferRef SendBufferChunk::Open(uint32 allocSize)
+SendBufferRef SendBufferChunk::Open(uint32 iAllocSize)
 {
-    ASSERT_CRASH(allocSize <= SEND_BUFFER_CHUNK_SIZE);
-    ASSERT_CRASH(_open == false);
+    ASSERT_CRASH(iAllocSize <= SEND_BUFFER_CHUNK_SIZE);
+    ASSERT_CRASH(m_bOpen == false);
 
-    if (allocSize > FreeSize())
+    if (iAllocSize > FreeSize())
         return nullptr;
 
-    _open = true;
+    m_bOpen = true;
     
-    return ObjectPool<SendBuffer>::MakeShared(shared_from_this(), Buffer(), allocSize);
+    return ObjectPool<SendBuffer>::MakeShared(shared_from_this(), Buffer(), iAllocSize);
 }
 
-void SendBufferChunk::Close(uint32 writeSize)
+void SendBufferChunk::Close(uint32 iWriteSize)
 {
-    ASSERT_CRASH(_open == true);
-    _open = false;
-    _usedSize += writeSize;
+    ASSERT_CRASH(m_bOpen == true);
+    m_bOpen = false;
+    m_iUsedSize += iWriteSize;
 }
 
 
@@ -63,25 +63,25 @@ void SendBufferChunk::Close(uint32 writeSize)
 //--------------------------------------------
 // 
 //Buffer Pool의 일부분을 사용할만큼 반환한다.
-SendBufferRef SendBufferManager::Open(uint32 size)
+SendBufferRef SendBufferManager::Open(uint32 iSize)
 {
-    if (LSendBufferChunk == nullptr)
+    if (l_pSendBufferChunk == nullptr)
     {
-        LSendBufferChunk = Pop();
-        LSendBufferChunk->Reset();
+        l_pSendBufferChunk = Pop();
+        l_pSendBufferChunk->Reset();
     }
 
-    ASSERT_CRASH(LSendBufferChunk->IsOpen() == false);
+    ASSERT_CRASH(l_pSendBufferChunk->IsOpen() == false);
 
     // 사용 완료 되었을 경우 교체
-    if (LSendBufferChunk->FreeSize() < size)
+    if (l_pSendBufferChunk->FreeSize() < iSize)
     {
-        LSendBufferChunk = Pop();
-        LSendBufferChunk->Reset();
+        l_pSendBufferChunk = Pop();
+        l_pSendBufferChunk->Reset();
     }
 
-    std::cout << "FREE : " << LSendBufferChunk->FreeSize() << std::endl;
-    return LSendBufferChunk->Open(size);
+    std::cout << "FREE : " << l_pSendBufferChunk->FreeSize() << std::endl;
+    return l_pSendBufferChunk->Open(iSize);
 }
 
 SendBufferChunkRef SendBufferManager::Pop()
@@ -89,25 +89,25 @@ SendBufferChunkRef SendBufferManager::Pop()
     std::cout << "PushGlobal SendBuffer Pop" << std::endl;
     {
         WRITE_LOCK;
-        if (_sendBufferChunk.empty() == false)
+        if (m_vSendBufferChunk.empty() == false)
         {
-            SendBufferChunkRef sendBufferChunk = _sendBufferChunk.back();
-            _sendBufferChunk.pop_back();
-            return sendBufferChunk;
+            SendBufferChunkRef pSendBufferChunk = m_vSendBufferChunk.back();
+            m_vSendBufferChunk.pop_back();
+            return pSendBufferChunk;
         }
     }
     return SendBufferChunkRef(xnew<SendBufferChunk>(), PushGlobal);
 }
 
 //사용한 버퍼를 반환
-void SendBufferManager::Push(SendBufferChunkRef buffer)
+void SendBufferManager::Push(SendBufferChunkRef pBuffer)
 {
     WRITE_LOCK;
-    _sendBufferChunk.push_back(buffer);
+    m_vSendBufferChunk.push_back(pBuffer);
 }
 
-void SendBufferManager::PushGlobal(SendBufferChunk* buffer)
+void SendBufferManager::PushGlobal(SendBufferChunk* pBuffer)
 {
     std::cout << "PushGlobal SendBufferChunk" << std::endl;
-    GSendBufferManager->Push(SendBufferChunkRef(buffer, PushGlobal));
+    g_pSendBufferManager->Push(SendBufferChunkRef(pBuffer, PushGlobal));
 }

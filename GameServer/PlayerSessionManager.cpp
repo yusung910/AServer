@@ -1,22 +1,22 @@
 #include "pch.h"
-#include "GameSessionManager.h"
-#include "GameSession.h"
+#include "PlayerSessionManager.h"
+#include "PlayerSession.h"
 
-GameSessionManager GSessionManager;
+PlayerSessionManager g_cSessionManager;
 
-void GameSessionManager::Add(GameSessionRef session)
+void PlayerSessionManager::Add(PlayerSessionRef pSession)
 {
     WRITE_LOCK;
-    _sessions.insert(session);
+    m_setSessions.insert(pSession);
 }
 
-void GameSessionManager::Remove(GameSessionRef session)
+void PlayerSessionManager::Remove(PlayerSessionRef pSession)
 {
     WRITE_LOCK;
-    _sessions.erase(session);
+    m_setSessions.erase(pSession);
 }
 
-void GameSessionManager::Broadcast(SendBufferRef sendBuffer)
+void PlayerSessionManager::Broadcast(SendBufferRef pSendBuffer)
 {
     WRITE_LOCK;
     //아래의 반복문을 실행 하는 도중
@@ -38,8 +38,8 @@ void GameSessionManager::Broadcast(SendBufferRef sendBuffer)
     // iocp 통신을 통해서 실행되게 되므로 별도의 쓰레드에서 실행하기 때문
 
     //결국 포인터의 생명주기 때문
-    for(GameSessionRef session : _sessions)
+    for(PlayerSessionRef pSession : m_setSessions)
     {
-        session->Send(sendBuffer);
+        pSession->Send(pSendBuffer);
     }
 }

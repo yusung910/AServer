@@ -36,7 +36,7 @@ template<typename Type, typename Container = Deque<Type>>
 using Stack = std::stack<Type, Container>;
 
 template <class Type, class Container = std::vector<Type>, class Pred = std::less<typename Container::value_type>>
-using Priority_queue = std::priority_queue<Type, Container, Pred>;
+using PriorityQueue = std::priority_queue<Type, Container, Pred>;
 
 using String = std::basic_string<char, std::char_traits<char>, STLAllocator<char>>;
 using WString = std::basic_string<wchar_t, std::char_traits<wchar_t>, STLAllocator<wchar_t>>;

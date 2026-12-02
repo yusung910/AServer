@@ -7,120 +7,120 @@
 
 Listener::~Listener()
 {
-    SocketUtils::Close(_socket);
+    SocketUtils::Close(m_hSocket);
 
-    for (AcceptEvent* evt : _acceptEvents)
+    for (AcceptEvent* pEvt : m_vAcceptEvents)
     {
         //To do
-        xdelete(evt);
+        xdelete(pEvt);
     }
 }
 
-bool Listener::StartAccept(ServerServiceRef service)
+bool Listener::StartAccept(ServerServiceRef pService)
 {
-    _service = service;
-    if (_service == nullptr)
+    m_pService = pService;
+    if (m_pService == nullptr)
         return false;
 
-    _socket = SocketUtils::CreateSocket();
-    if (_socket == INVALID_SOCKET)
+    m_hSocket = SocketUtils::CreateSocket();
+    if (m_hSocket == INVALID_SOCKET)
         return false;
 
-    if (_service->GetIOCPCore()->Register(shared_from_this()) == false)
+    if (m_pService->GetIOCPCore()->Register(shared_from_this()) == false)
         return false;
 
-    if (SocketUtils::SetReuseAddress(_socket, true) == false)
+    if (SocketUtils::SetReuseAddress(m_hSocket, true) == false)
         return false;
 
-    if (SocketUtils::SetLinger(_socket, 0, 0) == false)
+    if (SocketUtils::SetLinger(m_hSocket, 0, 0) == false)
         return false;
 
-    if (SocketUtils::Bind(_socket, service->GetNetworkAddress()) == false)
+    if (SocketUtils::Bind(m_hSocket, pService->GetNetworkAddress()) == false)
         return false;
 
-    if (SocketUtils::Listen(_socket) == false)
+    if (SocketUtils::Listen(m_hSocket) == false)
         return false;
 
-    const int32 acceptCount = _service->GetMaxSessionCount();
-    for (int32 i = 0; i < acceptCount; i++)
+    const int32 iAcceptCount = m_pService->GetMaxSessionCount();
+    for (int32 i = 0; i < iAcceptCount; i++)
     {
-        AcceptEvent* acceptEvent = xnew<AcceptEvent>();
+        AcceptEvent* pAcceptEvent = xnew<AcceptEvent>();
 
         //이 방법은 난리남
         //acceptEvent->session = std::shared_ptr<IOCPObject>(this);
 
-        acceptEvent->owner = shared_from_this();
-        _acceptEvents.push_back(acceptEvent);
-        RegisterAccept(acceptEvent);
+        pAcceptEvent->m_pOwner = shared_from_this();
+        m_vAcceptEvents.push_back(pAcceptEvent);
+        RegisterAccept(pAcceptEvent);
     }
     return true;
 }
 
 void Listener::CloseSocket()
 {
-    SocketUtils::Close(_socket);
+    SocketUtils::Close(m_hSocket);
 }
 
 HANDLE Listener::GetHandle()
 {
-    return reinterpret_cast<HANDLE>(_socket);
+    return reinterpret_cast<HANDLE>(m_hSocket);
 }
 
-void Listener::Dispatch(IOCPEvent* iocpEvent, int32 numOfBytes)
+void Listener::Dispatch(IOCPEvent* pIocpEvent, int32 iNumOfBytes)
 {
-    ASSERT_CRASH(iocpEvent->eventType == EventType::Accept);
+    ASSERT_CRASH(pIocpEvent->m_eEventType == EventType::Accept);
 
-    AcceptEvent* acceptEvent = static_cast<AcceptEvent*>(iocpEvent);
-    ProcessAccept(acceptEvent);
+    AcceptEvent* pAcceptEvent = static_cast<AcceptEvent*>(pIocpEvent);
+    ProcessAccept(pAcceptEvent);
 }
 
-void Listener::RegisterAccept(AcceptEvent* acceptEvent)
+void Listener::RegisterAccept(AcceptEvent* pAcceptEvent)
 {
-    SessionRef session = _service->CreateSession(); // Register IOCP
+    SessionRef pSession = m_pService->CreateSession(); // Register IOCP
 
-    acceptEvent->Init();
-    acceptEvent->session = session;
-    DWORD bytesReceived = 0;
+    pAcceptEvent->Init();
+    pAcceptEvent->m_pSession = pSession;
+    DWORD iBytesReceived = 0;
 
-    if (false == SocketUtils::AcceptEx(_socket, session->GetSocket(), session->_recvBuffer.WritePos(), 0, sizeof(SOCKADDR_IN) + 16, sizeof(SOCKADDR_IN) + 16, OUT & bytesReceived, static_cast<LPOVERLAPPED>(acceptEvent)))
+    if (false == SocketUtils::s_fnAcceptEx(m_hSocket, pSession->GetSocket(), pSession->m_cRecvBuffer.WritePos(), 0, sizeof(SOCKADDR_IN) + 16, sizeof(SOCKADDR_IN) + 16, OUT & iBytesReceived, static_cast<LPOVERLAPPED>(pAcceptEvent)))
     {
-        const int32 errorCode = ::WSAGetLastError();
-        if (errorCode != WSA_IO_PENDING)
+        const int32 iErrorCode = ::WSAGetLastError();
+        if (iErrorCode != WSA_IO_PENDING)
         {
             //To do 에러 로그 기록
             
             // 다시 RegisterAccept 시도
-            RegisterAccept(acceptEvent);
+            RegisterAccept(pAcceptEvent);
         }
     }
 }
 
-void Listener::ProcessAccept(AcceptEvent* acceptEvent)
+void Listener::ProcessAccept(AcceptEvent* pAcceptEvent)
 {
     //Client의 연결 요청을 받기 전에 생성해놓은 Session객체를 호출
-    SessionRef session = acceptEvent->session;
-    if (false == SocketUtils::SetUpdateAcceptSocket(session->GetSocket(), _socket))
+    SessionRef pSession = pAcceptEvent->m_pSession;
+    if (false == SocketUtils::SetUpdateAcceptSocket(pSession->GetSocket(), m_hSocket))
     {
-        RegisterAccept(acceptEvent);
+        RegisterAccept(pAcceptEvent);
         return;
     }
 
-    SOCKADDR_IN sockAddress;
-    int32 sizeOfSockAddr = sizeof(sockAddress);
+    SOCKADDR_IN cSockAddress;
+    int32 iSizeOfSockAddr = sizeof(cSockAddress);
 
-    if (SOCKET_ERROR == ::getpeername(session->GetSocket(), OUT reinterpret_cast<SOCKADDR*>(&sockAddress), &sizeOfSockAddr))
+    if (SOCKET_ERROR == ::getpeername(pSession->GetSocket(), OUT reinterpret_cast<SOCKADDR*>(&cSockAddress), &iSizeOfSockAddr))
     {
-        RegisterAccept(acceptEvent);
+        RegisterAccept(pAcceptEvent);
         return;
     }
 
     //접속 클라 정보 호출해서 Session 객체의 Address에 저장
-    session->SetNetworkAddress(NetworkAddress(sockAddress));
+    pSession->SetNetworkAddress(NetworkAddress(cSockAddress));
 
     //세션 접속
-    session->ProcessConnect();
+    pSession->ProcessConnect();
 
     // To do
 
-    RegisterAccept(acceptEvent);
+    RegisterAccept(pAcceptEvent);
 }

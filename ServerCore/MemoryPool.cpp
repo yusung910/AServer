@@ -5,43 +5,43 @@
 // MemoryPool
 //---------------------------------
 
-MemoryPool::MemoryPool(int32 allocSize) : _allocSize(allocSize)
+MemoryPool::MemoryPool(int32 iAllocSize) : m_iAllocSize(iAllocSize)
 {
-    ::InitializeSListHead(&_header);
+    ::InitializeSListHead(&m_cHeader);
 }
 
 MemoryPool::~MemoryPool()
 {
-    while (MemoryHeader* memory = static_cast<MemoryHeader*>(::InterlockedPopEntrySList(&_header)))
-        ::_aligned_free(memory);
+    while (MemoryHeader* pcMemory = static_cast<MemoryHeader*>(::InterlockedPopEntrySList(&m_cHeader)))
+        ::_aligned_free(pcMemory);
 }
 
-void MemoryPool::Push(MemoryHeader* ptr)
+void MemoryPool::Push(MemoryHeader* pcPtr)
 {
-    ptr->allocSize = 0;
+    pcPtr->m_iAllocSize = 0;
     // Pool에 메모리 반납
-    ::InterlockedPushEntrySList(&_header, static_cast<PSLIST_ENTRY>(ptr));
+    ::InterlockedPushEntrySList(&m_cHeader, static_cast<PSLIST_ENTRY>(pcPtr));
 
-    _useCount.fetch_sub(1);
-    _reserveCount.fetch_add(1);
+    m_iUseCount.fetch_sub(1);
+    m_iReserveCount.fetch_add(1);
 }
 
 MemoryHeader* MemoryPool::Pop()
 {
-    MemoryHeader* memory = static_cast<MemoryHeader*>(::InterlockedPopEntrySList(&_header));
+    MemoryHeader* pcMemory = static_cast<MemoryHeader*>(::InterlockedPopEntrySList(&m_cHeader));
     
 
-    if (memory == nullptr)
+    if (pcMemory == nullptr)
     {
-        memory = reinterpret_cast<MemoryHeader*>(::_aligned_malloc(_allocSize, SLIST_ALIGNMENT));
+        pcMemory = reinterpret_cast<MemoryHeader*>(::_aligned_malloc(m_iAllocSize, SLIST_ALIGNMENT));
     }
     else
     {
-        ASSERT_CRASH(memory->allocSize == 0);
-        _reserveCount.fetch_sub(1);
+        ASSERT_CRASH(pcMemory->m_iAllocSize == 0);
+        m_iReserveCount.fetch_sub(1);
     }
 
-    _useCount.fetch_add(1);
+    m_iUseCount.fetch_add(1);
 
-    return memory;
+    return pcMemory;
 }

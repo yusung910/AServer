@@ -13,28 +13,28 @@ class RecvBuffer
     enum { BUFFER_COUNT = 10 };
 
 public:
-    RecvBuffer(int32 bufferSize);
+    RecvBuffer(int32 iBufferSize);
     ~RecvBuffer();
 
     void Clean();
-    bool OnRead(int32 numOfBytes);
-    bool OnWrite(int32 numOfBytes);
+    bool OnRead(int32 iNumOfBytes);
+    bool OnWrite(int32 iNumOfBytes);
 
-    BYTE* ReadPos() { return &_buffer[_readPos]; }
-    BYTE* WritePos() { return &_buffer[_writePos]; }
+    BYTE* ReadPos() { return &m_vBuffer[m_iReadPos]; }
+    BYTE* WritePos() { return &m_vBuffer[m_iWritePos]; }
 
     //유효한 데이터 크기(write위치 - read 위치)
-    int32 DataSize() { return _writePos - _readPos; }
-    int32 FreeSize() { return _capacity - _writePos; }
+    int32 DataSize() { return m_iWritePos - m_iReadPos; }
+    int32 FreeSize() { return m_iCapacity - m_iWritePos; }
 
 private:
-    int32 _capacity = 0;
-    int32 _bufferSize = 0;
+    int32 m_iCapacity = 0;
+    int32 m_iBufferSize = 0;
 
     //Cursor(커서) 위치라고 생각
-    int32 _readPos = 0;
-    int32 _writePos = 0;
+    int32 m_iReadPos = 0;
+    int32 m_iWritePos = 0;
 
-    Vector<BYTE> _buffer;
+    Vector<BYTE> m_vBuffer;
 };
 

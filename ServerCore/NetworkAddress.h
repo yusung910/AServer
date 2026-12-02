@@ -7,18 +7,18 @@ class NetworkAddress
 {
 public:
     NetworkAddress() = default;
-    NetworkAddress(SOCKADDR_IN sockAddr);
-    NetworkAddress(std::wstring ip, uint16 port);
+    NetworkAddress(SOCKADDR_IN cSockAddr);
+    NetworkAddress(std::wstring sIp, uint16 iPort);
 
-    SOCKADDR_IN& GetSockAddr() { return _sockAddr; }
+    SOCKADDR_IN& GetSockAddr() { return m_cSockAddr; }
     std::wstring GetIPAddress();
-    uint16 GetPort() { return ::ntohs(_sockAddr.sin_port); }
+    uint16 GetPort() { return ::ntohs(m_cSockAddr.sin_port); }
 
 public:
-    static IN_ADDR IPtoAddress(const WCHAR* ip);
+    static IN_ADDR IPtoAddress(const WCHAR* szIp);
 
 private:
 
-    SOCKADDR_IN _sockAddr = {};
+    SOCKADDR_IN m_cSockAddr = {};
 };
 

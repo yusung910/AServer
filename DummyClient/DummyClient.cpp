@@ -4,7 +4,7 @@
 #include "Session.h"
 #include "ThreadManager.h"
 #include "BufferReader.h"
-#include "ClientPacketHandler.h"
+#include "ServerPacketHandler.h"
 
 class ServerSession : public PacketSession
 {
@@ -16,16 +16,19 @@ public:
 
     virtual void OnConnected() override
     {
+        Protocol::CSLoginReq cPkt;
+        auto pSendBuffer = ServerPacketHandler::MakeSendBuffer(cPkt);
+        Send(pSendBuffer);
         //std::cout << "Connected Server!!" << std::endl;
     }
-    virtual void OnRecvPacket(BYTE* buffer, int32 len) override
+    virtual void OnRecvPacket(BYTE* pBuffer, int32 iLen) override
     {
-        PacketSessionRef session = GetPacketSessionRef();
-        PacketHeader* header = reinterpret_cast<PacketHeader*>(buffer);
-        ClientPacketHandler::HandlePacket(session, buffer, len);
+        PacketSessionRef pSession = GetPacketSessionRef();
+        PacketHeader* pcHeader = reinterpret_cast<PacketHeader*>(pBuffer);
+        ServerPacketHandler::HandlePacket(pSession, pBuffer, iLen);
     }
 
-    virtual void OnSend(int32 len) override
+    virtual void OnSend(int32 iLen) override
     {
         //std::cout << "OnSend Length = " << len << std::endl;
     }
@@ -38,27 +41,29 @@ public:
 
 int main()
 {
-    ClientPacketHandler::Init();
+    ServerPacketHandler::Init();
 
     std::this_thread::sleep_for(std::chrono::milliseconds(1000));
-    ClientServiceRef service = MakeShared<ClientService>(
+
+    ClientServiceRef pService = MakeShared<ClientService>(
         NetworkAddress(L"127.0.0.1", 7878),
         MakeShared<IOCPCore>(),
         MakeShared<ServerSession>,
         1
     );
 
-    ASSERT_CRASH(service->Start());
+    ASSERT_CRASH(pService->Start());
 
     for (int32 i = 0; i < 2; i++)
     {
-        GThreadManager->Launch([=]() {
+        g_pThreadManager->Launch([=]() {
             while (true)
             {
-                service->GetIOCPCore()->Dispatch();
+                pService->GetIOCPCore()->Dispatch();
             }
             });
     }
-    GThreadManager->Join();
+
+    g_pThreadManager->Join();
     return 0;
 }

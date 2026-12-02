@@ -1,10 +1,10 @@
 #include "pch.h"
 #include "RecvBuffer.h"
 
-RecvBuffer::RecvBuffer(int32 bufferSize) : _bufferSize(bufferSize)
+RecvBuffer::RecvBuffer(int32 iBufferSize) : m_iBufferSize(iBufferSize)
 {
-    _capacity = bufferSize * BUFFER_COUNT;
-    _buffer.resize(_capacity);
+    m_iCapacity = iBufferSize * BUFFER_COUNT;
+    m_vBuffer.resize(m_iCapacity);
 }
 
 RecvBuffer::~RecvBuffer()
@@ -13,42 +13,42 @@ RecvBuffer::~RecvBuffer()
 
 void RecvBuffer::Clean()
 {
-    int32 dataSize = DataSize();
-    if (dataSize == 0)
+    int32 iDataSize = DataSize();
+    if (iDataSize == 0)
     {
         // write , read 커서가 동일한 위치일 경우 리셋
-        _writePos = _readPos = 0;
+        m_iWritePos = m_iReadPos = 0;
     }
     else
     {
         // 여유 공간이 버퍼1개 크기 미만이면, 데이터를 앞으로 이동한다
         // 메모리 복사 비용을 줄이기 위함.
-        if (FreeSize() < _bufferSize)
+        if (FreeSize() < m_iBufferSize)
         {
-            ::memcpy(&_buffer[0], &_buffer[_readPos], dataSize);
-            _readPos = 0;
-            _writePos = dataSize;
+            ::memcpy(&m_vBuffer[0], &m_vBuffer[m_iReadPos], iDataSize);
+            m_iReadPos = 0;
+            m_iWritePos = iDataSize;
         }
     }
 
 }
 
-bool RecvBuffer::OnRead(int32 numOfBytes)
+bool RecvBuffer::OnRead(int32 iNumOfBytes)
 {
-    if (numOfBytes > DataSize())
+    if (iNumOfBytes > DataSize())
         return false;
 
-    _readPos += numOfBytes;
+    m_iReadPos += iNumOfBytes;
 
     return true;
 }
 
-bool RecvBuffer::OnWrite(int32 numOfBytes)
+bool RecvBuffer::OnWrite(int32 iNumOfBytes)
 {
-    if (numOfBytes > FreeSize())
+    if (iNumOfBytes > FreeSize())
         return false;
 
-    _writePos += numOfBytes;
+    m_iWritePos += iNumOfBytes;
 
     return true;
 }

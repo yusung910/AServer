@@ -1,26 +1,26 @@
 #include "pch.h"
-#include "GameSession.h"
-#include "GameSessionManager.h"
-#include "ServerPacketHandler.h"
+#include "PlayerSession.h"
+#include "PlayerSessionManager.h"
+#include "ClientPacketHandler.h"
 
-void GameSession::OnConnected()
+void PlayerSession::OnConnected()
 {
-    GSessionManager.Add(std::static_pointer_cast<GameSession>(shared_from_this()));
+    g_cSessionManager.Add(std::static_pointer_cast<PlayerSession>(shared_from_this()));
 }
-void GameSession::OnDisconnected()
+void PlayerSession::OnDisconnected()
 {
-    GSessionManager.Remove(std::static_pointer_cast<GameSession>(shared_from_this()));
-}
-
-void GameSession::OnRecvPacket(BYTE* buffer, int32 len)
-{
-    PacketSessionRef session = GetPacketSessionRef();
-    PacketHeader* header = reinterpret_cast<PacketHeader*>(buffer);
-
-    ServerPacketHandler::HandlePacket(session, buffer, len);
+    g_cSessionManager.Remove(std::static_pointer_cast<PlayerSession>(shared_from_this()));
 }
 
-void GameSession::OnSend(int32 len)
+void PlayerSession::OnRecvPacket(BYTE* pBuffer, int32 iLen)
+{
+    PacketSessionRef pSession = GetPacketSessionRef();
+    PacketHeader* pcHeader = reinterpret_cast<PacketHeader*>(pBuffer);
+
+    ClientPacketHandler::HandlePacket(pSession, pBuffer, iLen);
+}
+
+void PlayerSession::OnSend(int32 iLen)
 {
     
 }

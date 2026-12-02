@@ -5,8 +5,8 @@ BufferWriter::BufferWriter()
 {
 }
 
-BufferWriter::BufferWriter(BYTE* buffer, uint32 size, uint32 pos)
-    :_buffer(buffer), _size(size), _pos(pos)
+BufferWriter::BufferWriter(BYTE* pBuffer, uint32 iSize, uint32 iPos)
+    :m_pBuffer(pBuffer), m_iSize(iSize), m_iPos(iPos)
 {
 }
 
@@ -14,14 +14,14 @@ BufferWriter::~BufferWriter()
 {
 }
 
-bool BufferWriter::Write(void* src, uint32 len)
+bool BufferWriter::Write(void* pSrc, uint32 iLen)
 {
-    if (FreeSize() < len)
+    if (FreeSize() < iLen)
         return false;
 
-    ::memcpy(&_buffer[_pos], src, len);
+    ::memcpy(&m_pBuffer[m_iPos], pSrc, iLen);
 
-    _pos += len;
+    m_iPos += iLen;
 
     return true;
 }

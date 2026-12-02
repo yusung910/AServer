@@ -3,39 +3,39 @@
 #include "Service.h"
 #include "SocketUtils.h"
 
-Session::Session() : _recvBuffer(BUFFER_SIZE)
+Session::Session() : m_cRecvBuffer(BUFFER_SIZE)
 {
-    _socket = SocketUtils::CreateSocket();
+    m_hSocket = SocketUtils::CreateSocket();
 }
 
 Session::~Session()
 {
-    SocketUtils::Close(_socket);
+    SocketUtils::Close(m_hSocket);
 }
 
-void Session::Send(SendBufferRef buffer)
+void Session::Send(SendBufferRef pBuffer)
 {
     if (IsConnected() == false)
         return;
 
-    bool registerSend = false;
+    bool bRegisterSend = false;
 
     // 현재 RegisterSend가 걸리지 않은 상태일 경우, 걸어준다
     {
         //락 생성
         WRITE_LOCK;
 
-        _sendQueue.push(buffer);
+        m_qSendQueue.push(pBuffer);
 
         //bool _sendRegistered의 값이 true로 바뀌기 전에 false 일 경우
         // RegisterSend()를 실행
-        if (_sendRegistered.exchange(true) == false)
-            registerSend = true;
+        if (m_bSendRegistered.exchange(true) == false)
+            bRegisterSend = true;
 
         //락 해제
     }
 
-    if(registerSend)
+    if(bRegisterSend)
         RegisterSend();
 }
 
@@ -45,26 +45,26 @@ bool Session::Connect()
     return RegisterConnect();
 }
 
-void Session::Disconnect(const WCHAR* cause)
+void Session::Disconnect(const WCHAR* szCause)
 {
-    if (_connected.exchange(false) == false)
+    if (m_bConnected.exchange(false) == false)
         return;
 
     // temp
-    std::wcout << "Disconnect : " << cause << std::endl;
+    std::wcout << "Disconnect : " << szCause << std::endl;
 
     RegisterDisconnect();
 }
 
 HANDLE Session::GetHandle()
 {
-    return reinterpret_cast<HANDLE>(_socket);
+    return reinterpret_cast<HANDLE>(m_hSocket);
 }
 
-void Session::Dispatch(IOCPEvent* iocpEvent, int32 numOfBytes)
+void Session::Dispatch(IOCPEvent* pIocpEvent, int32 iNumOfBytes)
 {
     // to do
-    switch (iocpEvent->eventType)
+    switch (pIocpEvent->m_eEventType)
     {
     case EventType::Connect:
         ProcessConnect();
@@ -73,10 +73,10 @@ void Session::Dispatch(IOCPEvent* iocpEvent, int32 numOfBytes)
         ProcessDisconnect();
         break;
     case EventType::Recv:
-        ProcessRecv(numOfBytes);
+        ProcessRecv(iNumOfBytes);
         break;
     case EventType::Send:
-        ProcessSend(numOfBytes);
+        ProcessSend(iNumOfBytes);
         break;
     }
 }
@@ -90,26 +90,26 @@ bool Session::RegisterConnect()
         return false;
 
 
-    if (SocketUtils::SetReuseAddress(_socket, true) == false)
+    if (SocketUtils::SetReuseAddress(m_hSocket, true) == false)
         return false;
 
     //어떤 포트여도 상관 없음
-    if (SocketUtils::BindAnyAddress(_socket, 0) == false)
+    if (SocketUtils::BindAnyAddress(m_hSocket, 0) == false)
         return false;
 
-    _connectEvent.Init();
-    _connectEvent.owner = shared_from_this();
+    m_cConnectEvent.Init();
+    m_cConnectEvent.m_pOwner = shared_from_this();
 
-    DWORD numOfBytes = 0;
+    DWORD iNumOfBytes = 0;
     //목적지 주소
-    SOCKADDR_IN sockAddr = GetService()->GetNetworkAddress().GetSockAddr();
+    SOCKADDR_IN cSockAddr = GetService()->GetNetworkAddress().GetSockAddr();
 
-    if (false == SocketUtils::ConnectEx(_socket, reinterpret_cast<SOCKADDR*>(&sockAddr), sizeof(sockAddr), nullptr, 0, &numOfBytes, &_connectEvent))
+    if (false == SocketUtils::s_fnConnectEx(m_hSocket, reinterpret_cast<SOCKADDR*>(&cSockAddr), sizeof(cSockAddr), nullptr, 0, &iNumOfBytes, &m_cConnectEvent))
     {
-        int32 errorCode = ::WSAGetLastError();
-        if (errorCode != WSA_IO_PENDING)
+        int32 iErrorCode = ::WSAGetLastError();
+        if (iErrorCode != WSA_IO_PENDING)
         {
-            _connectEvent.owner = nullptr; //release_ref
+            m_cConnectEvent.m_pOwner = nullptr; //release_ref
             return false;
         }
     };
@@ -122,24 +122,24 @@ void Session::RegisterRecv()
     if (IsConnected() == false)
         return;
     
-    _recvEvent.Init();
-    _recvEvent.owner = shared_from_this();
+    m_cRecvEvent.Init();
+    m_cRecvEvent.m_pOwner = shared_from_this();
 
-    WSABUF wsaBuf;
-    wsaBuf.buf = reinterpret_cast<char*>(_recvBuffer.WritePos());
-    wsaBuf.len = _recvBuffer.FreeSize();
+    WSABUF cWsaBuf;
+    cWsaBuf.buf = reinterpret_cast<char*>(m_cRecvBuffer.WritePos());
+    cWsaBuf.len = m_cRecvBuffer.FreeSize();
 
-    DWORD numOfBytes = 0;
-    DWORD flags = 0;
+    DWORD iNumOfBytes = 0;
+    DWORD iFlags = 0;
 
-    if (SOCKET_ERROR == ::WSARecv(_socket, &wsaBuf, 1, OUT &numOfBytes, OUT &flags, &_recvEvent, nullptr))
+    if (SOCKET_ERROR == ::WSARecv(m_hSocket, &cWsaBuf, 1, OUT &iNumOfBytes, OUT &iFlags, &m_cRecvEvent, nullptr))
     {
-        int32 errorCode = ::WSAGetLastError();
-        if (errorCode != WSA_IO_PENDING)
+        int32 iErrorCode = ::WSAGetLastError();
+        if (iErrorCode != WSA_IO_PENDING)
         {
             // 소켓 통신 에러 발생
-            HandleError(errorCode);
-            _recvEvent.owner = nullptr; //Release_REF
+            HandleError(iErrorCode);
+            m_cRecvEvent.m_pOwner = nullptr; //Release_REF
         }
     }
 }
@@ -149,64 +149,64 @@ void Session::RegisterSend()
     if (IsConnected() == false)
         return;
 
-    _sendEvent.Init();
-    _sendEvent.owner = shared_from_this();
+    m_cSendEvent.Init();
+    m_cSendEvent.m_pOwner = shared_from_this();
 
     // 보낼 데이터를 SendEvent에 등록
     {
         WRITE_LOCK;
 
-        int32 writeSize = 0;
-        while (_sendQueue.empty() == false)
+        int32 iWriteSize = 0;
+        while (m_qSendQueue.empty() == false)
         {
-            SendBufferRef sendBuffer = _sendQueue.front();
+            SendBufferRef pSendBuffer = m_qSendQueue.front();
 
-            writeSize += sendBuffer->WriteSize();
+            iWriteSize += pSendBuffer->WriteSize();
 
-            _sendQueue.pop();
-            _sendEvent.sendBuffers.push_back(sendBuffer);
+            m_qSendQueue.pop();
+            m_cSendEvent.m_vSendBuffers.push_back(pSendBuffer);
         }
     }
 
 
     //Scatter - Gather (흩어져 있는 데이터들을 모아서 한번에 보낸다)
-    Vector<WSABUF> wsaBuffers;
-    wsaBuffers.reserve(_sendEvent.sendBuffers.size());
-    for(SendBufferRef sendBuffer : _sendEvent.sendBuffers)
+    Vector<WSABUF> vWsaBuffers;
+    vWsaBuffers.reserve(m_cSendEvent.m_vSendBuffers.size());
+    for(SendBufferRef pSendBuffer : m_cSendEvent.m_vSendBuffers)
     {
-        WSABUF wsaBuf;
-        wsaBuf.buf = reinterpret_cast<char*>(sendBuffer->Buffer());
-        wsaBuf.len = static_cast<LONG>(sendBuffer->WriteSize());
-        wsaBuffers.push_back(wsaBuf);
+        WSABUF cWsaBuf;
+        cWsaBuf.buf = reinterpret_cast<char*>(pSendBuffer->Buffer());
+        cWsaBuf.len = static_cast<LONG>(pSendBuffer->WriteSize());
+        vWsaBuffers.push_back(cWsaBuf);
     }
 
 
-    DWORD numOfBytes = 0;
-    if (SOCKET_ERROR == ::WSASend(_socket, wsaBuffers.data(), static_cast<DWORD>(wsaBuffers.size()), OUT & numOfBytes, 0, &_sendEvent, nullptr))
+    DWORD iNumOfBytes = 0;
+    if (SOCKET_ERROR == ::WSASend(m_hSocket, vWsaBuffers.data(), static_cast<DWORD>(vWsaBuffers.size()), OUT & iNumOfBytes, 0, &m_cSendEvent, nullptr))
     {
-        int32 errorCode = ::WSAGetLastError();
-        if (errorCode != WSA_IO_PENDING)
+        int32 iErrorCode = ::WSAGetLastError();
+        if (iErrorCode != WSA_IO_PENDING)
         {
             // 소켓 통신 에러 발생
-            HandleError(errorCode);
-            _sendEvent.owner = nullptr; //Release_REF
-            _sendEvent.sendBuffers.clear(); //Release_REF
-            _sendRegistered.store(false);
+            HandleError(iErrorCode);
+            m_cSendEvent.m_pOwner = nullptr; //Release_REF
+            m_cSendEvent.m_vSendBuffers.clear(); //Release_REF
+            m_bSendRegistered.store(false);
         }
     }
 }
 
 bool Session::RegisterDisconnect()
 {
-    _disconnectEvent.Init();
-    _disconnectEvent.owner = shared_from_this();
-    if (false == SocketUtils::DisconnectEx(_socket, &_disconnectEvent, TF_REUSE_SOCKET, 0))
+    m_cDisconnectEvent.Init();
+    m_cDisconnectEvent.m_pOwner = shared_from_this();
+    if (false == SocketUtils::s_fnDisconnectEx(m_hSocket, &m_cDisconnectEvent, TF_REUSE_SOCKET, 0))
     {
-        int32 errorCode = ::WSAGetLastError();
-        if (errorCode != WSA_IO_PENDING)
+        int32 iErrorCode = ::WSAGetLastError();
+        if (iErrorCode != WSA_IO_PENDING)
         {
             // 소켓 통신 에러 발생
-            _disconnectEvent.owner = nullptr; //Release_REF
+            m_cDisconnectEvent.m_pOwner = nullptr; //Release_REF
             return false;
         }
     }
@@ -215,9 +215,9 @@ bool Session::RegisterDisconnect()
 
 void Session::ProcessConnect()
 {
-    _connectEvent.owner = nullptr;
+    m_cConnectEvent.m_pOwner = nullptr;
 
-    _connected.store(true);
+    m_bConnected.store(true);
     
     //세션 등록
     GetService()->AddSession(GetSessionRef());
@@ -230,56 +230,56 @@ void Session::ProcessConnect()
 
 }
 
-void Session::ProcessRecv(int32 numOfBytes)
+void Session::ProcessRecv(int32 iNumOfBytes)
 {
-    _recvEvent.owner = nullptr; //Release_REF
-    if (numOfBytes == 0)
+    m_cRecvEvent.m_pOwner = nullptr; //Release_REF
+    if (iNumOfBytes == 0)
     {
         Disconnect(L"Recv Byte is Zero");
         return;
     }
 
-    if (_recvBuffer.OnWrite(numOfBytes) == false)
+    if (m_cRecvBuffer.OnWrite(iNumOfBytes) == false)
     {
         Disconnect(L"OnWrite Overflow");
         return;
     }
 
-    int32 dataSize = _recvBuffer.DataSize();
-    int32 processLen = OnRecv(_recvBuffer.ReadPos(), dataSize);
+    int32 iDataSize = m_cRecvBuffer.DataSize();
+    int32 iProcessLen = OnRecv(m_cRecvBuffer.ReadPos(), iDataSize);
 
-    if (processLen < 0 ||
-        dataSize < processLen ||
-        _recvBuffer.OnRead(processLen) == false)
+    if (iProcessLen < 0 ||
+        iDataSize < iProcessLen ||
+        m_cRecvBuffer.OnRead(iProcessLen) == false)
     {
         Disconnect(L"OnRead Overflow");
         return;
     }
 
     // 컨텐츠 코드에서 오버로딩
-    _recvBuffer.Clean();
+    m_cRecvBuffer.Clean();
 
     //수신등록
     RegisterRecv();
 
 }
 
-void Session::ProcessSend(int32 numOfBytes)
+void Session::ProcessSend(int32 iNumOfBytes)
 {
-    _sendEvent.owner = nullptr; //ReleaseRef
-    _sendEvent.sendBuffers.clear(); // Release Ref
-    if (numOfBytes == 0)
+    m_cSendEvent.m_pOwner = nullptr; //ReleaseRef
+    m_cSendEvent.m_vSendBuffers.clear(); // Release Ref
+    if (iNumOfBytes == 0)
     {
         Disconnect(L"Send Byte is Zero");
         return;
     }
 
     // 컨텐츠 코드에서 오버로딩
-    OnSend(numOfBytes);
+    OnSend(iNumOfBytes);
 
     WRITE_LOCK;
-    if (_sendQueue.empty())
-        _sendRegistered.store(false);
+    if (m_qSendQueue.empty())
+        m_bSendRegistered.store(false);
     else
         RegisterSend();
 }
@@ -291,12 +291,12 @@ void Session::ProcessDisconnect()
     GetService()->ReleaseSession(GetSessionRef());
     //-------------------------------------------------
 
-    _disconnectEvent.owner = nullptr;
+    m_cDisconnectEvent.m_pOwner = nullptr;
 }
 
-void Session::HandleError(int32 errorCode)
+void Session::HandleError(int32 iErrorCode)
 {
-    switch (errorCode)
+    switch (iErrorCode)
     {
     case WSAECONNRESET:
     case WSAECONNABORTED:
@@ -304,7 +304,7 @@ void Session::HandleError(int32 errorCode)
         break;
     default:
         //to do:추후 스레드로 로그를 기록하게끔 변경
-        std::cout << "Handle Error : " << errorCode << std::endl;
+        std::cout << "Handle Error : " << iErrorCode << std::endl;
         break;
     }
 }
@@ -324,28 +324,28 @@ PacketSession::~PacketSession()
 }
 
 //[Size(2Byte)][ID(2Byte)][Data...][Size(2Byte)][ID(2Byte)][Data...]
-int32 PacketSession::OnRecv(BYTE* buffer, int32 len)
+int32 PacketSession::OnRecv(BYTE* pBuffer, int32 iLen)
 {
-    int32 processLen = 0;
+    int32 iProcessLen = 0;
 
     while (true)
     {
-        int32 dataSize = len - processLen;
+        int32 iDataSize = iLen - iProcessLen;
 
         // 최소한 헤더는 파싱 가능해야함. 헤더 크기는 4byte
-        if (dataSize < sizeof(PacketHeader))
+        if (iDataSize < sizeof(PacketHeader))
             break;
 
-        PacketHeader header = *(reinterpret_cast<PacketHeader*>(&buffer[processLen]));
+        PacketHeader cHeader = *(reinterpret_cast<PacketHeader*>(&pBuffer[iProcessLen]));
 
         //헤더에 기록된 패킷 크기를 파싱 할 수 있어야 한다.
-        if (dataSize < header.size)
+        if (iDataSize < cHeader.m_iSize)
             break;
 
         //패킷 파싱 성공
-        OnRecvPacket(&buffer[processLen], header.size);
+        OnRecvPacket(&pBuffer[iProcessLen], cHeader.m_iSize);
 
-        processLen += header.size;
+        iProcessLen += cHeader.m_iSize;
     }
-    return processLen;
+    return iProcessLen;
 }

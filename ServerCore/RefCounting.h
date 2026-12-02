@@ -6,25 +6,25 @@
 class RefCountable
 {
 public:
-    RefCountable() : _refCount(1) {}
+    RefCountable() : m_iRefCount(1) {}
     virtual ~RefCountable() {};
 
-    int32 GetRefCount() { return _refCount; }
-    int32 AddRef() { return ++_refCount; }
+    int32 GetRefCount() { return m_iRefCount; }
+    int32 AddRef() { return ++m_iRefCount; }
 
     int32 ReleaseRef()
     {
-        int32 refCount = --_refCount;
-        if (refCount == 0)
+        int32 iRefCount = --m_iRefCount;
+        if (iRefCount == 0)
         {
             delete this;
         }
 
-        return refCount;
+        return iRefCount;
     }
 
 protected:
-    std::atomic<int32> _refCount;
+    std::atomic<int32> m_iRefCount;
 };
 
 
@@ -36,15 +36,15 @@ class TSharedPtr
 {
 public:
     TSharedPtr() {}
-    TSharedPtr(T* ptr) { Set(ptr); }
+    TSharedPtr(T* pPtr) { Set(pPtr); }
 
     // 복사
-    TSharedPtr(const TSharedPtr& rhs) { Set(rhs._ptr); }
+    TSharedPtr(const TSharedPtr& cRhs) { Set(cRhs.m_pPtr); }
     // 이동
-    TSharedPtr(TSharedPtr&& rhs) { _ptr = rhs._ptr; rhs._ptr = nullptr; }
+    TSharedPtr(TSharedPtr&& cRhs) { m_pPtr = cRhs.m_pPtr; cRhs.m_pPtr = nullptr; }
     // 상속 관계 복사
     template<typename U>
-    TSharedPtr(const TSharedPtr<U>& rhs) { Set(static_cast<T*>(rhs._ptr)); }
+    TSharedPtr(const TSharedPtr<U>& cRhs) { Set(static_cast<T*>(cRhs.m_pPtr)); }
 
     ~TSharedPtr() { Release(); }
 
@@ -54,57 +54,57 @@ public:
     //------------------------------------------------
     
     //복사 연산자
-    TSharedPtr& operator=(const TSharedPtr& rhs)
+    TSharedPtr& operator=(const TSharedPtr& cRhs)
     {
-        if (_ptr != rhs._ptr)
+        if (m_pPtr != cRhs.m_pPtr)
         {
             Release();
-            Set(rhs._ptr);
+            Set(cRhs.m_pPtr);
         }
         return *this;
     }
 
     // 이동 연산자
-    TSharedPtr& operator=(TSharedPtr&& rhs)
+    TSharedPtr& operator=(TSharedPtr&& cRhs)
     {
         Release();
-        _ptr = rhs._ptr;
-        rhs._ptr = nullptr;
+        m_pPtr = cRhs.m_pPtr;
+        cRhs.m_pPtr = nullptr;
         return *this;
     }
 
-    bool operator==(const TSharedPtr& rhs) const { return _ptr == rhs._ptr; }
-    bool operator==(T* rhs) const { return _ptr == rhs._ptr; }
-    bool operator!=(const TSharedPtr& rhs) const { return _ptr != rhs._ptr; }
-    bool operator!=(T* rhs) const { return _ptr != rhs._ptr; }
-    bool operator<(const TSharedPtr& rhs) const { return _ptr < rhs._ptr; }
+    bool operator==(const TSharedPtr& cRhs) const { return m_pPtr == cRhs.m_pPtr; }
+    bool operator==(T* pRhs) const { return m_pPtr == pRhs.m_pPtr; }
+    bool operator!=(const TSharedPtr& cRhs) const { return m_pPtr != cRhs.m_pPtr; }
+    bool operator!=(T* pRhs) const { return m_pPtr != pRhs.m_pPtr; }
+    bool operator<(const TSharedPtr& cRhs) const { return m_pPtr < cRhs.m_pPtr; }
 
-    T* operator*() { return _ptr; }
-    const T* operator*() const { return _ptr; }
-    operator T* () const { return _ptr; }
-    const T* operator->() const { return _ptr; }
-    T* operator->() { return _ptr; }
+    T* operator*() { return m_pPtr; }
+    const T* operator*() const { return m_pPtr; }
+    operator T* () const { return m_pPtr; }
+    const T* operator->() const { return m_pPtr; }
+    T* operator->() { return m_pPtr; }
 
-    bool IsNull() { return _ptr == nullptr; }
+    bool IsNull() { return m_pPtr == nullptr; }
 
 private:
-    inline void Set(T* ptr)
+    inline void Set(T* pPtr)
     {
-        _ptr = ptr;
-        if (ptr)
-            ptr->AddRef();
+        m_pPtr = pPtr;
+        if (pPtr)
+            pPtr->AddRef();
     }
 
     inline void Release()
     {
-        if (_ptr != nullptr)
+        if (m_pPtr != nullptr)
         {
-            _ptr->ReleaseRef();
-            _ptr = nullptr;
+            m_pPtr->ReleaseRef();
+            m_pPtr = nullptr;
         }
     }
 
 private:
-    T* _ptr = nullptr;
+    T* m_pPtr = nullptr;
 };
 

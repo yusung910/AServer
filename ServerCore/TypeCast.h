@@ -133,9 +133,9 @@ public:
         using ToType = typename TypeAt<TL, j>::Result;
 
         if (Conversion<const FromType*, const ToType*>::exists)
-            s_convert[i][j] = true;
+            s_arrConvert[i][j] = true;
         else
-            s_convert[i][j] = false;
+            s_arrConvert[i][j] = false;
 
 
         MakeTable(IntToType<i>(), IntToType<j + 1>());
@@ -154,72 +154,72 @@ public:
 
     }
 
-    static inline bool CanConvert(int32 from, int32 to)
+    static inline bool CanConvert(int32 iFrom, int32 iTo)
     {
-        static TypeConversion conversion;
-        return s_convert[from][to];
+        static TypeConversion s_cConversion;
+        return s_arrConvert[iFrom][iTo];
     }
 
 public:
-    static bool s_convert[length][length];
+    static bool s_arrConvert[length][length];
 };
 
 template<typename TL>
-bool TypeConversion<TL>::s_convert[length][length];
+bool TypeConversion<TL>::s_arrConvert[length][length];
 
 template<typename To, typename From>
-To TypeCast(From* ptr)
+To TypeCast(From* pPtr)
 {
-    if (ptr == nullptr)
+    if (pPtr == nullptr)
         return nullptr;
 
     using TL = typename From::TL;
 
-    if (TypeConversion<TL>::CanConvert(ptr->_typeID, IndexOf<TL, std::remove_pointer_t<To>>::value))
-        return static_cast<To>(ptr);
+    if (TypeConversion<TL>::CanConvert(pPtr->m_iTypeID, IndexOf<TL, std::remove_pointer_t<To>>::value))
+        return static_cast<To>(pPtr);
 
     return nullptr;
 }
 
 template<typename To, typename From>
-std::shared_ptr<To> TypeCast(std::shared_ptr<From> ptr)
+std::shared_ptr<To> TypeCast(std::shared_ptr<From> pPtr)
 {
-    if (ptr == nullptr)
+    if (pPtr == nullptr)
         return nullptr;
 
     using TL = typename From::TL;
 
-    if (TypeConversion<TL>::CanConvert(ptr->_typeID, IndexOf<TL, std::remove_pointer_t<To>>::value))
-        return std::static_pointer_cast<To>(ptr);
+    if (TypeConversion<TL>::CanConvert(pPtr->m_iTypeID, IndexOf<TL, std::remove_pointer_t<To>>::value))
+        return std::static_pointer_cast<To>(pPtr);
 
     return nullptr;
 }
 
 template<typename To, typename From>
-bool CanCast(From* ptr)
+bool CanCast(From* pPtr)
 {
-    if (ptr == nullptr)
+    if (pPtr == nullptr)
         return false;
 
     using TL = typename From::TL;
 
-    return TypeConversion<TL>::CanConvert(ptr->_typeID, IndexOf<TL, std::remove_pointer_t<To>>::value);
+    return TypeConversion<TL>::CanConvert(pPtr->m_iTypeID, IndexOf<TL, std::remove_pointer_t<To>>::value);
 }
 
 template<typename To, typename From>
-bool CanCast(std::shared_ptr<From> ptr)
+bool CanCast(std::shared_ptr<From> pPtr)
 {
-    if (ptr == nullptr)
+    if (pPtr == nullptr)
         return false;
 
     using TL = typename From::TL;
 
-    return TypeConversion<TL>::CanConvert(ptr->_typeID, IndexOf<TL, std::remove_pointer_t<To>>::value);
+    return TypeConversion<TL>::CanConvert(pPtr->m_iTypeID, IndexOf<TL, std::remove_pointer_t<To>>::value);
 }
 
 
 #pragma endregion
 
-#define DECLARE_TL      using TL = TL; int32 _typeID;
+#define DECLARE_TL      using TL = TL; int32 m_iTypeID;
 
-#define INIT_TL(Type)   _typeID = IndexOf<TL, Type>::value;
+#define INIT_TL(Type)   m_iTypeID = IndexOf<TL, Type>::value;

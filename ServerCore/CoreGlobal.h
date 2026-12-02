@@ -1,8 +1,9 @@
 #pragma once
 
-extern class ThreadManager* GThreadManager;
-extern class MemoryManager* GMemoryManager;
-extern class SendBufferManager* GSendBufferManager;
+extern class ThreadManager* g_pThreadManager;
+extern class MemoryManager* g_pMemoryManager;
+extern class SendBufferManager* g_pSendBufferManager;
+extern class GlobalTaskQueue* g_pGlobalTaskQueue;
+extern class TaskTimer* g_pTaskTimer;
 
-
-extern class DeadLockProfiler* GDeadLockProfiler;
+extern class DeadLockProfiler* g_pDeadLockProfiler;

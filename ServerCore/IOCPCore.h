@@ -7,7 +7,7 @@ class IOCPObject : public std::enable_shared_from_this<IOCPObject>
 
 public:
     virtual HANDLE GetHandle() abstract;
-    virtual void Dispatch(class IOCPEvent* iocpEvent, int32 numOfBytes = 0) abstract;
+    virtual void Dispatch(class IOCPEvent* pIocpEvent, int32 iNumOfBytes = 0) abstract;
 };
 
 //---------------------------------------------
@@ -20,14 +20,14 @@ public:
     IOCPCore();
     ~IOCPCore();
 
-    HANDLE GetHandle() { return _iocpHandle; }
+    HANDLE GetHandle() { return m_hIocpHandle; }
 
     //소켓 등록
-    bool Register(IOCPObjectRef iocpObject);
+    bool Register(IOCPObjectRef pIocpObject);
 
     //IOCP 탐색
-    bool Dispatch(uint32 timoutMS = INFINITE);
+    bool Dispatch(uint32 iTimoutMS = INFINITE);
 
 private:
-    HANDLE _iocpHandle;
+    HANDLE m_hIocpHandle;
 };
