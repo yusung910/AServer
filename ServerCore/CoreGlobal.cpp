@@ -6,6 +6,8 @@
 #include "SendBuffer.h"
 #include "GlobalTaskQueue.h"
 #include "TaskTimer.h"
+#include "DBConnectionPool.h"
+#include "ConsoleLog.h"
 
 ThreadManager* g_pThreadManager = nullptr;
 DeadLockProfiler* g_pDeadLockProfiler = nullptr;
@@ -13,6 +15,8 @@ MemoryManager* g_pMemoryManager = nullptr;
 SendBufferManager* g_pSendBufferManager = nullptr;
 GlobalTaskQueue* g_pGlobalTaskQueue = nullptr;
 TaskTimer* g_pTaskTimer = nullptr;
+DBConnectionPool* g_pDBConnectionPool = nullptr;
+ConsoleLog* g_pConsoleLog = nullptr;
 
 class CoreGlobal
 {
@@ -25,6 +29,8 @@ public:
         g_pSendBufferManager = new SendBufferManager();
         g_pGlobalTaskQueue = new GlobalTaskQueue();
         g_pTaskTimer = new TaskTimer();
+        g_pDBConnectionPool = new DBConnectionPool();
+        g_pConsoleLog = new ConsoleLog();
         SocketUtils::Init();
     }
 
@@ -37,6 +43,8 @@ public:
         delete g_pSendBufferManager;
         delete g_pGlobalTaskQueue;
         delete g_pTaskTimer;
+        delete g_pDBConnectionPool;
+        delete g_pConsoleLog;
         SocketUtils::Clear();
     }
 

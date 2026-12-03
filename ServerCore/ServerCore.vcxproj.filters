@@ -31,6 +31,12 @@
     <Filter Include="8_Task">
       <UniqueIdentifier>{41c1db89-346f-4fea-9891-5e662de564a0}</UniqueIdentifier>
     </Filter>
+    <Filter Include="9_DB">
+      <UniqueIdentifier>{86f02d5f-efd7-4739-91f2-c7f173a9329b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="11_Log">
+      <UniqueIdentifier>{a910e9be-ce17-42ce-b7c4-dc5b29a0be7f}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Types.h">
@@ -132,6 +138,24 @@
     <ClInclude Include="TaskTimer.h">
       <Filter>8_Task</Filter>
     </ClInclude>
+    <ClInclude Include="DBConnection.h">
+      <Filter>9_DB</Filter>
+    </ClInclude>
+    <ClInclude Include="DBConnectionPool.h">
+      <Filter>9_DB</Filter>
+    </ClInclude>
+    <ClInclude Include="DBBind.h">
+      <Filter>9_DB</Filter>
+    </ClInclude>
+    <ClInclude Include="DBModel.h">
+      <Filter>9_DB</Filter>
+    </ClInclude>
+    <ClInclude Include="DBSynchronizer.h">
+      <Filter>9_DB</Filter>
+    </ClInclude>
+    <ClInclude Include="ConsoleLog.h">
+      <Filter>11_Log</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="CorePCH.cpp">
@@ -220,6 +244,24 @@
     </ClCompile>
     <ClCompile Include="TaskTimer.cpp">
       <Filter>8_Task</Filter>
+    </ClCompile>
+    <ClCompile Include="DBConnection.cpp">
+      <Filter>9_DB</Filter>
+    </ClCompile>
+    <ClCompile Include="DBConnectionPool.cpp">
+      <Filter>9_DB</Filter>
+    </ClCompile>
+    <ClCompile Include="DBBind.cpp">
+      <Filter>9_DB</Filter>
+    </ClCompile>
+    <ClCompile Include="DBModel.cpp">
+      <Filter>9_DB</Filter>
+    </ClCompile>
+    <ClCompile Include="DBSynchronizer.cpp">
+      <Filter>9_DB</Filter>
+    </ClCompile>
+    <ClCompile Include="ConsoleLog.cpp">
+      <Filter>11_Log</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

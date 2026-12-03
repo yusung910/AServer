@@ -12,6 +12,8 @@
 #include "Task.h"
 #include "TaskQueue.h"
 #include "Lobby.h"
+#include "DBConnectionPool.h"
+#include "DBBind.h"
 enum
 {
     WORKER_TICK = 64
@@ -32,6 +34,11 @@ void DoWorkerTask(ServerServiceRef& pService)
 
 int main()
 {
+    ASSERT_CRASH(g_pDBConnectionPool->Connect(10, L"Driver={ODBC Driver 17 for SQL Server};Server=192.168.45.70,14350;Database=Account;UID=pgdba;PWD=ys137985246!"));
+
+    //
+
+
     ClientPacketHandler::Init();
 
     ServerServiceRef pService = MakeShared<ServerService>(

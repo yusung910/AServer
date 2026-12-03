@@ -38,8 +38,8 @@ using Stack = std::stack<Type, Container>;
 template <class Type, class Container = std::vector<Type>, class Pred = std::less<typename Container::value_type>>
 using PriorityQueue = std::priority_queue<Type, Container, Pred>;
 
-using String = std::basic_string<char, std::char_traits<char>, STLAllocator<char>>;
-using WString = std::basic_string<wchar_t, std::char_traits<wchar_t>, STLAllocator<wchar_t>>;
+//using String = std::basic_string<char, std::char_traits<char>, STLAllocator<char>>;
+using String = std::basic_string<wchar_t, std::char_traits<wchar_t>, STLAllocator<wchar_t>>;
 
 template<typename Key, typename Type, typename Hasher = std::hash<Key>, typename KeyEq = std::equal_to<Key>>
 using UnorderedMap = std::unordered_map<Key, Type, Hasher, KeyEq, STLAllocator<std::pair<const Key, Type>>>;

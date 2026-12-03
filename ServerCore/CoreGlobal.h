@@ -7,3 +7,5 @@ extern class GlobalTaskQueue* g_pGlobalTaskQueue;
 extern class TaskTimer* g_pTaskTimer;
 
 extern class DeadLockProfiler* g_pDeadLockProfiler;
+extern class DBConnectionPool* g_pDBConnectionPool;
+extern class ConsoleLog* g_pConsoleLog;
