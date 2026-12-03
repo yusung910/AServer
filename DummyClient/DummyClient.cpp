@@ -46,7 +46,7 @@ int main()
     std::this_thread::sleep_for(std::chrono::milliseconds(1000));
 
     ClientServiceRef pService = MakeShared<ClientService>(
-        NetworkAddress(L"127.0.0.1", 7878),
+        NetworkAddress(L"192.168.40.75", 7878),
         MakeShared<IOCPCore>(),
         MakeShared<ServerSession>,
         1

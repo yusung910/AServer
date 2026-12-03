@@ -42,7 +42,7 @@ int main()
     ClientPacketHandler::Init();
 
     ServerServiceRef pService = MakeShared<ServerService>(
-        NetworkAddress(L"127.0.0.1", 7878),
+        NetworkAddress(L"0.0.0.0", 7878),
         MakeShared<IOCPCore>(),
         MakeShared<PlayerSession>,
         100
