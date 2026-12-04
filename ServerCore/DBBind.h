@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include "DBConnection.h"
 
 //ParamCount, ColumnCount
@@ -47,17 +47,30 @@ public:
         m_iParamFlag++;
     }
 
+    // WCHAR 배열은 문자열로 바인딩 (없으면 T(&)[N] 템플릿이 선택되어 바이너리로 바인딩됨)
+    template<int32 N>
+    void BindParam(int32 iIdx, WCHAR(&szValue)[N])
+    {
+        BindParam(iIdx, static_cast<const WCHAR*>(szValue));
+    }
+
+    template<int32 N>
+    void BindParam(int32 iIdx, const WCHAR(&szValue)[N])
+    {
+        BindParam(iIdx, static_cast<const WCHAR*>(szValue));
+    }
+
     template<typename T, int32 N>
     void BindParam(int32 iIdx, T(&arrValue)[N])
     {
-        m_cDBConnection.BindParam(iIdx + 1, (const BYTE*)arrValue, sizeof(T) * N & m_iParamIdx[iIdx]);
+        m_cDBConnection.BindParam(iIdx + 1, (BYTE*)arrValue, sizeof(T) * N, &m_iParamIdx[iIdx]);
         m_iParamFlag++;
     }
 
     template<typename T>
     void BindParam(int32 iIdx, T* pValue, int32 iSize)
     {
-        m_cDBConnection.BindParam(iIdx + 1, (const BYTE*)pValue, sizeof(T) * iSize & m_iParamIdx[iIdx]);
+        m_cDBConnection.BindParam(iIdx + 1, (BYTE*)pValue, sizeof(T) * iSize, &m_iParamIdx[iIdx]);
         m_iParamFlag++;
     }
 

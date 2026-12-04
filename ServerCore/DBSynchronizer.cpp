@@ -2,6 +2,7 @@
 #include "DBSynchronizer.h"
 #include "DBBind.h"
 #include "CoreGlobal.h"
+#include "XmlParser.h"
 #include <regex>
 
 /*---------------------
@@ -91,6 +92,8 @@ DBSynchronizer::~DBSynchronizer()
 
 bool DBSynchronizer::Synchronize(const WCHAR* szPath)
 {
+	ParseXmlDB(szPath);
+
 	GatherDBTables();
 	GatherDBIndexes();
 	GatherDBStoredProcedures();
@@ -101,12 +104,97 @@ bool DBSynchronizer::Synchronize(const WCHAR* szPath)
 	return true;
 }
 
-bool DBSynchronizer::GatheringDB()
+void DBSynchronizer::ParseXmlDB(const WCHAR* szPath)
 {
-    GatherDBTables();
-    GatherDBIndexes();
-    GatherDBStoredProcedures();
-    return true;
+	XmlNode cRoot;
+	XmlParser cParser;
+	ASSERT_CRASH(cParser.ParseFromFile(szPath, OUT cRoot));
+
+	Vector<XmlNode> vTables = cRoot.FindChildren(L"Table");
+	for (XmlNode& cTableNode : vTables)
+	{
+		DBModel::TableRef pTable = MakeShared<DBModel::Table>();
+		pTable->m_strName = cTableNode.GetStringAttr(L"name");
+
+		Vector<XmlNode> vColumns = cTableNode.FindChildren(L"Column");
+		for (XmlNode& cColumnNode : vColumns)
+		{
+			DBModel::ColumnRef pColumn = MakeShared<DBModel::Column>();
+			pColumn->m_strName = cColumnNode.GetStringAttr(L"name");
+			pColumn->m_strTypeText = cColumnNode.GetStringAttr(L"type");
+			pColumn->m_eType = DBModel::Helpers::String2DataType(pColumn->m_strTypeText.c_str(), OUT pColumn->m_iMaxLength);
+			ASSERT_CRASH(pColumn->m_eType != DBModel::DataType::None);
+			pColumn->m_bNullable = !cColumnNode.GetBoolAttr(L"notnull", false);
+
+			const WCHAR* szIdentity = cColumnNode.GetStringAttr(L"identity");
+			if (::wcslen(szIdentity) > 0)
+			{
+				std::wregex cPattern(L"(\d+),(\d+)");
+				std::wcmatch cMatch;
+				ASSERT_CRASH(std::regex_match(szIdentity, OUT cMatch, cPattern));
+				pColumn->m_bIdentity = true;
+				pColumn->m_i64SeedValue = _wtoi(cMatch[1].str().c_str());
+				pColumn->m_i64IncrementValue = _wtoi(cMatch[2].str().c_str());
+			}
+
+			pColumn->m_strDefault = cColumnNode.GetStringAttr(L"default");
+			pTable->m_vColumns.push_back(pColumn);
+		}
+
+		Vector<XmlNode> vIndexes = cTableNode.FindChildren(L"Index");
+		for (XmlNode& cIndexNode : vIndexes)
+		{
+			DBModel::IndexRef pIndex = MakeShared<DBModel::Index>();
+			const WCHAR* szType = cIndexNode.GetStringAttr(L"type");
+			if (::_wcsicmp(szType, L"clustered") == 0)
+				pIndex->m_eType = DBModel::IndexType::Clustered;
+			else if (::_wcsicmp(szType, L"nonclustered") == 0)
+				pIndex->m_eType = DBModel::IndexType::NonClustered;
+			else
+				CRASH("Invalid Index Type");
+
+			pIndex->m_bPrimaryKey = cIndexNode.FindChild(L"PrimaryKey").IsValid();
+			pIndex->m_bUniqueConstraint = cIndexNode.FindChild(L"UniqueKey").IsValid();
+
+			Vector<XmlNode> vIndexColumns = cIndexNode.FindChildren(L"Column");
+			for (XmlNode& cIndexColumnNode : vIndexColumns)
+			{
+				const WCHAR* szColumnName = cIndexColumnNode.GetStringAttr(L"name");
+				DBModel::ColumnRef pColumn = pTable->FindColumn(szColumnName);
+				ASSERT_CRASH(pColumn != nullptr);
+				pIndex->m_vColumns.push_back(pColumn);
+			}
+
+			pTable->m_vIndexes.push_back(pIndex);
+		}
+
+		m_vXmlTables.push_back(pTable);
+	}
+
+	Vector<XmlNode> vProcedures = cRoot.FindChildren(L"Procedure");
+	for (XmlNode& cProcedureNode : vProcedures)
+	{
+		DBModel::ProcedureRef pProcedure = MakeShared<DBModel::Procedure>();
+		pProcedure->m_strName = cProcedureNode.GetStringAttr(L"name");
+		pProcedure->m_strBody = cProcedureNode.FindChild(L"Body").GetStringValue();
+
+		Vector<XmlNode> vParams = cProcedureNode.FindChildren(L"Param");
+		for (XmlNode& cParamNode : vParams)
+		{
+			DBModel::Param cParam;
+			cParam.m_strName = cParamNode.GetStringAttr(L"name");
+			cParam.m_strType = cParamNode.GetStringAttr(L"type");
+			pProcedure->m_vParameters.push_back(cParam);
+		}
+
+		m_vXmlProcedures.push_back(pProcedure);
+	}
+
+	Vector<XmlNode> vRemovedTables = cRoot.FindChildren(L"RemovedTable");
+	for (XmlNode& cRemovedTableNode : vRemovedTables)
+	{
+		m_setXmlRemovedTables.insert(cRemovedTableNode.GetStringAttr(L"name"));
+	}
 }
 
 bool DBSynchronizer::GatherDBTables()

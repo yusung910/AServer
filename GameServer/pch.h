@@ -17,6 +17,5 @@
 
 #include "CorePCH.h"
 
-
 using PlayerSessionRef = std::shared_ptr<class PlayerSession>;
 using PCRef = std::shared_ptr<class PC>;

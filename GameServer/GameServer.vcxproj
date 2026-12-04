@@ -190,6 +190,7 @@
     <ClCompile Include="ClientPacketHandler.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="GenProcedures.h" />
     <ClInclude Include="Lobby.h" />
     <ClInclude Include="PC.h" />
     <ClInclude Include="PlayerSession.h" />
@@ -204,6 +205,9 @@
     <ProjectReference Include="..\ServerCore\ServerCore.vcxproj">
       <Project>{6af1815f-9cd0-4251-998b-8f93eff6724f}</Project>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Xml Include="Account.xml" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

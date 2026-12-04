@@ -1,0 +1,261 @@
+import re
+import xml.etree.ElementTree as ET
+
+class XmlDBParser:
+    def __init__(self):
+        self.tables = {}
+        self.procedures = []
+
+    def parse_xml(self, path):
+        tree = ET.parse(path)
+        root = tree.getroot()
+        for child in root:
+            if child.tag == 'Table':
+                 self.tables[child.attrib['name']] = Table(child)
+        for child in root:
+            if child.tag == 'Procedure':
+                self.procedures.append(Procedure(child, self.tables))
+
+class Table:
+    def __init__(self, node):
+        self.name = node.attrib['name']
+        self.columns = {}       # column name -> binding type (int32, nvarchar ...)
+        self.fields = []        # struct DBRow::<Table> members (column order)
+        for child in node:
+            if child.tag == 'Column':
+                field = Field(child.attrib['name'], child.attrib['type'])
+                self.columns[field.column] = field.type
+                self.fields.append(field)
+
+    def find_field(self, column_name):
+        for field in self.fields:
+            if field.column.lower() == column_name.lower():
+                return field
+        return None
+
+# ------------------------------------------------------------------
+#  Field : one member of struct DBRow::<Table>
+#   naming : m_ + type prefix + ColumnName
+#     int32 m_i / int64 m_i64 / bool m_b / TIMESTAMP_STRUCT m_c
+#     (n)varchar(N) -> WCHAR m_sz[N+1] / varbinary(N) -> BYTE m_arr[N]
+# ------------------------------------------------------------------
+
+STRING_MAX_LEN = 4000
+BINARY_MAX_LEN = 8000
+
+class Field:
+    def __init__(self, column, sql_type):
+        self.column = column
+        self.type = ReplaceType(sql_type)
+        pascal = column[0].upper() + column[1:]
+
+        if self.type == 'nvarchar':
+            self.name = 'm_sz' + pascal
+            self.decl = 'WCHAR %s[%d] = {};' % (self.name, TypeLength(sql_type, STRING_MAX_LEN) + 1)
+        elif self.type == 'varbinary':
+            self.name = 'm_arr' + pascal
+            self.decl = 'BYTE %s[%d] = {};' % (self.name, TypeLength(sql_type, BINARY_MAX_LEN))
+        else:
+            prefix = { 'int32' : 'm_i', 'int64' : 'm_i64', 'bool' : 'm_b', 'TIMESTAMP_STRUCT' : 'm_c' }.get(self.type, 'm_')
+            self.name = prefix + pascal
+            init = '{}' if self.type == 'TIMESTAMP_STRUCT' else ('false' if self.type == 'bool' else '0')
+            self.decl = '%s %s = %s;' % (self.type, self.name, init)
+
+def TypeLength(sql_type, max_len):
+    match = re.search(r'\(\s*(\d+|max)\s*\)', sql_type, re.I)
+    if match is None or match.group(1).lower() == 'max':
+        return max_len
+    return int(match.group(1))
+
+class Procedure:
+    def __init__(self, node, tables):
+        name = node.attrib['name']
+        if name.startswith('sp'):
+            self.name = name[2:]
+        else:
+            self.name = name
+        self.params = []
+        self.columns = []
+        column_table = None
+        for child in node:
+            if child.tag == 'Param':
+                self.params.append(Param(child))
+            elif child.tag == 'Body':
+                self.columns, column_table = ParseColumns(child, tables, name)
+        self.questions = MakeQuestions(self.params)
+
+        # In_Row : every param matches a column of one table -> bind from struct
+        self.in_row = None
+        if len(self.params) > 0:
+            for table in tables.values():
+                fields = [table.find_field(param.name) for param in self.params]
+                if all(field is not None for field in fields):
+                    for param, field in zip(self.params, fields):
+                        param.field = field.name
+                    self.in_row = table.name
+                    break
+
+        # Out_Row : every result column comes from the FROM table -> bind to struct
+        self.out_row = None
+        if column_table is not None and len(self.columns) > 0:
+            fields = [column_table.find_field(column.source) for column in self.columns]
+            if all(field is not None for field in fields):
+                for column, field in zip(self.columns, fields):
+                    column.field = field.name
+                self.out_row = column_table.name
+
+class Param:
+    def __init__(self, node):
+        name = node.attrib['name'].replace('@', '')
+        self.name = name[0].upper() + name[1:]
+        self.type = ReplaceType(node.attrib['type'])
+        self.field = None
+
+class Column:
+    def __init__(self, name, type, source=None):
+        self.name = name[0].upper() + name[1:]
+        self.type = type
+        self.source = source if source is not None else name    # column name in the table
+        self.field = None
+
+# ------------------------------------------------------------------
+#  Result column parsing
+#   - only the LAST top-level SELECT (paren depth 0) is the result set
+#     (SELECTs inside IF EXISTS(...), sub queries are ignored)
+#   - comments / string literals are ignored
+#   - [bracket] names, alias.Column, [Db].[dbo].[Table] supported
+#   - "expr AS Alias" / "expr Alias" uses Alias as the column name
+# ------------------------------------------------------------------
+
+def StripComments(query):
+    query = re.sub(r'/\*.*?\*/', ' ', query, flags=re.S)
+    query = re.sub(r'--[^\n]*', ' ', query)
+    query = re.sub(r"N?'(?:[^']|'')*'", "''", query)
+    return query
+
+def TopLevelKeywordPositions(query, keyword):
+    positions = []
+    depth = 0
+    pattern = re.compile(r'\b' + keyword + r'\b', re.I)
+    idx = 0
+    while idx < len(query):
+        ch = query[idx]
+        if ch == '(':
+            depth += 1
+        elif ch == ')':
+            depth -= 1
+        elif depth == 0:
+            match = pattern.match(query, idx)
+            if match and (idx == 0 or not (query[idx-1].isalnum() or query[idx-1] in '_@#')):
+                positions.append(idx)
+                idx = match.end()
+                continue
+        idx += 1
+    return positions
+
+def SplitTopLevel(text, sep=','):
+    parts = []
+    depth = 0
+    current = ''
+    for ch in text:
+        if ch == '(':
+            depth += 1
+        elif ch == ')':
+            depth -= 1
+        if ch == sep and depth == 0:
+            parts.append(current)
+            current = ''
+        else:
+            current += ch
+    if current.strip():
+        parts.append(current)
+    return parts
+
+def StripName(name):
+    return name.strip().replace('[', '').replace(']', '')
+
+def LastNamePart(name):
+    return StripName(name).split('.')[-1]
+
+def ParseColumns(node, tables, proc_name):
+    columns = []
+    query = StripComments(node.text or '')
+
+    select_positions = TopLevelKeywordPositions(query, 'SELECT')
+    if len(select_positions) == 0:
+        return columns, None
+
+    select_idx = select_positions[-1]
+    rest = query[select_idx + len('SELECT'):]
+
+    from_positions = TopLevelKeywordPositions(rest, 'FROM')
+    if len(from_positions) == 0:
+        word = rest.strip().split()[0] if rest.strip() else ''
+        upper = word.upper()
+        if upper.startswith('@@ROWCOUNT'):
+            columns.append(Column('RowCount', 'int64'))
+        elif upper.startswith('@@IDENTITY') or upper.startswith('SCOPE_IDENTITY'):
+            columns.append(Column('Identity', 'int64'))
+        return columns, None
+
+    from_idx = from_positions[0]
+    select_list = rest[:from_idx]
+    from_words = rest[from_idx + len('FROM'):].strip().split()
+    if len(from_words) == 0:
+        raise Exception('[%s] FROM without table' % proc_name)
+
+    table_name = LastNamePart(from_words[0])
+    table = tables.get(table_name)
+    if table is None:
+        raise Exception('[%s] unknown table: %s' % (proc_name, table_name))
+
+    select_list = re.sub(r'^\s*(DISTINCT\s+)?(TOP\s*(\(\s*\d+\s*\)|\d+)\s+)?', '', select_list, flags=re.I)
+
+    for item in SplitTopLevel(select_list):
+        item = item.strip()
+        if item == '':
+            continue
+
+        alias_match = re.match(r'^(.*?)\s+(?:AS\s+)?(\[[^\]]+\]|\w+)$', item, re.I | re.S)
+        if alias_match:
+            expr = alias_match.group(1).strip()
+            column_name = StripName(alias_match.group(2))
+        else:
+            expr = item
+            column_name = LastNamePart(item)
+
+        source_name = LastNamePart(expr)
+        column_type = table.columns.get(source_name)
+        if column_type is None:
+            raise Exception('[%s] column type unknown: %s (table %s)' % (proc_name, item, table.name))
+
+        columns.append(Column(column_name, column_type, source_name))
+
+    return columns, table
+
+def MakeQuestions(params):
+    questions = ''
+    if len(params) != 0:
+        questions = '('
+        for idx, item in enumerate(params):
+            questions += '?'
+            if idx != (len(params)-1):
+                questions += ','
+        questions += ')'
+    return questions
+
+def ReplaceType(type):
+    lower = type.strip().lower()
+    if lower == 'bool' or lower == 'bit':
+        return 'bool'
+    if lower == 'int':
+        return 'int32'
+    if lower == 'bigint':
+        return 'int64'
+    if lower == 'datetime':
+        return 'TIMESTAMP_STRUCT'
+    if re.match(r'^n?(var)?char\b', lower):
+        return 'nvarchar'
+    if re.match(r'^varbinary\b', lower):
+        return 'varbinary'
+    return type

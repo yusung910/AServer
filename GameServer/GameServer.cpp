@@ -13,7 +13,8 @@
 #include "TaskQueue.h"
 #include "Lobby.h"
 #include "DBConnectionPool.h"
-#include "DBBind.h"
+#include "DBSynchronizer.h"
+#include "DBManager.h"
 enum
 {
     WORKER_TICK = 64
@@ -23,8 +24,8 @@ void DoWorkerTask(ServerServiceRef& pService)
 {
     while (true)
     {
-        l_i64EndTickCount = ::GetTickCount64();
-        pService->GetIOCPCore()->Dispatch();
+        l_i64EndTickCount = ::GetTickCount64() + WORKER_TICK;
+        pService->GetIOCPCore()->Dispatch(10);
 
         ThreadManager::DistributeReservedTasks();
 
@@ -36,8 +37,8 @@ int main()
 {
     ASSERT_CRASH(g_pDBConnectionPool->Connect(10, L"Driver={ODBC Driver 17 for SQL Server};Server=192.168.45.70,14350;Database=Account;UID=pgdba;PWD=ys137985246!"));
 
+    ASSERT_CRASH(g_pDBManager->Start(5));
     //
-
 
     ClientPacketHandler::Init();
 
@@ -53,10 +54,7 @@ int main()
     for (int i = 0; i < 5; i++)
     {
         g_pThreadManager->Launch([&pService]() {
-            while (true)
-            {
-                DoWorkerTask(pService);
-            }
+            DoWorkerTask(pService);
         });
     }
 

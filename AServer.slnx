@@ -9,6 +9,10 @@
       <Platform Project="AnyCPU" />
       <Build Project="false" />
     </Project>
+    <Project Path="Tools/ProcedureGenerator/ProcedureGenerator.pyproj" Type="888888a0-9f3d-457c-b088-3a5042f75d52" Id="f716dce7-8567-4ae1-8698-c77757b52d6c">
+      <Platform Project="AnyCPU" />
+      <Build Project="false" />
+    </Project>
   </Folder>
   <Folder Name="/솔루션 항목/">
     <File Path=".gitignore" />

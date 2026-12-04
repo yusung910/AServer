@@ -181,10 +181,6 @@
     <ClInclude Include="CoreMacro.h" />
     <ClInclude Include="CorePch.h" />
     <ClInclude Include="CoreTLS.h" />
-    <ClInclude Include="DBBind.h" />
-    <ClInclude Include="DBConnection.h" />
-    <ClInclude Include="DBConnectionPool.h" />
-    <ClInclude Include="DBModel.h" />
     <ClInclude Include="DBSynchronizer.h" />
     <ClInclude Include="DeadLockProfiler.h" />
     <ClInclude Include="GlobalTaskQueue.h" />
@@ -199,6 +195,10 @@
     <ClInclude Include="ObjectPool.h" />
     <ClInclude Include="PacketHandler.h" />
     <ClInclude Include="pch.h" />
+    <ClInclude Include="rapidxml.hpp" />
+    <ClInclude Include="rapidxml_iterators.hpp" />
+    <ClInclude Include="rapidxml_print.hpp" />
+    <ClInclude Include="rapidxml_utils.hpp" />
     <ClInclude Include="RecvBuffer.h" />
     <ClInclude Include="RefCounting.h" />
     <ClInclude Include="SendBuffer.h" />
@@ -211,6 +211,15 @@
     <ClInclude Include="ThreadManager.h" />
     <ClInclude Include="TypeCast.h" />
     <ClInclude Include="Types.h" />
+    <ClInclude Include="DBBind.h" />
+    <ClInclude Include="DBConnection.h" />
+    <ClInclude Include="DBConnectionPool.h" />
+    <ClInclude Include="DBManager.h" />
+    <ClInclude Include="DBModel.h" />
+    <ClInclude Include="DBTask.h" />
+    <ClInclude Include="DBTaskQueue.h" />
+    <ClInclude Include="XmlParser.h" />
+    <ClInclude Include="FileUtils.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Allocator.cpp" />
@@ -220,10 +229,6 @@
     <ClCompile Include="CoreGlobal.cpp" />
     <ClCompile Include="CorePch.cpp" />
     <ClCompile Include="CoreTLS.cpp" />
-    <ClCompile Include="DBBind.cpp" />
-    <ClCompile Include="DBConnection.cpp" />
-    <ClCompile Include="DBConnectionPool.cpp" />
-    <ClCompile Include="DBModel.cpp" />
     <ClCompile Include="DBSynchronizer.cpp" />
     <ClCompile Include="DeadLockProfiler.cpp" />
     <ClCompile Include="GlobalTaskQueue.cpp" />
@@ -253,6 +258,15 @@
     <ClCompile Include="TaskQueue.cpp" />
     <ClCompile Include="TaskTimer.cpp" />
     <ClCompile Include="ThreadManager.cpp" />
+    <ClCompile Include="DBBind.cpp" />
+    <ClCompile Include="DBConnection.cpp" />
+    <ClCompile Include="DBConnectionPool.cpp" />
+    <ClCompile Include="DBManager.cpp" />
+    <ClCompile Include="DBModel.cpp" />
+    <ClCompile Include="DBTask.cpp" />
+    <ClCompile Include="DBTaskQueue.cpp" />
+    <ClCompile Include="XmlParser.cpp" />
+    <ClCompile Include="FileUtils.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

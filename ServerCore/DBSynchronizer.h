@@ -42,9 +42,9 @@ public:
 	~DBSynchronizer();
 
 	bool		Synchronize(const WCHAR* szPath);
-    bool        GatheringDB();
 
 private:
+	void		ParseXmlDB(const WCHAR* szPath);
 	bool		GatherDBTables();
 	bool		GatherDBIndexes();
 	bool		GatherDBStoredProcedures();

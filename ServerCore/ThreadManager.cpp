@@ -54,7 +54,7 @@ void ThreadManager::DoGlobalTaskQueue()
     while (true)
     {
         uint64 i64Now = ::GetTickCount64();
-        if (i64Now < l_i64EndTickCount)
+        if (i64Now > l_i64EndTickCount)
             break;
 
         TaskQueueRef pTaskQueue = g_pGlobalTaskQueue->Pop();

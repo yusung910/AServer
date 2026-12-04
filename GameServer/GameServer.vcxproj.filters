@@ -25,6 +25,9 @@
     <Filter Include="5_Contents">
       <UniqueIdentifier>{03799611-58fd-458d-885a-54ea1d3a2ba8}</UniqueIdentifier>
     </Filter>
+    <Filter Include="6_DB">
+      <UniqueIdentifier>{cc5f2213-7ef6-4cd8-9491-89a952526df7}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="GameServer.cpp">
@@ -68,5 +71,13 @@
     <ClInclude Include="Lobby.h">
       <Filter>5_Contents</Filter>
     </ClInclude>
+    <ClInclude Include="GenProcedures.h">
+      <Filter>6_DB</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Xml Include="Account.xml">
+      <Filter>6_DB</Filter>
+    </Xml>
   </ItemGroup>
 </Project>

@@ -38,8 +38,11 @@ bool IOCPCore::Dispatch(uint32 iTimoutMS)
         case WAIT_TIMEOUT:
             return false;
         default:
-            IOCPObjectRef pIocpObject = pIocpEvent->m_pOwner;
-            pIocpObject->Dispatch(pIocpEvent, iNumOfBytes);
+            if(pIocpEvent != nullptr)
+            {
+                IOCPObjectRef pIocpObject = pIocpEvent->m_pOwner;
+                pIocpObject->Dispatch(pIocpEvent, iNumOfBytes);
+            }
             // TODO : 로그 생성
             break;
         }

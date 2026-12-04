@@ -35,6 +35,8 @@ USING_SHARED_PTR(SendBuffer);
 USING_SHARED_PTR(SendBufferChunk);
 USING_SHARED_PTR(Task);
 USING_SHARED_PTR(TaskQueue);
+USING_SHARED_PTR(DBTask);
+USING_SHARED_PTR(DBTaskQueue);
 
 #define SIZE16(val) static_cast<int16>(sizeof(val));
 #define SIZE32(val) static_cast<int32>(sizeof(val));
