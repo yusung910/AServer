@@ -6,6 +6,17 @@ enum
     WVARCHAR_MAX = 4000,
     BINARY_MAX = 8000
 };
+
+//Driver={ODBC Driver 17 for SQL Server};Server=192.168.45.70,14350;Database=Account;UID=pgdba;PWD=ys137985246!
+struct DBConnectionInfo
+{
+    String m_strDriver;
+    String m_strIP;
+    String m_strDatabase;
+    String m_strUID;
+    String m_strPWD;
+
+};
 class DBConnection
 {
 public:
@@ -67,5 +78,7 @@ private:
 private:
     SQLHDBC m_hConnection = SQL_NULL_HANDLE;
     SQLHSTMT m_hStatement = SQL_NULL_HANDLE;
+
+    DBConnectionInfo m_cDBConnectionInfo;
 };
 

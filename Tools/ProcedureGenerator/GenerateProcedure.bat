@@ -1,6 +1,6 @@
 @ECHO OFF
 REM ------------------------------------------------------------------
-REM  StoredProcedure binding generation (no pyinstaller needed)
+REM  StoredProcedure binding generation (python script, no exe build needed)
 REM   ProcedureGenerator.py : GameServer\Account.xml -> GameServer\GenProcedures.h
 REM
 REM  Usage:
@@ -34,20 +34,24 @@ IF NOT DEFINED PYTHON (
     ECHO [ERROR] Python not found.
     GOTO :ERROR
 )
+REM --- jinja2 missing -> install it once (user site) ---
 %PYTHON% -c "import jinja2" >NUL 2>&1
 IF ERRORLEVEL 1 (
-    ECHO [ERROR] jinja2 not installed:  %PYTHON% -m pip install jinja2
-    GOTO :ERROR
+    ECHO == jinja2 not installed, installing ==
+    %PYTHON% -m pip install --user jinja2
+    %PYTHON% -c "import jinja2" >NUL 2>&1
+    IF ERRORLEVEL 1 (
+        ECHO [ERROR] jinja2 install failed:  %PYTHON% -m pip install jinja2
+        GOTO :ERROR
+    )
 )
 
-REM --- ProcedureGenerator.py (Templates folder is relative -> run in script dir) ---
+REM --- ProcedureGenerator.py (run the script directly, GenProcs.exe not needed) ---
 ECHO == ProcedureGenerator.py ==
 ECHO  input  : %XML_PATH%
 ECHO  output : %OUTPUT_PATH%
-PUSHD "%SCRIPT_DIR%"
-%PYTHON% ProcedureGenerator.py --path="%XML_PATH%" --output="%OUTPUT_PATH%" >NUL
-IF ERRORLEVEL 1 ( POPD & GOTO :ERROR )
-POPD
+%PYTHON% "%SCRIPT_DIR%ProcedureGenerator.py" --path="%XML_PATH%" --output="%OUTPUT_PATH%" >NUL
+IF ERRORLEVEL 1 GOTO :ERROR
 
 ECHO == Done ==
 ENDLOCAL

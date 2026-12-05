@@ -4,6 +4,20 @@
 #include "DBConnectionPool.h"   // DBConnection.h도 함께 포함됨
 #include "DBTask.h"
 
+void DBManager::Init(XmlNode cDatabaseInfo)
+{
+    DBConnectInfo cDBConnectInfo;
+
+    cDBConnectInfo.m_strDriver = cDatabaseInfo.GetStringAttr(L"Driver");
+    cDBConnectInfo.m_strDatabase = cDatabaseInfo.GetStringAttr(L"Database");
+    cDBConnectInfo.m_strUID = cDatabaseInfo.GetStringAttr(L"UID");
+    cDBConnectInfo.m_strPWD = cDatabaseInfo.GetStringAttr(L"PWD");
+    cDBConnectInfo.m_strIP = cDatabaseInfo.GetStringAttr(L"IP");
+    cDBConnectInfo.m_iPort = cDatabaseInfo.GetInt32Attr(L"PORT");
+
+    m_cDBPool.Connect(cDBConnectInfo);
+}
+
 bool DBManager::Start(int32 iThreadCount)
 {
     m_bIsRunning.store(true);
@@ -26,7 +40,7 @@ void DBManager::Push(uint64 i64Key, DBTaskRef pTask)
 
 void DBManager::WorkerLoop(int32 iIndex)
 {
-    DBConnection* pConn = g_pDBConnectionPool->Pop();
+    DBConnection* pConn = m_cDBPool.Pop();
     ASSERT_CRASH(pConn != nullptr);                 // 풀 크기 >= DB 스레드 수
 
     DBTaskQueueRef pQueue = m_vecQueues[iIndex];
@@ -34,7 +48,7 @@ void DBManager::WorkerLoop(int32 iIndex)
     {
         pTask->Execute(pConn);
     }
-    g_pDBConnectionPool->Push(pConn);
+    m_cDBPool.Push(pConn);
 }
 
 void DBManager::Stop()

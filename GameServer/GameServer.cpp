@@ -15,6 +15,7 @@
 #include "DBConnectionPool.h"
 #include "DBSynchronizer.h"
 #include "DBManager.h"
+#include "XmlParser.h"
 enum
 {
     WORKER_TICK = 64
@@ -35,9 +36,22 @@ void DoWorkerTask(ServerServiceRef& pService)
 
 int main()
 {
-    ASSERT_CRASH(g_pDBConnectionPool->Connect(10, L"Driver={ODBC Driver 17 for SQL Server};Server=192.168.45.70,14350;Database=Account;UID=pgdba;PWD=ys137985246!"));
 
-    ASSERT_CRASH(g_pDBManager->Start(5));
+    //ASSERT_CRASH(g_pDBConnectionPool->Connect(10, L"Driver={ODBC Driver 17 for SQL Server};Server=192.168.45.70,14350;Database=Account;UID=pgdba;PWD=ys137985246!"));
+
+    XmlNode cRoot;
+    XmlParser cParser;
+    ASSERT_CRASH(cParser.ParseFromFile(L"", OUT cRoot));
+
+    Vector<XmlNode> vDatabases = cRoot.FindChildren(L"Database");
+    for (XmlNode cDBNode : vDatabases)
+    {
+        int32 m_DBID = cDBNode.GetInt32Attr(L"ID");
+        
+        g_mapDBManager[m_DBID]->init(cDBNode);
+    }
+
+    //ASSERT_CRASH(g_pDBManager->Start(5));
     //
 
     ClientPacketHandler::Init();

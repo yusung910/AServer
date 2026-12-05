@@ -48,36 +48,21 @@ bool Handle_CSLoginReq(PacketSessionRef& pSession, Protocol::CSLoginReq& cPkt)
     const uint64 i64Key = std::hash<String>{}(strAccountID);         // 같은 계정 → 같은 DB 스레드
 
     // ── 2. DB 결과를 담을 그릇 (DB 스레드가 쓰고, 콜백이 읽음) ──
-    struct LoginResult
-    {
-        int32 iAccountSeq = 0;
-        WCHAR szAccountID[256] = {};
-        int32 iAccountStatus = 0;
-        int32 iAccountType = 0;
-        int32 iLoginPlatformType = 0;
-        int32 iClientType = 0;
-        int32 iAppVersion = 0;
-        int32 iBuildType = 0;
-        int32 iConnectServerID = 0;
-        int32 iIPAddress32 = 0;
-        TIMESTAMP_STRUCT cCreateDate = {};
-        TIMESTAMP_STRUCT cUpdateDate = {};
-    };
-    auto pParam = MakeShared<LoginResult>();
-    pParam->szAccountID = strAccountID;
+    auto pParam = MakeShared<DBRow::Account_spGet>();
+    pParam->SetAccountID(strAccountID);
 
-    DBTaskRef pcDBTask = MakeShared<DBTask>(g_pGlobalTaskQueue
-        // ① DB 스레드에서 실행: 세션/패킷/게임 객체 사용 금지
-        , [strAccountID, pParam](DBConnection* pConn) -> bool
-        {
-        
+    //DBTaskRef pcDBTask = MakeShared<DBTask>(g_pGlobalTaskQueue
+    //    // ① DB 스레드에서 실행: 세션/패킷/게임 객체 사용 금지
+    //    , [strAccountID, pParam](DBConnection* pConn) -> bool
+    //    {
+    //    
+    //        return true;
+    //    }
+    //    , [&]() -> bool{
+    //        return true;
+    //    });
 
-        }
-        , [&](){
-            
-    });
-
-    g_pDBManager->Push(0, pcDBTask);
+    //g_pDBManager->Push(0, pcDBTask);
 
     auto pSendBuffer = ClientPacketHandler::MakeSendBuffer(cLoginAck);
     pPlayerSession->Send(pSendBuffer);

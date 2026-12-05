@@ -12,32 +12,33 @@ class XmlDBParser:
         for child in root:
             if child.tag == 'Table':
                  self.tables[child.attrib['name']] = Table(child)
+        row_names = set()
         for child in root:
             if child.tag == 'Procedure':
-                self.procedures.append(Procedure(child, self.tables))
+                proc = Procedure(child, self.tables)
+                if proc.row is not None:
+                    if proc.row in row_names:
+                        raise Exception('[%s] duplicate struct name: DBRow::%s' % (child.attrib['name'], proc.row))
+                    row_names.add(proc.row)
+                self.procedures.append(proc)
 
 class Table:
     def __init__(self, node):
         self.name = node.attrib['name']
         self.columns = {}       # column name -> binding type (int32, nvarchar ...)
-        self.fields = []        # struct DBRow::<Table> members (column order)
+        self.sql_types = {}     # column name -> sql type as written (varchar(255) ...)
         for child in node:
             if child.tag == 'Column':
-                field = Field(child.attrib['name'], child.attrib['type'])
-                self.columns[field.column] = field.type
-                self.fields.append(field)
-
-    def find_field(self, column_name):
-        for field in self.fields:
-            if field.column.lower() == column_name.lower():
-                return field
-        return None
+                column = child.attrib['name']
+                self.columns[column] = ReplaceType(child.attrib['type'])
+                self.sql_types[column] = child.attrib['type']
 
 # ------------------------------------------------------------------
-#  Field : one member of struct DBRow::<Table>
+#  Field : one member of struct DBRow::<Row>
 #   naming : m_ + type prefix + ColumnName
 #     int32 m_i / int64 m_i64 / bool m_b / TIMESTAMP_STRUCT m_c
 #     (n)varchar(N) -> WCHAR m_sz[N+1] / varbinary(N) -> BYTE m_arr[N]
+#   nvarchar / TIMESTAMP_STRUCT also get Set<Column> / Get<Column>
 # ------------------------------------------------------------------
 
 STRING_MAX_LEN = 4000
@@ -48,6 +49,7 @@ class Field:
         self.column = column
         self.type = ReplaceType(sql_type)
         pascal = column[0].upper() + column[1:]
+        self.pascal = pascal
 
         if self.type == 'nvarchar':
             self.name = 'm_sz' + pascal
@@ -76,33 +78,42 @@ class Procedure:
             self.name = name
         self.params = []
         self.columns = []
-        column_table = None
         for child in node:
             if child.tag == 'Param':
                 self.params.append(Param(child))
             elif child.tag == 'Body':
-                self.columns, column_table = ParseColumns(child, tables, name)
+                self.columns, _ = ParseColumns(child, tables, name)
         self.questions = MakeQuestions(self.params)
 
-        # In_Row : every param matches a column of one table -> bind from struct
-        self.in_row = None
-        if len(self.params) > 0:
-            for table in tables.values():
-                fields = [table.find_field(param.name) for param in self.params]
-                if all(field is not None for field in fields):
-                    for param, field in zip(self.params, fields):
-                        param.field = field.name
-                    self.in_row = table.name
-                    break
+        # DBRow::<Name>_spGet : procedure returns a result set -> struct of its result columns
+        #   spGetAccount -> Account_spGet / spInsertAccount -> InsertAccount_spGet
+        self.row = None
+        self.fields = []
+        if len(self.columns) > 0:
+            base = self.name[3:] if self.name.startswith('Get') and len(self.name) > 3 else self.name
+            self.row = base + '_spGet'
+            for column in self.columns:
+                field = Field(column.name, column.sql_type)
+                column.field = field.name
+                self.fields.append(field)
 
-        # Out_Row : every result column comes from the FROM table -> bind to struct
-        self.out_row = None
-        if column_table is not None and len(self.columns) > 0:
-            fields = [column_table.find_field(column.source) for column in self.columns]
+        # Out_Row : bind every result column to the struct
+        self.out_row = self.row
+
+        # In_Row : every param matches a result column -> bind from the same struct
+        self.in_row = None
+        if self.row is not None and len(self.params) > 0:
+            fields = [self.find_field(param.name) for param in self.params]
             if all(field is not None for field in fields):
-                for column, field in zip(self.columns, fields):
-                    column.field = field.name
-                self.out_row = column_table.name
+                for param, field in zip(self.params, fields):
+                    param.field = field.name
+                self.in_row = self.row
+
+    def find_field(self, column_name):
+        for field in self.fields:
+            if field.column.lower() == column_name.lower():
+                return field
+        return None
 
 class Param:
     def __init__(self, node):
@@ -112,9 +123,10 @@ class Param:
         self.field = None
 
 class Column:
-    def __init__(self, name, type, source=None):
+    def __init__(self, name, type, source=None, sql_type=None):
         self.name = name[0].upper() + name[1:]
         self.type = type
+        self.sql_type = sql_type if sql_type is not None else type   # length info for WCHAR[N] / BYTE[N]
         self.source = source if source is not None else name    # column name in the table
         self.field = None
 
@@ -229,7 +241,7 @@ def ParseColumns(node, tables, proc_name):
         if column_type is None:
             raise Exception('[%s] column type unknown: %s (table %s)' % (proc_name, item, table.name))
 
-        columns.append(Column(column_name, column_type, source_name))
+        columns.append(Column(column_name, column_type, source_name, table.sql_types[source_name]))
 
     return columns, table
 

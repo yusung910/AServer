@@ -14,6 +14,7 @@
 #include "Protocol.pb.h"
 #include "Struct.pb.h"
 #include "Enum.pb.h"
+#include "GenProcedures.h"
 
 #include "CorePCH.h"
 

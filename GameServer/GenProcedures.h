@@ -2,15 +2,80 @@
 #include "Types.h"
 #include <windows.h>
 #include "DBBind.h"
+#include <algorithm>
+#include <cwchar>
+#include <string_view>
 
 /*------------------------------------------------------------
-    DBRow : table columns as struct (generated from <Table>)
-     - fill the struct and pass it with In_Row / Out_Row
+    DBRow : result columns as struct (procedures returning a result set)
+     - spGet<Name> -> DBRow::<Name>_spGet, others -> DBRow::<ProcName>_spGet
+     - fill / read it with In_Row / Out_Row
+     - string / datetime columns have Set<Column> / Get<Column>
+     - datetime to string : ToString(row.GetCreateDate(), L"%Y-%m-%d") (DBBind.h)
 -------------------------------------------------------------*/
 namespace DBRow
 {
-    struct Account
+    struct InsertAccount_spGet
     {
+        int64 m_i64Identity = 0;
+    };
+
+    struct Account_spGet
+    {
+        // truncated to fit the buffer, always null terminated
+        void SetAccountID(std::wstring_view sv)
+        {
+            const size_t len = (std::min)(sv.size(), _countof(m_szAccountID) - 1);
+            ::wmemcpy(m_szAccountID, sv.data(), len);
+            m_szAccountID[len] = L'\0';
+        }
+        const WCHAR* GetAccountID() const { return m_szAccountID; }
+        void SetCreateDate(const TIMESTAMP_STRUCT& v) { m_cCreateDate = v; }
+        void SetCreateDate(const SYSTEMTIME& st)
+        {
+            m_cCreateDate.year = static_cast<SQLSMALLINT>(st.wYear);
+            m_cCreateDate.month = st.wMonth;
+            m_cCreateDate.day = st.wDay;
+            m_cCreateDate.hour = st.wHour;
+            m_cCreateDate.minute = st.wMinute;
+            m_cCreateDate.second = st.wSecond;
+            m_cCreateDate.fraction = static_cast<SQLUINTEGER>(st.wMilliseconds) * 1000000;   // ns
+        }
+        const TIMESTAMP_STRUCT& GetCreateDate() const { return m_cCreateDate; }
+        void GetCreateDate(OUT SYSTEMTIME& st) const
+        {
+            st = {};
+            st.wYear = static_cast<WORD>(m_cCreateDate.year);
+            st.wMonth = m_cCreateDate.month;
+            st.wDay = m_cCreateDate.day;
+            st.wHour = m_cCreateDate.hour;
+            st.wMinute = m_cCreateDate.minute;
+            st.wSecond = m_cCreateDate.second;
+            st.wMilliseconds = static_cast<WORD>(m_cCreateDate.fraction / 1000000);
+        }
+        void SetUpdateDate(const TIMESTAMP_STRUCT& v) { m_cUpdateDate = v; }
+        void SetUpdateDate(const SYSTEMTIME& st)
+        {
+            m_cUpdateDate.year = static_cast<SQLSMALLINT>(st.wYear);
+            m_cUpdateDate.month = st.wMonth;
+            m_cUpdateDate.day = st.wDay;
+            m_cUpdateDate.hour = st.wHour;
+            m_cUpdateDate.minute = st.wMinute;
+            m_cUpdateDate.second = st.wSecond;
+            m_cUpdateDate.fraction = static_cast<SQLUINTEGER>(st.wMilliseconds) * 1000000;   // ns
+        }
+        const TIMESTAMP_STRUCT& GetUpdateDate() const { return m_cUpdateDate; }
+        void GetUpdateDate(OUT SYSTEMTIME& st) const
+        {
+            st = {};
+            st.wYear = static_cast<WORD>(m_cUpdateDate.year);
+            st.wMonth = m_cUpdateDate.month;
+            st.wDay = m_cUpdateDate.day;
+            st.wHour = m_cUpdateDate.hour;
+            st.wMinute = m_cUpdateDate.minute;
+            st.wSecond = m_cUpdateDate.second;
+            st.wMilliseconds = static_cast<WORD>(m_cUpdateDate.fraction / 1000000);
+        }
         int32 m_iAccountSeq = 0;
         WCHAR m_szAccountID[256] = {};
         int32 m_iAccountStatus = 0;
@@ -56,18 +121,10 @@ namespace SP
     	void In_IPAddress32(int32&& v) { _iPAddress32 = std::move(v); BindParam(8, _iPAddress32); };
     	void Out_Identity(OUT int64& v) { BindCol(0, v); };
 
-    	// bind every param from struct (struct must stay alive until Execute)
-    	void In_Row(DBRow::Account& row)
+    	// bind every result column to struct (filled on Fetch)
+    	void Out_Row(OUT DBRow::InsertAccount_spGet& row)
     	{
-    		BindParam(0, row.m_szAccountID);
-    		BindParam(1, row.m_iAccountStatus);
-    		BindParam(2, row.m_iAccountType);
-    		BindParam(3, row.m_iLoginPlatformType);
-    		BindParam(4, row.m_iClientType);
-    		BindParam(5, row.m_iAppVersion);
-    		BindParam(6, row.m_iBuildType);
-    		BindParam(7, row.m_iConnectServerID);
-    		BindParam(8, row.m_iIPAddress32);
+    		BindCol(0, row.m_i64Identity);
     	}
 
     private:
@@ -103,13 +160,13 @@ namespace SP
     	void Out_UpdateDate(OUT TIMESTAMP_STRUCT& v) { BindCol(11, v); };
 
     	// bind every param from struct (struct must stay alive until Execute)
-    	void In_Row(DBRow::Account& row)
+    	void In_Row(DBRow::Account_spGet& row)
     	{
     		BindParam(0, row.m_szAccountID);
     	}
 
     	// bind every result column to struct (filled on Fetch)
-    	void Out_Row(OUT DBRow::Account& row)
+    	void Out_Row(OUT DBRow::Account_spGet& row)
     	{
     		BindCol(0, row.m_iAccountSeq);
     		BindCol(1, row.m_szAccountID);

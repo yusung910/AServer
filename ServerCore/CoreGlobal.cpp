@@ -16,9 +16,8 @@ MemoryManager* g_pMemoryManager = nullptr;
 SendBufferManager* g_pSendBufferManager = nullptr;
 GlobalTaskQueue* g_pGlobalTaskQueue = nullptr;
 TaskTimer* g_pTaskTimer = nullptr;
-DBConnectionPool* g_pDBConnectionPool = nullptr;
 ConsoleLog* g_pConsoleLog = nullptr;
-DBManager* g_pDBManager = nullptr;
+Map<int32, DBManager*>* g_mapDBManager = nullptr;
 
 class CoreGlobal
 {
@@ -28,28 +27,34 @@ public:
         g_pThreadManager = new ThreadManager();
         g_pDeadLockProfiler = new DeadLockProfiler();
         g_pMemoryManager = new MemoryManager();
+
+        g_mapDBManager = new Map<int32, DBManager*>();
+
         g_pSendBufferManager = new SendBufferManager();
         g_pGlobalTaskQueue = new GlobalTaskQueue();
         g_pTaskTimer = new TaskTimer();
-        g_pDBConnectionPool = new DBConnectionPool();
         g_pConsoleLog = new ConsoleLog();
-        g_pDBManager = new DBManager();
         SocketUtils::Init();
     }
 
 
     ~CoreGlobal()
     {
-        g_pDBManager->Stop();
+        for (auto pDBManger : *g_mapDBManager)
+        {
+            pDBManger.second->Stop();
+        }
+        g_pThreadManager->Join();
+        
+        delete g_mapDBManager;
         delete g_pThreadManager;
-        delete g_pDBManager;
         delete g_pDeadLockProfiler;
         delete g_pMemoryManager;
         delete g_pSendBufferManager;
         delete g_pGlobalTaskQueue;
         delete g_pTaskTimer;
-        delete g_pDBConnectionPool;
         delete g_pConsoleLog;
+
         SocketUtils::Clear();
     }
 

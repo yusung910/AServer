@@ -1,5 +1,8 @@
 ﻿#pragma once
 #include "DBConnection.h"
+#include <ctime>
+#include <cwchar>
+#include <string>
 
 //ParamCount, ColumnCount
 template<int32 ParamCount, int32 ColumnCount>
@@ -110,4 +113,26 @@ protected:
     uint32 m_iParamFlag;
     uint32 m_iColumnFlag;
 };
+
+// datetime column -> string
+//  szFormat : wcsftime format (%Y %m %d %H %M %S %a %b ...), empty on failure / unset value
+inline std::wstring ToString(const TIMESTAMP_STRUCT& cTime, const WCHAR* szFormat = L"%Y-%m-%d %H:%M:%S")
+{
+    if (cTime.month < 1 || cTime.month > 12 || cTime.day < 1 || cTime.day > 31)
+        return {};
+
+    std::tm tm = {};
+    tm.tm_year = cTime.year - 1900;
+    tm.tm_mon = cTime.month - 1;
+    tm.tm_mday = cTime.day;
+    tm.tm_hour = cTime.hour;
+    tm.tm_min = cTime.minute;
+    tm.tm_sec = cTime.second;
+    tm.tm_isdst = -1;
+    ::_mkgmtime(&tm);   // fills tm_wday / tm_yday (no timezone shift)
+
+    WCHAR szBuffer[256] = {};
+    const size_t len = ::wcsftime(szBuffer, _countof(szBuffer), szFormat, &tm);
+    return std::wstring(szBuffer, len);
+}
 
