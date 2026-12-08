@@ -1,17 +1,19 @@
 #pragma once
 class PlayerSession;
 
-using PlayerSessionRef = std::shared_ptr<PlayerSession>;
 class PlayerSessionManager
 {
 public:
     void Add(PlayerSessionRef pSession);
     void Remove(PlayerSessionRef pSession);
+    PlayerSessionRef Find(uint64 i64SessionID);
     void Broadcast(SendBufferRef pSendBuffer);
+
+    void Send(uint64 i64SessionID, SendBufferRef pSendBuffer);
 private:
     USE_LOCK;
-    Set<PlayerSessionRef> m_setSessions;
+    Map<uint64, PlayerSessionRef> m_mapAccount;
 };
 
 
-extern PlayerSessionManager g_cSessionManager;
+extern PlayerSessionManager g_pSessionManager;

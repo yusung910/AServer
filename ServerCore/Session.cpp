@@ -5,6 +5,8 @@
 
 Session::Session() : m_cRecvBuffer(BUFFER_SIZE)
 {
+    static Atomic<uint64> s_i64SessionIDGen = 1;
+    m_i64SessionID = s_i64SessionIDGen.fetch_add(1);
     m_hSocket = SocketUtils::CreateSocket();
 }
 
@@ -53,7 +55,10 @@ void Session::Disconnect(const WCHAR* szCause)
     // temp
     std::wcout << "Disconnect : " << szCause << std::endl;
 
-    RegisterDisconnect();
+    if (false == RegisterDisconnect())
+    {
+        ProcessDisconnect();
+    };
 }
 
 HANDLE Session::GetHandle()
@@ -300,13 +305,13 @@ void Session::HandleError(int32 iErrorCode)
     {
     case WSAECONNRESET:
     case WSAECONNABORTED:
-        Disconnect(L"HandleError");
         break;
     default:
         //to do:추후 스레드로 로그를 기록하게끔 변경
         std::cout << "Handle Error : " << iErrorCode << std::endl;
         break;
     }
+    Disconnect(L"HandleError");
 }
 
 
@@ -337,7 +342,8 @@ int32 PacketSession::OnRecv(BYTE* pBuffer, int32 iLen)
             break;
 
         PacketHeader cHeader = *(reinterpret_cast<PacketHeader*>(&pBuffer[iProcessLen]));
-
+        if (cHeader.m_iSize < sizeof(PacketHeader))
+            return -1;
         //헤더에 기록된 패킷 크기를 파싱 할 수 있어야 한다.
         if (iDataSize < cHeader.m_iSize)
             break;

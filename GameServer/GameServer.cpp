@@ -12,18 +12,23 @@
 #include "Task.h"
 #include "TaskQueue.h"
 #include "Lobby.h"
+#include "Login.h"
 #include "DBConnectionPool.h"
-#include "DBSynchronizer.h"
 #include "DBManager.h"
 #include "XmlParser.h"
+#include "Global.h"
+
 enum
 {
     WORKER_TICK = 64
 };
 
+Atomic<bool> g_bServerRunning = true;
+ServerServiceRef g_pGameService = nullptr;
+
 void DoWorkerTask(ServerServiceRef& pService)
 {
-    while (true)
+    while (g_bServerRunning)
     {
         l_i64EndTickCount = ::GetTickCount64() + WORKER_TICK;
         pService->GetIOCPCore()->Dispatch(10);
@@ -36,42 +41,79 @@ void DoWorkerTask(ServerServiceRef& pService)
 
 int main()
 {
-
-    //ASSERT_CRASH(g_pDBConnectionPool->Connect(10, L"Driver={ODBC Driver 17 for SQL Server};Server=192.168.45.70,14350;Database=Account;UID=pgdba;PWD=ys137985246!"));
+    ::SetConsoleOutputCP(CP_UTF8);     // 콘솔이 출력 바이트를 UTF-8로 해석
+    ::SetConsoleCP(CP_UTF8);           // 입력(exit 명령 등)도 UTF-8
+    std::setlocale(LC_ALL, ".UTF8");   // wprintf 계열이 와이드 → UTF-8로 변환하도록
 
     XmlNode cRoot;
     XmlParser cParser;
-    ASSERT_CRASH(cParser.ParseFromFile(L"", OUT cRoot));
+    ASSERT_CRASH(cParser.ParseFromFile(L"DBConfig.xml", OUT cRoot));
 
     Vector<XmlNode> vDatabases = cRoot.FindChildren(L"Database");
     for (XmlNode cDBNode : vDatabases)
     {
-        int32 m_DBID = cDBNode.GetInt32Attr(L"ID");
-        
-        g_mapDBManager[m_DBID]->init(cDBNode);
+        int32 iDBID = cDBNode.GetInt32Attr(L"ID");
+        int32 iDBThreadCount = cDBNode.GetInt32Attr(L"ThreadCount");
+
+        //DB ID가 중복이면 크래시
+        ASSERT_CRASH(g_mapDBManager->find(iDBID) == g_mapDBManager->end());
+
+        DBManager* pDBManager = new DBManager();
+        pDBManager->Init(cDBNode);
+
+        if (g_mapDBManager->emplace(iDBID, pDBManager).second)
+            pDBManager->Start(iDBThreadCount);
+
     }
 
-    //ASSERT_CRASH(g_pDBManager->Start(5));
-    //
-
     ClientPacketHandler::Init();
+    g_pLogin = MakeShared<Login>();
+    g_pLobby = MakeShared<Lobby>();
 
-    ServerServiceRef pService = MakeShared<ServerService>(
+    ServerServiceRef pGameService = MakeShared<ServerService>(
         NetworkAddress(L"0.0.0.0", 7878),
         MakeShared<IOCPCore>(),
         MakeShared<PlayerSession>,
         100
     );
 
-    ASSERT_CRASH(pService->Start());
-
+    ASSERT_CRASH(pGameService->Start());
+    
     for (int i = 0; i < 5; i++)
     {
-        g_pThreadManager->Launch([&pService]() {
-            DoWorkerTask(pService);
+        g_pThreadManager->Launch([&pGameService]() {
+            DoWorkerTask(pGameService);
         });
     }
 
+    //to do 별도 스레드로 키보드로 입력 받은 명령어 처리하게 하자.
+    std::wstring strCmd;
+    while (std::getline(std::wcin, strCmd))
+    {
+        if (strCmd == L"exit")
+            break;
+    }
+
+    pGameService->CloseService();
+
+    // 세션 정리를 기다림 (Disconnect는 비동기, 제한 시간 5초)
+    const uint64 i64Deadline = ::GetTickCount64() + 5000;
+    while (pGameService->GetCurrentSessionCount() > 0 && ::GetTickCount64() < i64Deadline)
+        std::this_thread::sleep_for(std::chrono::milliseconds(10));
+
+    // ③ 남은 DB 작업을 처리하고 DB 스레드 종료
+    for (auto& [iID, pDBManager] : *g_mapDBManager)
+        pDBManager->Stop();
+
+    // ④ 로직 워커 종료
+    g_bServerRunning.store(false);
     g_pThreadManager->Join();
+
+    // ⑤ 순환 참조 끊기
+    pGameService->ReleaseService();
+    pGameService = nullptr;
+
+    g_pLobby = nullptr;
+    g_pLogin = nullptr;
     return 0;
 }

@@ -58,7 +58,19 @@ bool Listener::StartAccept(ServerServiceRef pService)
 
 void Listener::CloseSocket()
 {
+    if (m_bIsClosed.exchange(true))
+        return;
     SocketUtils::Close(m_hSocket);
+}
+
+void Listener::Release()
+{
+    for (AcceptEvent* pEvt : m_vAcceptEvents)
+    {
+        pEvt->m_pOwner = nullptr;
+        pEvt->m_pSession = nullptr;
+    }
+    m_pService = nullptr;
 }
 
 HANDLE Listener::GetHandle()
@@ -76,6 +88,8 @@ void Listener::Dispatch(IOCPEvent* pIocpEvent, int32 iNumOfBytes)
 
 void Listener::RegisterAccept(AcceptEvent* pAcceptEvent)
 {
+    if (m_bIsClosed.load())
+        return;
     SessionRef pSession = m_pService->CreateSession(); // Register IOCP
 
     pAcceptEvent->Init();
@@ -97,6 +111,8 @@ void Listener::RegisterAccept(AcceptEvent* pAcceptEvent)
 
 void Listener::ProcessAccept(AcceptEvent* pAcceptEvent)
 {
+    if (m_bIsClosed.load())
+        return;
     //Client의 연결 요청을 받기 전에 생성해놓은 Session객체를 호출
     SessionRef pSession = pAcceptEvent->m_pSession;
     if (false == SocketUtils::SetUpdateAcceptSocket(pSession->GetSocket(), m_hSocket))

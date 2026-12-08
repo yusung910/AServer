@@ -5,7 +5,7 @@
 void Lock::WriteLock(const char* szName)
 {
 #ifdef _DEBUG
-    g_pDeadLockProfiler->PushLock(szName);
+    if (g_pDeadLockProfiler) g_pDeadLockProfiler->PushLock(szName);
 #endif // _DEBUG
 
     //동일한 쓰레드가 소유하고 있다면 무조건 성공
@@ -45,7 +45,7 @@ void Lock::WriteLock(const char* szName)
 void Lock::WriteUnlock(const char* szName)
 {
 #ifdef _DEBUG
-    g_pDeadLockProfiler->PopLock(szName);
+    if (g_pDeadLockProfiler) g_pDeadLockProfiler->PopLock(szName);
 #endif // _DEBUG
 
     //ReadLock 다 풀기 전에는 WriteUnlock 불가
@@ -61,7 +61,7 @@ void Lock::WriteUnlock(const char* szName)
 void Lock::ReadLock(const char* szName)
 {
 #ifdef _DEBUG
-    g_pDeadLockProfiler->PushLock(szName);
+    if (g_pDeadLockProfiler) g_pDeadLockProfiler->PushLock(szName);
 #endif // _DEBUG
 
     // 동일한 쓰레드가 소유하고 있을 경우 무조건 성공
@@ -99,7 +99,7 @@ void Lock::ReadLock(const char* szName)
 void Lock::ReadUnlock(const char* szName)
 {
 #ifdef _DEBUG
-    g_pDeadLockProfiler->PopLock(szName);
+    if (g_pDeadLockProfiler) g_pDeadLockProfiler->PopLock(szName);
 #endif // _DEBUG
     if ((m_iLockFlag.fetch_sub(1) & READ_COUNT_MASK) == 0)
         CRASH("MULTIPLE_UNLOCK");

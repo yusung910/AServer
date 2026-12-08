@@ -186,7 +186,7 @@ String Helpers::RemoveWhiteSpace(const String& strSrc)
 	String strRet = strSrc;
 
 	strRet.erase(
-		std::remove_if(strRet.begin(), strRet.end(), [=](WCHAR chValue) { return ::isspace(chValue); }),
+		std::remove_if(strRet.begin(), strRet.end(), [=](WCHAR chValue) { return ::iswspace(chValue); }),
 		strRet.end());
 
 	return strRet;

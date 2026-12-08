@@ -2,14 +2,21 @@
 #include "PlayerSession.h"
 #include "PlayerSessionManager.h"
 #include "ClientPacketHandler.h"
+#include "Lobby.h"
 
 void PlayerSession::OnConnected()
 {
-    g_cSessionManager.Add(std::static_pointer_cast<PlayerSession>(shared_from_this()));
+    g_pSessionManager.Add(std::static_pointer_cast<PlayerSession>(shared_from_this()));
 }
 void PlayerSession::OnDisconnected()
 {
-    g_cSessionManager.Remove(std::static_pointer_cast<PlayerSession>(shared_from_this()));
+    g_pSessionManager.Remove(std::static_pointer_cast<PlayerSession>(shared_from_this()));
+    // PlayerSession::OnDisconnected
+    if (LobbyRef pLobby = g_pLobby)
+    {
+        const uint64 i64SessionID = GetSessionID();
+        pLobby->DoAsync([pLobby, i64SessionID]() { pLobby->Leave(i64SessionID); });
+    }
 }
 
 void PlayerSession::OnRecvPacket(BYTE* pBuffer, int32 iLen)

@@ -10,6 +10,8 @@ enum class EventType : uint8
     //PreRecv, 제로 바이트 send 관련.
     Recv,
     Send,
+    Error,
+    Max
 };
 
 //---------------------------------------------

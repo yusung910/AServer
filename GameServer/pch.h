@@ -14,9 +14,11 @@
 #include "Protocol.pb.h"
 #include "Struct.pb.h"
 #include "Enum.pb.h"
+#include "CorePCH.h"
 #include "GenProcedures.h"
 
-#include "CorePCH.h"
 
-using PlayerSessionRef = std::shared_ptr<class PlayerSession>;
-using PCRef = std::shared_ptr<class PC>;
+USING_SHARED_PTR(Login)
+USING_SHARED_PTR(Lobby)
+USING_SHARED_PTR(PC)
+USING_SHARED_PTR(PlayerSession)

@@ -2,18 +2,27 @@
 #include "PlayerSessionManager.h"
 #include "PlayerSession.h"
 
-PlayerSessionManager g_cSessionManager;
+PlayerSessionManager g_pSessionManager;
 
 void PlayerSessionManager::Add(PlayerSessionRef pSession)
 {
     WRITE_LOCK;
-    m_setSessions.insert(pSession);
+    m_mapAccount.emplace(pSession->GetSessionID(), pSession);
 }
 
 void PlayerSessionManager::Remove(PlayerSessionRef pSession)
 {
     WRITE_LOCK;
-    m_setSessions.erase(pSession);
+    m_mapAccount.erase(pSession->GetSessionID());
+}
+
+PlayerSessionRef PlayerSessionManager::Find(uint64 i64SessionID)
+{
+    READ_LOCK;
+    auto it = m_mapAccount.find(i64SessionID);
+    if (it == m_mapAccount.end())
+        return nullptr;
+    return it->second;
 }
 
 void PlayerSessionManager::Broadcast(SendBufferRef pSendBuffer)
@@ -38,8 +47,21 @@ void PlayerSessionManager::Broadcast(SendBufferRef pSendBuffer)
     // iocp 통신을 통해서 실행되게 되므로 별도의 쓰레드에서 실행하기 때문
 
     //결국 포인터의 생명주기 때문
-    for(PlayerSessionRef pSession : m_setSessions)
+    for (auto& [i64SessionID, pSession] : m_mapAccount)
     {
         pSession->Send(pSendBuffer);
+    }
+}
+
+void PlayerSessionManager::Send(uint64 i64SessionID, SendBufferRef pSendBuffer)
+{
+    PlayerSessionRef pSession = Find(i64SessionID);
+    if (pSession)
+    {
+        pSession->Send(pSendBuffer);
+    }
+    else
+    {
+        std::cout << "SessionID : " << i64SessionID << " Is null";
     }
 }

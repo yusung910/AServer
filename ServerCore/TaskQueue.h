@@ -12,7 +12,7 @@ public:
     };
 
     template<typename T, typename ReturnType, typename... Args>
-    void DoAsync(ReturnType(T::*_funcCallback)(Args...), Args... args)
+    void DoAsync(ReturnType(T::* _funcCallback)(Args...), Args... args)
     {
         std::shared_ptr<T> pcOwner = std::static_pointer_cast<T>(shared_from_this());
         Push(ObjectPool<Task>::MakeShared(pcOwner, _funcCallback, std::forward<Args>(args)...));
@@ -32,10 +32,15 @@ public:
         g_pTaskTimer->Reserve(i64TickAfter, shared_from_this(), pTask);
     };
 
+    template<typename SPType, typename OwnerType, typename... FnArgs, typename... CallArgs>
+    bool RequestDB(DBType eType, uint64 i64Key, DBRow<SPType> cRow,
+        void (OwnerType::* fnCallback)(bool, DBRow<SPType>&, FnArgs...), CallArgs&&... args);
+
+
 public:
     void Push(TaskRef pcTask, bool bIsPushOnly = false);
     void Execute();
-    
+
 private:
     LockQueue<TaskRef> m_TaskQueue;
     Atomic<int32> m_iTaskCount;

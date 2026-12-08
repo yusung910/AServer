@@ -186,6 +186,18 @@
     <ClInclude Include="FileUtils.h">
       <Filter>99_Utils</Filter>
     </ClInclude>
+    <ClInclude Include="DefineEnum.h">
+      <Filter>2_Define</Filter>
+    </ClInclude>
+    <ClInclude Include="DBConnectionGuard.h">
+      <Filter>9_DB</Filter>
+    </ClInclude>
+    <ClInclude Include="DBRequest.h">
+      <Filter>9_DB</Filter>
+    </ClInclude>
+    <ClInclude Include="StringUtils.h">
+      <Filter>99_Utils</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="CorePCH.cpp">
@@ -306,6 +318,9 @@
       <Filter>9_DB</Filter>
     </ClCompile>
     <ClCompile Include="FileUtils.cpp">
+      <Filter>99_Utils</Filter>
+    </ClCompile>
+    <ClCompile Include="StringUtils.cpp">
       <Filter>99_Utils</Filter>
     </ClCompile>
   </ItemGroup>

@@ -33,6 +33,8 @@ bool IOCPCore::Dispatch(uint32 iTimoutMS)
     else
     {
         int32 iErrCode = ::WSAGetLastError();
+        
+
         switch (iErrCode)
         {
         case WAIT_TIMEOUT:
@@ -41,6 +43,7 @@ bool IOCPCore::Dispatch(uint32 iTimoutMS)
             if(pIocpEvent != nullptr)
             {
                 IOCPObjectRef pIocpObject = pIocpEvent->m_pOwner;
+                pIocpEvent->m_eEventType = EventType::Error;
                 pIocpObject->Dispatch(pIocpEvent, iNumOfBytes);
             }
             // TODO : 로그 생성

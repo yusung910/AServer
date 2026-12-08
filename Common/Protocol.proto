@@ -68,7 +68,7 @@ message SCLoginAck
 {
 	bool isSuccess = 1;
 	string message = 2;
-	repeated PlayerInfo playerInfo = 3;
+	PlayerInfo playerInfo = 3;
 }
 
 message CSEnterGameReq
@@ -80,18 +80,17 @@ message SCEnterGameAck
 {
 	bool isSuccess = 1;
 	string message = 2;
-	repeated PlayerInfo playerInfo = 3;
+	PlayerInfo playerInfo = 3;
 }
 
 message CSChatReq
 {
-	uint64 playerId = 1;
+	uint64 AccountSeq = 1;
 	string message = 2;
 }
 
 message SCChatAck
 {
-	bool isSuccess = 1;
 	string message = 2;
 	PlayerInfo playerInfo = 3;
 }

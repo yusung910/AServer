@@ -24,6 +24,7 @@ public:
     virtual bool Start() abstract;
     virtual ~Service();
     virtual void CloseService();
+    virtual void ReleaseService() {};
 
     bool CanStart() { return m_fnSessionFactory != nullptr; };
     void SetSessionFactory(SessionFactory fnFunc) { m_fnSessionFactory = fnFunc; }
@@ -39,7 +40,11 @@ public:
     ServiceType GetServiceType() { return m_eType; }
     NetworkAddress GetNetworkAddress() { return m_cNetAddr; }
     IOCPCoreRef& GetIOCPCore() { return m_pIocpCore; }
-
+    Map<uint64, SessionRef> GetSessions()
+    {
+        WRITE_LOCK;
+        return m_mapSessions;
+    }
 
 protected:
     USE_LOCK;
@@ -48,11 +53,11 @@ protected:
     NetworkAddress m_cNetAddr = {};
     IOCPCoreRef m_pIocpCore;
 
-    Set<SessionRef> m_setSessions;
-    int32 m_iSessionCount = 0;
+    Atomic<int32> m_iSessionCount = 0;
     int32 m_iMaxSessionCount = 0;
     SessionFactory m_fnSessionFactory;
 
+    Map<uint64, SessionRef> m_mapSessions;
 };
 
 //-------------------------------------------------
@@ -64,6 +69,7 @@ public:
     ClientService(NetworkAddress cTargetAddr, IOCPCoreRef pCore, SessionFactory fnFactory, int32 iMaxSessionCount = 1);
     virtual ~ClientService() {};
     virtual bool Start() override;
+    virtual void ReleaseService() override;
 };
 
 //-------------------------------------------------
@@ -75,8 +81,8 @@ public:
     ServerService(NetworkAddress cAddr, IOCPCoreRef pCore, SessionFactory fnFactory, int32 iMaxSessionCount = 1);
     virtual ~ServerService() {};
     virtual bool Start() override;
-    virtual void CloseService();
-
+    virtual void CloseService() override;
+    virtual void ReleaseService() override;
 private:
     ListenerRef m_pListener = nullptr;
 };

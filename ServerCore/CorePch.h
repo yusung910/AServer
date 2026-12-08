@@ -1,10 +1,11 @@
 #pragma once
 
 #include "Types.h"
+#include "DefineEnum.h"
+#include "Container.h"
 #include "CoreMacro.h"
 #include "CoreTLS.h"
 #include "CoreGlobal.h"
-#include "Container.h"
 
 #include <chrono>
 
@@ -31,3 +32,8 @@
 #include "ConsoleLog.h"
 #include "DBBind.h"
 #include "FileUtils.h"
+#include "DBConnectionPool.h"
+#include "DBManager.h"
+#include "DBRequest.h"
+
+#include "StringUtils.h"

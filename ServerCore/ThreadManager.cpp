@@ -15,17 +15,20 @@ ThreadManager::~ThreadManager()
     Join();
 }
 
+std::thread ThreadManager::CreateThread(std::function<void(void)> fnCallback)
+{
+    return std::thread([fnCallback]() {
+        InitTLS();
+        fnCallback();
+        DestroyTLS();
+    });
+}
+
 void ThreadManager::Launch(std::function<void(void)> fnCallback)
 {
     LockGuard cGuard(m_cLock);
 
-    m_vThreads.push_back(std::thread([=]()
-    {
-        InitTLS();
-        fnCallback();
-        DestroyTLS();
-    }));
-
+    m_vThreads.push_back(CreateThread(std::move(fnCallback)));
 }
 
 void ThreadManager::Join()

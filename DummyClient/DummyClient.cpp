@@ -5,51 +5,24 @@
 #include "ThreadManager.h"
 #include "BufferReader.h"
 #include "ServerPacketHandler.h"
+#include "ClientSession.h"
 
-class ServerSession : public PacketSession
-{
-public:
-    ~ServerSession()
-    {
-        std::cout << "~ServerSession" << std::endl;;
-    }
-
-    virtual void OnConnected() override
-    {
-        Protocol::CSLoginReq cPkt;
-        auto pSendBuffer = ServerPacketHandler::MakeSendBuffer(cPkt);
-        Send(pSendBuffer);
-        //std::cout << "Connected Server!!" << std::endl;
-    }
-    virtual void OnRecvPacket(BYTE* pBuffer, int32 iLen) override
-    {
-        PacketSessionRef pSession = GetPacketSessionRef();
-        PacketHeader* pcHeader = reinterpret_cast<PacketHeader*>(pBuffer);
-        ServerPacketHandler::HandlePacket(pSession, pBuffer, iLen);
-    }
-
-    virtual void OnSend(int32 iLen) override
-    {
-        //std::cout << "OnSend Length = " << len << std::endl;
-    }
-
-    virtual void OnDisconnected() override
-    {
-        //std::cout << "On Disconnected!!" << std::endl;
-    }
-};
 
 int main()
 {
+    ::SetConsoleOutputCP(CP_UTF8);     // 콘솔이 출력 바이트를 UTF-8로 해석
+    ::SetConsoleCP(CP_UTF8);           // 입력(exit 명령 등)도 UTF-8
+    std::setlocale(LC_ALL, ".UTF8");   // wprintf 계열이 와이드 → UTF-8로 변환하도록
+
     ServerPacketHandler::Init();
 
     std::this_thread::sleep_for(std::chrono::milliseconds(1000));
 
     ClientServiceRef pService = MakeShared<ClientService>(
-        NetworkAddress(L"192.168.40.75", 7878),
+        NetworkAddress(L"192.168.45.70", 7878),
         MakeShared<IOCPCore>(),
-        MakeShared<ServerSession>,
-        1
+        MakeShared<ClientSession>,
+        5
     );
 
     ASSERT_CRASH(pService->Start());
@@ -62,6 +35,17 @@ int main()
                 pService->GetIOCPCore()->Dispatch();
             }
             });
+    }
+
+    while (true)
+    {
+        std::this_thread::sleep_for(std::chrono::seconds(1));
+        for (auto& [i64SessionID, pSession] : pService->GetSessions())
+        {
+            auto pClientSession = std::static_pointer_cast<ClientSession>(pSession);
+            if (pClientSession->m_bEntered.load())
+                pClientSession->SendRandomChat();
+        }
     }
 
     g_pThreadManager->Join();

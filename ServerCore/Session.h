@@ -40,7 +40,7 @@ public:
     SOCKET GetSocket() { return m_hSocket; }
     bool IsConnected() { return m_bConnected; }
     SessionRef GetSessionRef() { return std::static_pointer_cast<Session>(shared_from_this()); }
-
+    uint64 GetSessionID() const { return m_i64SessionID; }
 private:
     //interface
     virtual HANDLE GetHandle() override;
@@ -74,6 +74,7 @@ private:
     SOCKET m_hSocket = INVALID_SOCKET;
     NetworkAddress m_cNetAddr = {};
     Atomic<bool> m_bConnected = false;
+    uint64 m_i64SessionID = 0;
 
 private:
     USE_LOCK;

@@ -13,6 +13,7 @@ public:
     ThreadManager();
     ~ThreadManager();
 
+    static std::thread CreateThread(std::function<void(void)> fnCallback);
     void Launch(std::function<void(void)> fnCallback);
     void Join();
 

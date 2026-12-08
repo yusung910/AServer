@@ -129,12 +129,18 @@ void DBSynchronizer::ParseXmlDB(const WCHAR* szPath)
 			const WCHAR* szIdentity = cColumnNode.GetStringAttr(L"identity");
 			if (::wcslen(szIdentity) > 0)
 			{
-				std::wregex cPattern(L"(\d+),(\d+)");
+				// raw string literal: in a normal literal "\d" becomes "d" (C4129)
+				std::wregex cPattern(LR"(\s*(\d+)\s*,\s*(\d+)\s*)");
 				std::wcmatch cMatch;
-				ASSERT_CRASH(std::regex_match(szIdentity, OUT cMatch, cPattern));
+				if (std::regex_match(szIdentity, OUT cMatch, cPattern) == false)
+				{
+					std::wcout << L"Invalid identity format: " << pTable->m_strName << L"." << pColumn->m_strName
+						<< L" = \"" << szIdentity << L"\"" << std::endl;
+					CRASH("INVALID_IDENTITY");
+				}
 				pColumn->m_bIdentity = true;
-				pColumn->m_i64SeedValue = _wtoi(cMatch[1].str().c_str());
-				pColumn->m_i64IncrementValue = _wtoi(cMatch[2].str().c_str());
+				pColumn->m_i64SeedValue = _wtoi64(cMatch[1].str().c_str());
+				pColumn->m_i64IncrementValue = _wtoi64(cMatch[2].str().c_str());
 			}
 
 			pColumn->m_strDefault = cColumnNode.GetStringAttr(L"default");

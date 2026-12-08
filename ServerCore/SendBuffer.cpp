@@ -109,5 +109,10 @@ void SendBufferManager::Push(SendBufferChunkRef pBuffer)
 void SendBufferManager::PushGlobal(SendBufferChunk* pBuffer)
 {
     std::cout << "PushGlobal SendBufferChunk" << std::endl;
+    if (g_pSendBufferManager == nullptr)
+    {
+        xdelete(pBuffer);
+        return;
+    }
     g_pSendBufferManager->Push(SendBufferChunkRef(pBuffer, PushGlobal));
 }

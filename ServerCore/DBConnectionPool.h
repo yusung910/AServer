@@ -9,7 +9,7 @@ struct DBConnectInfo
     int32 m_iPort = 0;          // 0 -> driver default (1433)
     String m_strUID;
     String m_strPWD;
-    int32 m_iThreadCount = 1;
+    int32 m_iDBConnectionPoolCount = 1;
 
     // Driver={...};Server=IP,Port;Database=...;UID=...;PWD=...
     //  returned by value : the caller owns the string (use .c_str() while it is alive)
@@ -75,9 +75,11 @@ public:
     void Push(DBConnection* pConnection);
 
 private:
-    USE_LOCK;
     SQLHENV m_hEnviroment = SQL_NULL_HANDLE;
     Vector<DBConnection*> m_vConnections;
     DBConnectInfo m_cConnectionInfo;
+    Mutex m_cMutex;
+    CondVar m_cCondVar;
+    int32 m_iTotalConnectionCount = 0;
 };
 

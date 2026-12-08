@@ -7,7 +7,6 @@ enum
     BINARY_MAX = 8000
 };
 
-//Driver={ODBC Driver 17 for SQL Server};Server=192.168.45.70,14350;Database=Account;UID=pgdba;PWD=ys137985246!
 struct DBConnectionInfo
 {
     String m_strDriver;

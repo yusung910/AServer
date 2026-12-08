@@ -10,7 +10,7 @@
         <Column name="AppVersion" type="int" notnull="true" />
         <Column name="BuildType" type="int" notnull="true" />
         <Column name="ConnectServerID" type="int" notnull="true" />
-        <Column name="IPAddress32" type="int" notnull="true" />
+        <Column name="IPAddress" type="int" notnull="true" default ="''"/>
         <Column name="CreateDate" type="datetime" notnull="true" />
         <Column name="UpdateDate" type="datetime" notnull="true" />
         <Index type="clustered">
@@ -28,7 +28,7 @@
         <Param name="@AppVersion" type="int"/>
         <Param name="@BuildType" type="int"/>
         <Param name="@ConnectServerID" type="int"/>
-        <Param name="@IPAddress32" type="int"/>
+        <Param name="@IPAddress" type="varchar(45)"/>
         <Body>
             <![CDATA[
                 SET NOCOUNT ON;
@@ -41,13 +41,13 @@
                     INSERT INTO dbo.Account
                     (
                         AccountID, AccountStatus, AccountType, LoginPlatformType, ClientType,
-                        AppVersion, BuildType, ConnectServerID, IPAddress32,
+                        AppVersion, BuildType, ConnectServerID, IPAddress,
                         CreateDate, UpdateDate
                     )
                     VALUES
                     (
                         @AccountID, @AccountStatus, @AccountType, @LoginPlatformType, @ClientType,
-                        @AppVersion, @BuildType, @ConnectServerID, @IPAddress32,
+                        @AppVersion, @BuildType, @ConnectServerID, @IPAddress,
                         GETDATE(), GETDATE()
                     );
 
@@ -77,7 +77,7 @@
                   ,[AppVersion]
                   ,[BuildType]
                   ,[ConnectServerID]
-                  ,[IPAddress32]
+                  ,[IPAddress]
                   ,[CreateDate]
                   ,[UpdateDate]
               FROM [Account].[dbo].[Account]

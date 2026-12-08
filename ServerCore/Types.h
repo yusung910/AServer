@@ -44,3 +44,7 @@ USING_SHARED_PTR(DBTaskQueue);
 #define LEN32(arr) static_cast<int32>(sizeof(arr)/sizeof(arr[0]))
 
 #define _STOMP
+
+
+template<typename SPType>
+using DBRow = typename SPType::RowType;

@@ -8,4 +8,9 @@ extern class TaskTimer* g_pTaskTimer;
 
 extern class DeadLockProfiler* g_pDeadLockProfiler;
 extern class ConsoleLog* g_pConsoleLog;
-extern DBManager* g_mapDBManager[(int32)DBType::MAX];
+
+class DBManager;
+extern Map<int32, DBManager*>* g_mapDBManager;
+
+DBManager* GetDBManager(DBType eType);
+bool PushDBTask(DBType eType, uint64 i64Key, DBTaskRef pTask);

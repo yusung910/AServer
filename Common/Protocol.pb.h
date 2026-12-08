@@ -648,28 +648,10 @@ class SCLoginAck final :
   // accessors -------------------------------------------------------
 
   enum : int {
-    kPlayerInfoFieldNumber = 3,
     kMessageFieldNumber = 2,
+    kPlayerInfoFieldNumber = 3,
     kIsSuccessFieldNumber = 1,
   };
-  // repeated .Protocol.PlayerInfo playerInfo = 3;
-  int playerinfo_size() const;
-  private:
-  int _internal_playerinfo_size() const;
-  public:
-  void clear_playerinfo();
-  ::Protocol::PlayerInfo* mutable_playerinfo(int index);
-  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::PlayerInfo >*
-      mutable_playerinfo();
-  private:
-  const ::Protocol::PlayerInfo& _internal_playerinfo(int index) const;
-  ::Protocol::PlayerInfo* _internal_add_playerinfo();
-  public:
-  const ::Protocol::PlayerInfo& playerinfo(int index) const;
-  ::Protocol::PlayerInfo* add_playerinfo();
-  const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::PlayerInfo >&
-      playerinfo() const;
-
   // string message = 2;
   void clear_message();
   const std::string& message() const;
@@ -683,6 +665,24 @@ class SCLoginAck final :
   inline PROTOBUF_ALWAYS_INLINE void _internal_set_message(const std::string& value);
   std::string* _internal_mutable_message();
   public:
+
+  // .Protocol.PlayerInfo playerInfo = 3;
+  bool has_playerinfo() const;
+  private:
+  bool _internal_has_playerinfo() const;
+  public:
+  void clear_playerinfo();
+  const ::Protocol::PlayerInfo& playerinfo() const;
+  PROTOBUF_MUST_USE_RESULT ::Protocol::PlayerInfo* release_playerinfo();
+  ::Protocol::PlayerInfo* mutable_playerinfo();
+  void set_allocated_playerinfo(::Protocol::PlayerInfo* playerinfo);
+  private:
+  const ::Protocol::PlayerInfo& _internal_playerinfo() const;
+  ::Protocol::PlayerInfo* _internal_mutable_playerinfo();
+  public:
+  void unsafe_arena_set_allocated_playerinfo(
+      ::Protocol::PlayerInfo* playerinfo);
+  ::Protocol::PlayerInfo* unsafe_arena_release_playerinfo();
 
   // bool isSuccess = 1;
   void clear_issuccess();
@@ -700,8 +700,8 @@ class SCLoginAck final :
   template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
   typedef void InternalArenaConstructable_;
   typedef void DestructorSkippable_;
-  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::PlayerInfo > playerinfo_;
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr message_;
+  ::Protocol::PlayerInfo* playerinfo_;
   bool issuccess_;
   mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   friend struct ::TableStruct_Protocol_2eproto;
@@ -962,28 +962,10 @@ class SCEnterGameAck final :
   // accessors -------------------------------------------------------
 
   enum : int {
-    kPlayerInfoFieldNumber = 3,
     kMessageFieldNumber = 2,
+    kPlayerInfoFieldNumber = 3,
     kIsSuccessFieldNumber = 1,
   };
-  // repeated .Protocol.PlayerInfo playerInfo = 3;
-  int playerinfo_size() const;
-  private:
-  int _internal_playerinfo_size() const;
-  public:
-  void clear_playerinfo();
-  ::Protocol::PlayerInfo* mutable_playerinfo(int index);
-  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::PlayerInfo >*
-      mutable_playerinfo();
-  private:
-  const ::Protocol::PlayerInfo& _internal_playerinfo(int index) const;
-  ::Protocol::PlayerInfo* _internal_add_playerinfo();
-  public:
-  const ::Protocol::PlayerInfo& playerinfo(int index) const;
-  ::Protocol::PlayerInfo* add_playerinfo();
-  const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::PlayerInfo >&
-      playerinfo() const;
-
   // string message = 2;
   void clear_message();
   const std::string& message() const;
@@ -997,6 +979,24 @@ class SCEnterGameAck final :
   inline PROTOBUF_ALWAYS_INLINE void _internal_set_message(const std::string& value);
   std::string* _internal_mutable_message();
   public:
+
+  // .Protocol.PlayerInfo playerInfo = 3;
+  bool has_playerinfo() const;
+  private:
+  bool _internal_has_playerinfo() const;
+  public:
+  void clear_playerinfo();
+  const ::Protocol::PlayerInfo& playerinfo() const;
+  PROTOBUF_MUST_USE_RESULT ::Protocol::PlayerInfo* release_playerinfo();
+  ::Protocol::PlayerInfo* mutable_playerinfo();
+  void set_allocated_playerinfo(::Protocol::PlayerInfo* playerinfo);
+  private:
+  const ::Protocol::PlayerInfo& _internal_playerinfo() const;
+  ::Protocol::PlayerInfo* _internal_mutable_playerinfo();
+  public:
+  void unsafe_arena_set_allocated_playerinfo(
+      ::Protocol::PlayerInfo* playerinfo);
+  ::Protocol::PlayerInfo* unsafe_arena_release_playerinfo();
 
   // bool isSuccess = 1;
   void clear_issuccess();
@@ -1014,8 +1014,8 @@ class SCEnterGameAck final :
   template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
   typedef void InternalArenaConstructable_;
   typedef void DestructorSkippable_;
-  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::PlayerInfo > playerinfo_;
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr message_;
+  ::Protocol::PlayerInfo* playerinfo_;
   bool issuccess_;
   mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   friend struct ::TableStruct_Protocol_2eproto;
@@ -1138,7 +1138,7 @@ class CSChatReq final :
 
   enum : int {
     kMessageFieldNumber = 2,
-    kPlayerIdFieldNumber = 1,
+    kAccountSeqFieldNumber = 1,
   };
   // string message = 2;
   void clear_message();
@@ -1154,13 +1154,13 @@ class CSChatReq final :
   std::string* _internal_mutable_message();
   public:
 
-  // uint64 playerId = 1;
-  void clear_playerid();
-  ::PROTOBUF_NAMESPACE_ID::uint64 playerid() const;
-  void set_playerid(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  // uint64 AccountSeq = 1;
+  void clear_accountseq();
+  ::PROTOBUF_NAMESPACE_ID::uint64 accountseq() const;
+  void set_accountseq(::PROTOBUF_NAMESPACE_ID::uint64 value);
   private:
-  ::PROTOBUF_NAMESPACE_ID::uint64 _internal_playerid() const;
-  void _internal_set_playerid(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  ::PROTOBUF_NAMESPACE_ID::uint64 _internal_accountseq() const;
+  void _internal_set_accountseq(::PROTOBUF_NAMESPACE_ID::uint64 value);
   public:
 
   // @@protoc_insertion_point(class_scope:Protocol.CSChatReq)
@@ -1171,7 +1171,7 @@ class CSChatReq final :
   typedef void InternalArenaConstructable_;
   typedef void DestructorSkippable_;
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr message_;
-  ::PROTOBUF_NAMESPACE_ID::uint64 playerid_;
+  ::PROTOBUF_NAMESPACE_ID::uint64 accountseq_;
   mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   friend struct ::TableStruct_Protocol_2eproto;
 };
@@ -1294,7 +1294,6 @@ class SCChatAck final :
   enum : int {
     kMessageFieldNumber = 2,
     kPlayerInfoFieldNumber = 3,
-    kIsSuccessFieldNumber = 1,
   };
   // string message = 2;
   void clear_message();
@@ -1328,15 +1327,6 @@ class SCChatAck final :
       ::Protocol::PlayerInfo* playerinfo);
   ::Protocol::PlayerInfo* unsafe_arena_release_playerinfo();
 
-  // bool isSuccess = 1;
-  void clear_issuccess();
-  bool issuccess() const;
-  void set_issuccess(bool value);
-  private:
-  bool _internal_issuccess() const;
-  void _internal_set_issuccess(bool value);
-  public:
-
   // @@protoc_insertion_point(class_scope:Protocol.SCChatAck)
  private:
   class _Internal;
@@ -1346,7 +1336,6 @@ class SCChatAck final :
   typedef void DestructorSkippable_;
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr message_;
   ::Protocol::PlayerInfo* playerinfo_;
-  bool issuccess_;
   mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   friend struct ::TableStruct_Protocol_2eproto;
 };
@@ -1571,41 +1560,90 @@ inline void SCLoginAck::set_allocated_message(std::string* message) {
   // @@protoc_insertion_point(field_set_allocated:Protocol.SCLoginAck.message)
 }
 
-// repeated .Protocol.PlayerInfo playerInfo = 3;
-inline int SCLoginAck::_internal_playerinfo_size() const {
-  return playerinfo_.size();
+// .Protocol.PlayerInfo playerInfo = 3;
+inline bool SCLoginAck::_internal_has_playerinfo() const {
+  return this != internal_default_instance() && playerinfo_ != nullptr;
 }
-inline int SCLoginAck::playerinfo_size() const {
-  return _internal_playerinfo_size();
+inline bool SCLoginAck::has_playerinfo() const {
+  return _internal_has_playerinfo();
 }
-inline ::Protocol::PlayerInfo* SCLoginAck::mutable_playerinfo(int index) {
-  // @@protoc_insertion_point(field_mutable:Protocol.SCLoginAck.playerInfo)
-  return playerinfo_.Mutable(index);
+inline const ::Protocol::PlayerInfo& SCLoginAck::_internal_playerinfo() const {
+  const ::Protocol::PlayerInfo* p = playerinfo_;
+  return p != nullptr ? *p : reinterpret_cast<const ::Protocol::PlayerInfo&>(
+      ::Protocol::_PlayerInfo_default_instance_);
 }
-inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::PlayerInfo >*
-SCLoginAck::mutable_playerinfo() {
-  // @@protoc_insertion_point(field_mutable_list:Protocol.SCLoginAck.playerInfo)
-  return &playerinfo_;
-}
-inline const ::Protocol::PlayerInfo& SCLoginAck::_internal_playerinfo(int index) const {
-  return playerinfo_.Get(index);
-}
-inline const ::Protocol::PlayerInfo& SCLoginAck::playerinfo(int index) const {
+inline const ::Protocol::PlayerInfo& SCLoginAck::playerinfo() const {
   // @@protoc_insertion_point(field_get:Protocol.SCLoginAck.playerInfo)
-  return _internal_playerinfo(index);
+  return _internal_playerinfo();
 }
-inline ::Protocol::PlayerInfo* SCLoginAck::_internal_add_playerinfo() {
-  return playerinfo_.Add();
+inline void SCLoginAck::unsafe_arena_set_allocated_playerinfo(
+    ::Protocol::PlayerInfo* playerinfo) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(playerinfo_);
+  }
+  playerinfo_ = playerinfo;
+  if (playerinfo) {
+    
+  } else {
+    
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.SCLoginAck.playerInfo)
 }
-inline ::Protocol::PlayerInfo* SCLoginAck::add_playerinfo() {
-  ::Protocol::PlayerInfo* _add = _internal_add_playerinfo();
-  // @@protoc_insertion_point(field_add:Protocol.SCLoginAck.playerInfo)
-  return _add;
+inline ::Protocol::PlayerInfo* SCLoginAck::release_playerinfo() {
+  
+  ::Protocol::PlayerInfo* temp = playerinfo_;
+  playerinfo_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
 }
-inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::PlayerInfo >&
-SCLoginAck::playerinfo() const {
-  // @@protoc_insertion_point(field_list:Protocol.SCLoginAck.playerInfo)
+inline ::Protocol::PlayerInfo* SCLoginAck::unsafe_arena_release_playerinfo() {
+  // @@protoc_insertion_point(field_release:Protocol.SCLoginAck.playerInfo)
+  
+  ::Protocol::PlayerInfo* temp = playerinfo_;
+  playerinfo_ = nullptr;
+  return temp;
+}
+inline ::Protocol::PlayerInfo* SCLoginAck::_internal_mutable_playerinfo() {
+  
+  if (playerinfo_ == nullptr) {
+    auto* p = CreateMaybeMessage<::Protocol::PlayerInfo>(GetArenaForAllocation());
+    playerinfo_ = p;
+  }
   return playerinfo_;
+}
+inline ::Protocol::PlayerInfo* SCLoginAck::mutable_playerinfo() {
+  ::Protocol::PlayerInfo* _msg = _internal_mutable_playerinfo();
+  // @@protoc_insertion_point(field_mutable:Protocol.SCLoginAck.playerInfo)
+  return _msg;
+}
+inline void SCLoginAck::set_allocated_playerinfo(::Protocol::PlayerInfo* playerinfo) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete reinterpret_cast< ::PROTOBUF_NAMESPACE_ID::MessageLite*>(playerinfo_);
+  }
+  if (playerinfo) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper<
+            ::PROTOBUF_NAMESPACE_ID::MessageLite>::GetOwningArena(
+                reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(playerinfo));
+    if (message_arena != submessage_arena) {
+      playerinfo = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, playerinfo, submessage_arena);
+    }
+    
+  } else {
+    
+  }
+  playerinfo_ = playerinfo;
+  // @@protoc_insertion_point(field_set_allocated:Protocol.SCLoginAck.playerInfo)
 }
 
 // -------------------------------------------------------------------
@@ -1702,65 +1740,114 @@ inline void SCEnterGameAck::set_allocated_message(std::string* message) {
   // @@protoc_insertion_point(field_set_allocated:Protocol.SCEnterGameAck.message)
 }
 
-// repeated .Protocol.PlayerInfo playerInfo = 3;
-inline int SCEnterGameAck::_internal_playerinfo_size() const {
-  return playerinfo_.size();
+// .Protocol.PlayerInfo playerInfo = 3;
+inline bool SCEnterGameAck::_internal_has_playerinfo() const {
+  return this != internal_default_instance() && playerinfo_ != nullptr;
 }
-inline int SCEnterGameAck::playerinfo_size() const {
-  return _internal_playerinfo_size();
+inline bool SCEnterGameAck::has_playerinfo() const {
+  return _internal_has_playerinfo();
 }
-inline ::Protocol::PlayerInfo* SCEnterGameAck::mutable_playerinfo(int index) {
-  // @@protoc_insertion_point(field_mutable:Protocol.SCEnterGameAck.playerInfo)
-  return playerinfo_.Mutable(index);
+inline const ::Protocol::PlayerInfo& SCEnterGameAck::_internal_playerinfo() const {
+  const ::Protocol::PlayerInfo* p = playerinfo_;
+  return p != nullptr ? *p : reinterpret_cast<const ::Protocol::PlayerInfo&>(
+      ::Protocol::_PlayerInfo_default_instance_);
 }
-inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::PlayerInfo >*
-SCEnterGameAck::mutable_playerinfo() {
-  // @@protoc_insertion_point(field_mutable_list:Protocol.SCEnterGameAck.playerInfo)
-  return &playerinfo_;
-}
-inline const ::Protocol::PlayerInfo& SCEnterGameAck::_internal_playerinfo(int index) const {
-  return playerinfo_.Get(index);
-}
-inline const ::Protocol::PlayerInfo& SCEnterGameAck::playerinfo(int index) const {
+inline const ::Protocol::PlayerInfo& SCEnterGameAck::playerinfo() const {
   // @@protoc_insertion_point(field_get:Protocol.SCEnterGameAck.playerInfo)
-  return _internal_playerinfo(index);
+  return _internal_playerinfo();
 }
-inline ::Protocol::PlayerInfo* SCEnterGameAck::_internal_add_playerinfo() {
-  return playerinfo_.Add();
+inline void SCEnterGameAck::unsafe_arena_set_allocated_playerinfo(
+    ::Protocol::PlayerInfo* playerinfo) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(playerinfo_);
+  }
+  playerinfo_ = playerinfo;
+  if (playerinfo) {
+    
+  } else {
+    
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.SCEnterGameAck.playerInfo)
 }
-inline ::Protocol::PlayerInfo* SCEnterGameAck::add_playerinfo() {
-  ::Protocol::PlayerInfo* _add = _internal_add_playerinfo();
-  // @@protoc_insertion_point(field_add:Protocol.SCEnterGameAck.playerInfo)
-  return _add;
+inline ::Protocol::PlayerInfo* SCEnterGameAck::release_playerinfo() {
+  
+  ::Protocol::PlayerInfo* temp = playerinfo_;
+  playerinfo_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
 }
-inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::PlayerInfo >&
-SCEnterGameAck::playerinfo() const {
-  // @@protoc_insertion_point(field_list:Protocol.SCEnterGameAck.playerInfo)
+inline ::Protocol::PlayerInfo* SCEnterGameAck::unsafe_arena_release_playerinfo() {
+  // @@protoc_insertion_point(field_release:Protocol.SCEnterGameAck.playerInfo)
+  
+  ::Protocol::PlayerInfo* temp = playerinfo_;
+  playerinfo_ = nullptr;
+  return temp;
+}
+inline ::Protocol::PlayerInfo* SCEnterGameAck::_internal_mutable_playerinfo() {
+  
+  if (playerinfo_ == nullptr) {
+    auto* p = CreateMaybeMessage<::Protocol::PlayerInfo>(GetArenaForAllocation());
+    playerinfo_ = p;
+  }
   return playerinfo_;
+}
+inline ::Protocol::PlayerInfo* SCEnterGameAck::mutable_playerinfo() {
+  ::Protocol::PlayerInfo* _msg = _internal_mutable_playerinfo();
+  // @@protoc_insertion_point(field_mutable:Protocol.SCEnterGameAck.playerInfo)
+  return _msg;
+}
+inline void SCEnterGameAck::set_allocated_playerinfo(::Protocol::PlayerInfo* playerinfo) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete reinterpret_cast< ::PROTOBUF_NAMESPACE_ID::MessageLite*>(playerinfo_);
+  }
+  if (playerinfo) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper<
+            ::PROTOBUF_NAMESPACE_ID::MessageLite>::GetOwningArena(
+                reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(playerinfo));
+    if (message_arena != submessage_arena) {
+      playerinfo = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, playerinfo, submessage_arena);
+    }
+    
+  } else {
+    
+  }
+  playerinfo_ = playerinfo;
+  // @@protoc_insertion_point(field_set_allocated:Protocol.SCEnterGameAck.playerInfo)
 }
 
 // -------------------------------------------------------------------
 
 // CSChatReq
 
-// uint64 playerId = 1;
-inline void CSChatReq::clear_playerid() {
-  playerid_ = uint64_t{0u};
+// uint64 AccountSeq = 1;
+inline void CSChatReq::clear_accountseq() {
+  accountseq_ = uint64_t{0u};
 }
-inline ::PROTOBUF_NAMESPACE_ID::uint64 CSChatReq::_internal_playerid() const {
-  return playerid_;
+inline ::PROTOBUF_NAMESPACE_ID::uint64 CSChatReq::_internal_accountseq() const {
+  return accountseq_;
 }
-inline ::PROTOBUF_NAMESPACE_ID::uint64 CSChatReq::playerid() const {
-  // @@protoc_insertion_point(field_get:Protocol.CSChatReq.playerId)
-  return _internal_playerid();
+inline ::PROTOBUF_NAMESPACE_ID::uint64 CSChatReq::accountseq() const {
+  // @@protoc_insertion_point(field_get:Protocol.CSChatReq.AccountSeq)
+  return _internal_accountseq();
 }
-inline void CSChatReq::_internal_set_playerid(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+inline void CSChatReq::_internal_set_accountseq(::PROTOBUF_NAMESPACE_ID::uint64 value) {
   
-  playerid_ = value;
+  accountseq_ = value;
 }
-inline void CSChatReq::set_playerid(::PROTOBUF_NAMESPACE_ID::uint64 value) {
-  _internal_set_playerid(value);
-  // @@protoc_insertion_point(field_set:Protocol.CSChatReq.playerId)
+inline void CSChatReq::set_accountseq(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+  _internal_set_accountseq(value);
+  // @@protoc_insertion_point(field_set:Protocol.CSChatReq.AccountSeq)
 }
 
 // string message = 2;
@@ -1812,26 +1899,6 @@ inline void CSChatReq::set_allocated_message(std::string* message) {
 // -------------------------------------------------------------------
 
 // SCChatAck
-
-// bool isSuccess = 1;
-inline void SCChatAck::clear_issuccess() {
-  issuccess_ = false;
-}
-inline bool SCChatAck::_internal_issuccess() const {
-  return issuccess_;
-}
-inline bool SCChatAck::issuccess() const {
-  // @@protoc_insertion_point(field_get:Protocol.SCChatAck.isSuccess)
-  return _internal_issuccess();
-}
-inline void SCChatAck::_internal_set_issuccess(bool value) {
-  
-  issuccess_ = value;
-}
-inline void SCChatAck::set_issuccess(bool value) {
-  _internal_set_issuccess(value);
-  // @@protoc_insertion_point(field_set:Protocol.SCChatAck.isSuccess)
-}
 
 // string message = 2;
 inline void SCChatAck::clear_message() {

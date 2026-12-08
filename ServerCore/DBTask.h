@@ -16,21 +16,24 @@ public:
         , m_funcCallFunc(std::move(funcCallback))
     {
     }
-    void Execute(DBConnection* pcDBConn)
+    bool Execute(DBConnection* pcDBConn)
     {
         const bool bIsSuccess = m_funcDBWorkFunc(pcDBConn);
-        if (m_funcCallFunc == nullptr)
-            return;
 
         TaskQueueRef pcOwner = m_pcOwner.lock();
         if (pcOwner == nullptr)
-            return;
+            return bIsSuccess;
 
         CallbackType funcTask = [pcOwner, funcCallback = m_funcCallFunc, bIsSuccess]() {
             funcCallback(bIsSuccess);
         };
 
+        if (m_funcCallFunc == nullptr)
+            return bIsSuccess;
+
         pcOwner->Push(ObjectPool<Task>::MakeShared(std::move(funcTask)), true);
+
+        return bIsSuccess;
     }
 private:
     std::weak_ptr<TaskQueue> m_pcOwner;

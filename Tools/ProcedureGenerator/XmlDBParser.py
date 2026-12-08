@@ -12,14 +12,14 @@ class XmlDBParser:
         for child in root:
             if child.tag == 'Table':
                  self.tables[child.attrib['name']] = Table(child)
-        row_names = set()
+        struct_names = set()
         for child in root:
             if child.tag == 'Procedure':
                 proc = Procedure(child, self.tables)
                 if proc.row is not None:
-                    if proc.row in row_names:
-                        raise Exception('[%s] duplicate struct name: DBRow::%s' % (child.attrib['name'], proc.row))
-                    row_names.add(proc.row)
+                    if proc.row in struct_names:
+                        raise Exception('[%s] duplicate struct name: %s' % (child.attrib['name'], proc.row))
+                    struct_names.add(proc.row)
                 self.procedures.append(proc)
 
 class Table:
@@ -34,7 +34,7 @@ class Table:
                 self.sql_types[column] = child.attrib['type']
 
 # ------------------------------------------------------------------
-#  Field : one member of struct DBRow::<Row>
+#  Field : one member of struct F<ProcName>
 #   naming : m_ + type prefix + ColumnName
 #     int32 m_i / int64 m_i64 / bool m_b / TIMESTAMP_STRUCT m_c
 #     (n)varchar(N) -> WCHAR m_sz[N+1] / varbinary(N) -> BYTE m_arr[N]
@@ -47,6 +47,8 @@ BINARY_MAX_LEN = 8000
 class Field:
     def __init__(self, column, sql_type):
         self.column = column
+        self.is_in = False      # bound as procedure param (In_Row)
+        self.is_out = False     # bound as result column (Out_Row) -> marked OUT
         self.type = ReplaceType(sql_type)
         pascal = column[0].upper() + column[1:]
         self.pascal = pascal
@@ -85,29 +87,31 @@ class Procedure:
                 self.columns, _ = ParseColumns(child, tables, name)
         self.questions = MakeQuestions(self.params)
 
-        # DBRow::<Name>_spGet : procedure returns a result set -> struct of its result columns
-        #   spGetAccount -> Account_spGet / spInsertAccount -> InsertAccount_spGet
+        # F<Name> : ONE struct per procedure (params + result columns)
+        #   spInsertAccount -> FInsertAccount / spGetAccount -> FGetAccount
+        #   param and result column with the same name share one field
+        #   result columns are marked OUT
+        #   member order : in-only params (param order) -> result columns (SELECT order)
         self.row = None
         self.fields = []
-        if len(self.columns) > 0:
-            base = self.name[3:] if self.name.startswith('Get') and len(self.name) > 3 else self.name
-            self.row = base + '_spGet'
-            for column in self.columns:
-                field = Field(column.name, column.sql_type)
-                column.field = field.name
+        out_fields = []
+        for column in self.columns:
+            field = Field(column.name, column.sql_type)
+            field.is_out = True
+            column.field = field.name
+            out_fields.append(field)
+        for param in self.params:
+            field = next((f for f in out_fields if f.column.lower() == param.name.lower()), None)
+            if field is None:
+                field = Field(param.name, param.sql_type)
                 self.fields.append(field)
-
-        # Out_Row : bind every result column to the struct
-        self.out_row = self.row
-
-        # In_Row : every param matches a result column -> bind from the same struct
-        self.in_row = None
-        if self.row is not None and len(self.params) > 0:
-            fields = [self.find_field(param.name) for param in self.params]
-            if all(field is not None for field in fields):
-                for param, field in zip(self.params, fields):
-                    param.field = field.name
-                self.in_row = self.row
+            elif field.type != param.type:
+                raise Exception('[%s] param / column type mismatch: %s' % (name, param.name))
+            field.is_in = True
+            param.field = field.name
+        self.fields += out_fields
+        if len(self.fields) > 0:
+            self.row = 'F' + self.name
 
     def find_field(self, column_name):
         for field in self.fields:
@@ -119,7 +123,8 @@ class Param:
     def __init__(self, node):
         name = node.attrib['name'].replace('@', '')
         self.name = name[0].upper() + name[1:]
-        self.type = ReplaceType(node.attrib['type'])
+        self.sql_type = node.attrib['type']
+        self.type = ReplaceType(self.sql_type)
         self.field = None
 
 class Column:

@@ -4,6 +4,9 @@
 class {{proc.name}} : public DBBind<{{proc.params|length}},{{proc.columns|length}}>
 {
 public:
+{%- if proc.row %}
+using RowType = {{ proc.row }};
+{%- endif %}
 	{{proc.name}}(DBConnection& conn) : DBBind(conn, L"{CALL dbo.sp{{ proc.name }}{{ proc.questions }}}") { }
 
 {%- for param in proc.params %}
@@ -31,20 +34,20 @@ public:
   {%- endif %}
 {%- endfor %}
 
-{%- if proc.in_row %}
+{%- if proc.row and proc.params %}
 
 	// bind every param from struct (struct must stay alive until Execute)
-	void In_Row(DBRow::{{proc.in_row}}& row)
+	void In_Row({{proc.row}}& row)
 	{
 {%- for param in proc.params %}
 		BindParam({{loop.index - 1}}, row.{{param.field}});
 {%- endfor %}
 	}
 {%- endif %}
-{%- if proc.out_row %}
+{%- if proc.row and proc.columns %}
 
 	// bind every result column to struct (filled on Fetch)
-	void Out_Row(OUT DBRow::{{proc.out_row}}& row)
+	void Out_Row(OUT {{proc.row}}& row)
 	{
 {%- for column in proc.columns %}
 		BindCol({{loop.index - 1}}, row.{{column.field}});

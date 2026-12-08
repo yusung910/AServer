@@ -2,13 +2,17 @@
 #include "DBTaskQueue.h"
 #include "DBTask.h"
 
-void DBTaskQueue::Push(DBTaskRef pcDBTask)
+bool DBTaskQueue::Push(DBTaskRef pcDBTask)
 {
     {
         LockGuard cGuard(m_cMutex);
+        if (m_bIsWake)
+            return false;
         m_qTasks.push(pcDBTask);
     }
     m_cCondVar.notify_one();     // 락 밖에서 notify → 깨어난 스레드가 바로 락을 잡을 수 있음
+
+    return true;
 }
 
 

@@ -25,17 +25,3 @@ Vector<BYTE> FileUtils::ReadFile(const WCHAR* szPath)
 	return vBytes;
 }
 
-String FileUtils::Convert(const std::string& strSrc)
-{
-	String strResult;
-
-	const int32 iSrcLen = static_cast<int32>(strSrc.size());
-	if (iSrcLen == 0)
-		return strResult;
-
-	const int32 iResultLen = ::MultiByteToWideChar(CP_UTF8, 0, strSrc.data(), iSrcLen, nullptr, 0);
-	strResult.resize(iResultLen);
-	::MultiByteToWideChar(CP_UTF8, 0, strSrc.data(), iSrcLen, strResult.data(), iResultLen);
-
-	return strResult;
-}

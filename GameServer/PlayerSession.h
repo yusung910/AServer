@@ -13,12 +13,5 @@ public:
     virtual void OnRecvPacket(BYTE* pBuffer, int32 iLen) override;
     virtual void OnSend(int32 iLen) override;
 
-
-    void AddPC(PCRef pPC)
-    {
-        m_vPCs.push_back(pPC);
-    }
-
 private:
-    Vector<PCRef> m_vPCs;
 };

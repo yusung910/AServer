@@ -17,6 +17,7 @@ public:
     //외부에서 호출
     bool StartAccept(ServerServiceRef pService);
     void CloseSocket();
+    void Release();
 
 public:
     //인터페이스 구현
@@ -35,5 +36,6 @@ protected:
     SOCKET m_hSocket = INVALID_SOCKET;
     Vector<AcceptEvent*> m_vAcceptEvents;
     ServerServiceRef m_pService;
+    Atomic<bool> m_bIsClosed = false;
 };
 

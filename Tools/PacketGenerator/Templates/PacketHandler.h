@@ -2,7 +2,7 @@
 #include "Protocol.pb.h"
 
 using PacketHandlerFunc = std::function<bool(PacketSessionRef&, BYTE*, int32)>;
-extern PacketHandlerFunc g_arrPacketHandler[UINT16_MAX];
+extern PacketHandlerFunc g_arrPacketHandler[UINT16_MAX + 1];
 
 enum MessageID : uint16
 {
@@ -21,7 +21,7 @@ class {{output}}
 public:
     static void Init()
     {
-        for (int32 i = 0; i < UINT16_MAX; i++)
+        for (int32 i = 0; i < UINT16_MAX + 1; i++)
         {
             g_arrPacketHandler[i] = INVALID;
         }

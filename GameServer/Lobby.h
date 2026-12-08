@@ -5,12 +5,17 @@ class Lobby : public TaskQueue
 {
 public:
     void Enter(PCRef pcPlayer);
-    void Leave(PCRef pcPlayer);
+    void Leave(uint64 i64SessionID);
+    void BroadCastChat(uint64 i64SessionID, const Protocol::CSChatReq& cPkt);
+
+
+private:
     void BroadCast(SendBufferRef pcSendBuffer);
+    PCRef Find(uint64 i64SessionID);
 
 private:
     std::map<uint64, PCRef> m_mapPlayers;
 };
 
-extern std::shared_ptr<Lobby> g_pLobby;
+extern LobbyRef g_pLobby;
 

@@ -178,7 +178,7 @@ Vector<XmlNode> XmlNode::FindChildren(const WCHAR* szKey)
 bool XmlParser::ParseFromFile(const WCHAR* szPath, OUT XmlNode& cRoot)
 {
 	Vector<BYTE> vBytes = FileUtils::ReadFile(szPath);
-	m_strData = FileUtils::Convert(std::string(vBytes.begin(), vBytes.end()));
+	m_strData = StringUtils::ToUtf8(std::string(vBytes.begin(), vBytes.end()));
 
 	if (m_strData.empty())
 		return false;

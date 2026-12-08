@@ -17,7 +17,7 @@ MemoryManager::MemoryManager()
         }
     }
 
-    for (; iSize <= 2048; iSize += 128)
+    for (iSize = 1024 + 128; iSize <= 2048; iSize += 128)
     {
         MemoryPool* pPool = new MemoryPool(iSize);
         m_vPools.push_back(pPool);
@@ -28,7 +28,7 @@ MemoryManager::MemoryManager()
         }
     }
 
-    for (; iSize <= 2048; iSize += 256)
+    for (iSize = 2048 + 256; iSize <= 4096; iSize += 256)
     {
         MemoryPool* pPool = new MemoryPool(iSize);
         m_vPools.push_back(pPool);
@@ -38,6 +38,8 @@ MemoryManager::MemoryManager()
             iTableIdx++;
         }
     }
+
+    ASSERT_CRASH(iTableIdx == MAX_ALLOC_SIZE + 1);
 }
 
 MemoryManager::~MemoryManager()
