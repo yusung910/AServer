@@ -88,11 +88,11 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <Xml Include="Account.xml">
+    <Xml Include="Config\DBConfig.xml">
       <Filter>5_DB</Filter>
     </Xml>
-    <Xml Include="DBConfig.xml">
-      <Filter>6_ServerConfig</Filter>
+    <Xml Include="Config\Account.xml">
+      <Filter>5_DB</Filter>
     </Xml>
   </ItemGroup>
 </Project>

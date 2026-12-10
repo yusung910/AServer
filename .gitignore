@@ -29,4 +29,4 @@ Release/
 *.lastbuildstate
 *.log
 *.user
-GameServer/DBConfig.xml
+DBConfig.xml

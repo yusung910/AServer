@@ -214,8 +214,8 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <Xml Include="Account.xml" />
-    <Xml Include="DBConfig.xml" />
+    <Xml Include="Config\Account.xml" />
+    <Xml Include="Config\DBConfig.xml" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

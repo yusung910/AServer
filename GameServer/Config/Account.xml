@@ -10,7 +10,7 @@
         <Column name="AppVersion" type="int" notnull="true" />
         <Column name="BuildType" type="int" notnull="true" />
         <Column name="ConnectServerID" type="int" notnull="true" />
-        <Column name="IPAddress" type="int" notnull="true" default ="''"/>
+        <Column name="IPAddress" type="varchar(45)" notnull="true" default ="''"/>
         <Column name="CreateDate" type="datetime" notnull="true" />
         <Column name="UpdateDate" type="datetime" notnull="true" />
         <Index type="clustered">

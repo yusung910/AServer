@@ -26,6 +26,16 @@ enum
 Atomic<bool> g_bServerRunning = true;
 ServerServiceRef g_pGameService = nullptr;
 
+std::atomic<bool> g_bShutdownRequested = false;
+
+BOOL WINAPI ConsoleCtrlHandler(DWORD dwType)
+{
+    // Ctrl+C, Ctrl+Break, 창 닫기, 로그오프/종료
+    g_bShutdownRequested.store(true);
+    return TRUE;
+}
+
+
 void DoWorkerTask(ServerServiceRef& pService)
 {
     while (g_bServerRunning)
@@ -47,7 +57,7 @@ int main()
 
     XmlNode cRoot;
     XmlParser cParser;
-    ASSERT_CRASH(cParser.ParseFromFile(L"DBConfig.xml", OUT cRoot));
+    ASSERT_CRASH(cParser.ParseFromFile(L"Config/DBConfig.xml", OUT cRoot));
 
     Vector<XmlNode> vDatabases = cRoot.FindChildren(L"Database");
     for (XmlNode cDBNode : vDatabases)
@@ -87,12 +97,24 @@ int main()
     }
 
     //to do 별도 스레드로 키보드로 입력 받은 명령어 처리하게 하자.
-    std::wstring strCmd;
-    while (std::getline(std::wcin, strCmd))
-    {
-        if (strCmd == L"exit")
-            break;
-    }
+    ::SetConsoleCtrlHandler(ConsoleCtrlHandler, TRUE);
+
+    // 콘솔 입력이 있을 때만 exit 명령 처리 (Jenkins에서는 EOF로 바로 끝나지만 서버는 계속 돔)
+    std::thread cInputThread([]() {
+        std::wstring strCmd;
+        while (std::getline(std::wcin, strCmd))
+        {
+            if (strCmd == L"exit")
+            {
+                g_bShutdownRequested.store(true);
+                break;
+            }
+        }
+        });
+    cInputThread.detach();
+
+    while (g_bShutdownRequested.load() == false)
+        std::this_thread::sleep_for(std::chrono::milliseconds(100));
 
     pGameService->CloseService();
 
