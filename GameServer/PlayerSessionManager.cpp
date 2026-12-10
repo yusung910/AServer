@@ -1,4 +1,4 @@
-#include "pch.h"
+ï»¿#include "pch.h"
 #include "PlayerSessionManager.h"
 #include "PlayerSession.h"
 
@@ -28,25 +28,25 @@ PlayerSessionRef PlayerSessionManager::Find(uint64 i64SessionID)
 void PlayerSessionManager::Broadcast(SendBufferRef pSendBuffer)
 {
     WRITE_LOCK;
-    //¾Æ·¡ÀÇ ¹Ýº¹¹®À» ½ÇÇà ÇÏ´Â µµÁß
-    //Å¬¶óÀÌ¾ðÆ®°¡ °­Á¦·Î Á¾·áÇÏ°Ô µÉ °æ¿ì
-    //session->Send()ÇÔ¼ö¸¦ ÅëÇØ
-    //Session::RegisterSend() ÇÔ¼ö°¡ ½ÇÇà µÉ ¶§
-    //IOCP ¿¡·¯°¡ ¹ß»ýÇÏ°Ô µÇ¸é¼­
-    //Session::HandleError(int32 errorCode) ÇÔ¼ö ³»ºÎ¿¡ ÀÖ´Â
-    //Disconnect() ÇÔ¼ö°¡ ½ÇÇà µÇ°Ô µÈ´Ù
-    //Disconnect() ÇÔ¼ö°¡ ½ÇÇà µÇ¸é¼­ _sessions Æ÷ÀÎÅÍ º¯¼ö¸¦ Á¢±ÙÇØ¼­
-    //°­Á¦·Î eraseÇÏ°Ô µÊ
-    //¶§¹®¿¡ Æ÷ÀÎÅÍ ÁÖ¼Ò ¿À¿°ÀÌ ¹ß»ýÇÏ°Ô µÇ¸é¼­ ¿¡·¯ ¹ß»ý
+    //ì•„ëž˜ì˜ ë°˜ë³µë¬¸ì„ ì‹¤í–‰ í•˜ëŠ” ë„ì¤‘
+    //í´ë¼ì´ì–¸íŠ¸ê°€ ê°•ì œë¡œ ì¢…ë£Œí•˜ê²Œ ë  ê²½ìš°
+    //session->Send()í•¨ìˆ˜ë¥¼ í†µí•´
+    //Session::RegisterSend() í•¨ìˆ˜ê°€ ì‹¤í–‰ ë  ë•Œ
+    //IOCP ì—ëŸ¬ê°€ ë°œìƒí•˜ê²Œ ë˜ë©´ì„œ
+    //Session::HandleError(int32 errorCode) í•¨ìˆ˜ ë‚´ë¶€ì— ìžˆëŠ”
+    //Disconnect() í•¨ìˆ˜ê°€ ì‹¤í–‰ ë˜ê²Œ ëœë‹¤
+    //Disconnect() í•¨ìˆ˜ê°€ ì‹¤í–‰ ë˜ë©´ì„œ _sessions í¬ì¸í„° ë³€ìˆ˜ë¥¼ ì ‘ê·¼í•´ì„œ
+    //ê°•ì œë¡œ eraseí•˜ê²Œ ë¨
+    //ë•Œë¬¸ì— í¬ì¸í„° ì£¼ì†Œ ì˜¤ì—¼ì´ ë°œìƒí•˜ê²Œ ë˜ë©´ì„œ ì—ëŸ¬ ë°œìƒ
 
-    // ÇØ°á ÇÏ±â À§ÇØ¼­´Â
-    // RegisterDisconnect() ÇÔ¼ö¿¡¼­
-    // _sessions º¯¼ö¸¦ Á¢±ÙÇØ¼­ Á¦°ÅÇÏ´Â°ÍÀÌ ¾Æ´Ï¶ó
-    // ProcessDisconnect()ÇÔ¼ö¿¡¼­ ÁøÇà, ÀÌÀ¯´Â 
-    // ProcessDisconnect()ÇÔ¼ö°¡ ½ÇÇàµÉ ¶§´Â
-    // iocp Åë½ÅÀ» ÅëÇØ¼­ ½ÇÇàµÇ°Ô µÇ¹Ç·Î º°µµÀÇ ¾²·¹µå¿¡¼­ ½ÇÇàÇÏ±â ¶§¹®
+    // í•´ê²° í•˜ê¸° ìœ„í•´ì„œëŠ”
+    // RegisterDisconnect() í•¨ìˆ˜ì—ì„œ
+    // _sessions ë³€ìˆ˜ë¥¼ ì ‘ê·¼í•´ì„œ ì œê±°í•˜ëŠ”ê²ƒì´ ì•„ë‹ˆë¼
+    // ProcessDisconnect()í•¨ìˆ˜ì—ì„œ ì§„í–‰, ì´ìœ ëŠ” 
+    // ProcessDisconnect()í•¨ìˆ˜ê°€ ì‹¤í–‰ë  ë•ŒëŠ”
+    // iocp í†µì‹ ì„ í†µí•´ì„œ ì‹¤í–‰ë˜ê²Œ ë˜ë¯€ë¡œ ë³„ë„ì˜ ì“°ë ˆë“œì—ì„œ ì‹¤í–‰í•˜ê¸° ë•Œë¬¸
 
-    //°á±¹ Æ÷ÀÎÅÍÀÇ »ý¸íÁÖ±â ¶§¹®
+    //ê²°êµ­ í¬ì¸í„°ì˜ ìƒëª…ì£¼ê¸° ë•Œë¬¸
     for (auto& [i64SessionID, pSession] : m_mapAccount)
     {
         pSession->Send(pSendBuffer);

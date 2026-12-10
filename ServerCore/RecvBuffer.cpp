@@ -1,4 +1,4 @@
-#include "pch.h"
+ï»¿#include "pch.h"
 #include "RecvBuffer.h"
 
 RecvBuffer::RecvBuffer(int32 iBufferSize) : m_iBufferSize(iBufferSize)
@@ -16,13 +16,13 @@ void RecvBuffer::Clean()
     int32 iDataSize = DataSize();
     if (iDataSize == 0)
     {
-        // write , read Ä¿¼­°¡ µ¿ÀÏÇÑ À§Ä¡ÀÏ °æ¿ì ¸®¼Â
+        // write , read ì»¤ì„œê°€ ë™ì¼í•œ ìœ„ì¹˜ì¼ ê²½ìš° ë¦¬ì…‹
         m_iWritePos = m_iReadPos = 0;
     }
     else
     {
-        // ¿©À¯ °ø°£ÀÌ ¹öÆÛ1°³ Å©±â ¹Ì¸¸ÀÌ¸é, µ¥ÀÌÅÍ¸¦ ¾ÕÀ¸·Î ÀÌµ¿ÇÑ´Ù
-        // ¸Þ¸ð¸® º¹»ç ºñ¿ëÀ» ÁÙÀÌ±â À§ÇÔ.
+        // ì—¬ìœ  ê³µê°„ì´ ë²„í¼1ê°œ í¬ê¸° ë¯¸ë§Œì´ë©´, ë°ì´í„°ë¥¼ ì•žìœ¼ë¡œ ì´ë™í•œë‹¤
+        // ë©”ëª¨ë¦¬ ë³µì‚¬ ë¹„ìš©ì„ ì¤„ì´ê¸° ìœ„í•¨.
         if (FreeSize() < m_iBufferSize)
         {
             ::memcpy(&m_vBuffer[0], &m_vBuffer[m_iReadPos], iDataSize);

@@ -1,4 +1,4 @@
-#include "pch.h"
+ï»¿#include "pch.h"
 #include "IOCPCore.h"
 #include "IOCPEvent.h"
 
@@ -46,7 +46,7 @@ bool IOCPCore::Dispatch(uint32 iTimoutMS)
                 pIocpEvent->m_eEventType = EventType::Error;
                 pIocpObject->Dispatch(pIocpEvent, iNumOfBytes);
             }
-            // TODO : ·Î±× »ı¼º
+            // TODO : ë¡œê·¸ ìƒì„±
             break;
         }
     }

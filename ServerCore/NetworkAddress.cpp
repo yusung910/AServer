@@ -1,4 +1,4 @@
-#include "pch.h"
+ï»¿#include "pch.h"
 #include "NetworkAddress.h"
 
 NetworkAddress::NetworkAddress(SOCKADDR_IN cSockAddr) : m_cSockAddr(cSockAddr)
@@ -24,7 +24,7 @@ std::wstring NetworkAddress::GetIPAddress()
 IN_ADDR NetworkAddress::IPtoAddress(const WCHAR* szIp)
 {
     IN_ADDR cAddress;
-    //std::wstring ÇüÅÂÀÇ ip ÁÖ¼Ò°ªÀ» ¹Ş¾Æ¼­ IN_ADDR·Î º¯È¯ÇÑ´Ù.
+    //std::wstring í˜•íƒœì˜ ip ì£¼ì†Œê°’ì„ ë°›ì•„ì„œ IN_ADDRë¡œ ë³€í™˜í•œë‹¤.
     ::InetPtonW(AF_INET, szIp, &cAddress);
     return cAddress;
 }

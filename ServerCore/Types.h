@@ -1,7 +1,7 @@
-#pragma once
+ï»¿#pragma once
 #include <mutex>
 #include <atomic>
-//Å¸ÀÔ ¼±¾ğ
+//íƒ€ì… ì„ ì–¸
 using BYTE = unsigned char;
 using int8 = __int8;
 using int16 = __int16;
@@ -13,7 +13,7 @@ using uint16 = unsigned __int16;
 using uint32 = unsigned __int32;
 using uint64 = unsigned __int64;
 
-//----------------- ÆíÀÇ¼º
+//----------------- í¸ì˜ì„±
 template<typename T>
 using Atomic = std::atomic<T>;
 using Mutex = std::mutex;

@@ -1,4 +1,4 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include "Memory.h"
 #include "MemoryPool.h"
 
@@ -62,7 +62,7 @@ void* MemoryManager::Allocate(int32 iSize)
 #else
     if (iAllocSize > MAX_ALLOC_SIZE)
     {
-        // �޸� Ǯ�� �ִ� ũ�� ����� �Ϲ� ũ��� �Ҵ�
+        // 메모리 풀링 최대 크기 벗어나면 일반 크기로 할당
         pcHeader = reinterpret_cast<MemoryHeader*>(::_aligned_malloc(iAllocSize, SLIST_ALIGNMENT));
     }
     else

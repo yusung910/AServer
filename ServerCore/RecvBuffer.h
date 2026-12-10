@@ -1,15 +1,15 @@
-#pragma once
+ï»¿#pragma once
 
 //-----------------------------------------------
 // Receive Buffer Class
 //-----------------------------------------------
-// buffer Å¬·¡½º·Î ¸Ş¸ğ¸® ³¶ºñ¸¦ ÁÙÀÌ±â À§ÇØ ´©ÀûÇØ¼­ °ü¸®
+// buffer í´ë˜ìŠ¤ë¡œ ë©”ëª¨ë¦¬ ë‚­ë¹„ë¥¼ ì¤„ì´ê¸° ìœ„í•´ ëˆ„ì í•´ì„œ ê´€ë¦¬
 // 
 // [r][][][][][w][][][][][][][][][][][]
 
 class RecvBuffer
 {
-    //¹öÆÛ »çÀÌÁî¸¦ ¿©À¯ÀÖ°Ô Ãß°¡·Î »ı¼ºÇÏ±â À§ÇÑ enum
+    //ë²„í¼ ì‚¬ì´ì¦ˆë¥¼ ì—¬ìœ ìˆê²Œ ì¶”ê°€ë¡œ ìƒì„±í•˜ê¸° ìœ„í•œ enum
     enum { BUFFER_COUNT = 10 };
 
 public:
@@ -23,7 +23,7 @@ public:
     BYTE* ReadPos() { return &m_vBuffer[m_iReadPos]; }
     BYTE* WritePos() { return &m_vBuffer[m_iWritePos]; }
 
-    //À¯È¿ÇÑ µ¥ÀÌÅÍ Å©±â(writeÀ§Ä¡ - read À§Ä¡)
+    //ìœ íš¨í•œ ë°ì´í„° í¬ê¸°(writeìœ„ì¹˜ - read ìœ„ì¹˜)
     int32 DataSize() { return m_iWritePos - m_iReadPos; }
     int32 FreeSize() { return m_iCapacity - m_iWritePos; }
 
@@ -31,7 +31,7 @@ private:
     int32 m_iCapacity = 0;
     int32 m_iBufferSize = 0;
 
-    //Cursor(Ä¿¼­) À§Ä¡¶ó°í »ı°¢
+    //Cursor(ì»¤ì„œ) ìœ„ì¹˜ë¼ê³  ìƒê°
     int32 m_iReadPos = 0;
     int32 m_iWritePos = 0;
 

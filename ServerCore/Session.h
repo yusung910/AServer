@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include "IOCPCore.h"
 #include "IOCPEvent.h"
 #include "NetworkAddress.h"
@@ -23,10 +23,10 @@ public:
     virtual ~Session();
 
 public:
-    //¿ÜºÎ¿¡¼­ »ç¿ëÇÒ ÇÔ¼öµé
+    //ì™¸ë¶€ì—ì„œ ì‚¬ìš©í•  í•¨ìˆ˜ë“¤
     void Send(SendBufferRef pBuffer);
 
-    //¼­¹ö°£ ¿¬°áÇØ¾ßÇÒ ÇÊ¿ä°¡ »ı±æ ¼ö ÀÖÀ½
+    //ì„œë²„ê°„ ì—°ê²°í•´ì•¼í•  í•„ìš”ê°€ ìƒê¸¸ ìˆ˜ ìˆìŒ
     bool Connect();
 
     void Disconnect(const WCHAR* szCause);
@@ -34,7 +34,7 @@ public:
     void SetService(std::shared_ptr<Service> pService) { m_pService = pService; }
 
 public:
-    //¼¼¼Ç Á¤º¸ °ü·Ã
+    //ì„¸ì…˜ ì •ë³´ ê´€ë ¨
     void SetNetworkAddress(NetworkAddress cAddr) { m_cNetAddr = cAddr; }
     NetworkAddress GetNetworkAddress() { return m_cNetAddr; }
     SOCKET GetSocket() { return m_hSocket; }
@@ -47,7 +47,7 @@ private:
     virtual void Dispatch(class IOCPEvent* pIocpEvent, int32 iNumOfBytes = 0) override;
 
 private:
-    //Àü¼Û°ü·Ã
+    //ì „ì†¡ê´€ë ¨
     bool RegisterConnect();
     void RegisterRecv();
     void RegisterSend();
@@ -61,14 +61,14 @@ private:
     void HandleError(int32 iErrorCode);
 
 protected:
-    // ÄÁÅÙÃ÷ ÄÚµå¿¡¼­ ¿À¹ö·Îµù ÇÔ¼ö
+    // ì»¨í…ì¸  ì½”ë“œì—ì„œ ì˜¤ë²„ë¡œë”© í•¨ìˆ˜
     virtual void OnConnected() {}
     virtual int32 OnRecv(BYTE* pBuffer, int32 iLen) { return iLen; }
     virtual void OnSend(int32 iLen) {}
     virtual void OnDisconnected() {}
 
 private:
-    //shared_ptrÀÇ ¼øÈ¯À» ¹æÁöÇÏ±â À§ÇÑ weak_ptrÀ» »ç¿ë
+    //shared_ptrì˜ ìˆœí™˜ì„ ë°©ì§€í•˜ê¸° ìœ„í•œ weak_ptrì„ ì‚¬ìš©
     std::weak_ptr<Service> m_pService;
 
     SOCKET m_hSocket = INVALID_SOCKET;
@@ -79,15 +79,15 @@ private:
 private:
     USE_LOCK;
 
-    // ¼ö½Å °ü·Ã
+    // ìˆ˜ì‹  ê´€ë ¨
     RecvBuffer m_cRecvBuffer;
 
-    // ¼Û½Å °ü·Ã
+    // ì†¡ì‹  ê´€ë ¨
     Queue<SendBufferRef> m_qSendQueue;
     Atomic<bool> m_bSendRegistered = false;
 
 private:
-    // IOCPEvent Àç»ç¿ë
+    // IOCPEvent ì¬ì‚¬ìš©
     ConnectEvent m_cConnectEvent;
     DisconnectEvent m_cDisconnectEvent;
     RecvEvent m_cRecvEvent;
@@ -100,7 +100,7 @@ private:
 struct PacketHeader
 {
     uint16 m_iSize;
-    uint16 m_iId; //ÇÁ·ÎÅäÄİ ID, ÆĞÅ¶À» ±¸ºĞÇÏ±â À§ÇÑ uniqueID
+    uint16 m_iId; //í”„ë¡œí† ì½œ ID, íŒ¨í‚·ì„ êµ¬ë¶„í•˜ê¸° ìœ„í•œ uniqueID
 };
 
 //[Size(2Byte)][ID(2Byte)][Data...]

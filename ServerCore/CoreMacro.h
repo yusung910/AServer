@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 
 #define OUT
 
@@ -43,7 +43,7 @@
     *pCrash = 0xDEADBEEF;                            \
 }
 
-//expr °ªÀÌ false¸é °­Á¦·Î Crash ¹ß»ı
+//expr ê°’ì´ falseë©´ ê°•ì œë¡œ Crash ë°œìƒ
 #define ASSERT_CRASH(expr)                          \
 {                                                   \
     if(!(expr))                                     \

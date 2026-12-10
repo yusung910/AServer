@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 
 class Session;
 
@@ -7,7 +7,7 @@ enum class EventType : uint8
     Connect,
     Disconnect,
     Accept,
-    //PreRecv, Á¦·Î ¹ÙÀÌÆ® send °ü·Ã.
+    //PreRecv, ì œë¡œ ë°”ì´íŠ¸ send ê´€ë ¨.
     Recv,
     Send,
     Error,
@@ -17,12 +17,12 @@ enum class EventType : uint8
 //---------------------------------------------
 // IOCP Event
 //---------------------------------------------
-// IOCPEvent Å¬·¡½º´Â OVERLAPPED Å¬·¡½º¸¦ »ó¼Ó ¹Þ´Â´Ù
-// ÀÌ¶§ IOCPEvent¸¦ ´Ù½Ã »ó¼Ó ¹Þ¾Æ ConnectEvent, AcceptEvent Å¬·¡½º¸¦ »ý¼ºÇÏ°ÔµÇ´Âµ¥
-// virtual ÇÔ¼ö¸¦ »ç¿ëÇØ¼­´Â ¾ÈµÈ´Ù
-// ÀÌÀ¯´Â vtable(°¡»ó ÇÔ¼ö Å×ÀÌºí) »ý¼ºÀ¸·Î ÀÎÇØ
-// Å¬·¡½º Æ÷ÀÎÅÍ ÁÖ¼Ò ¸Ç Ã¹ÀÚ¸®°¡ OVERLAPPED¸¦ °¡¸®ÄÑ¾ß ÇÏ´Âµ¥
-// vtable·Î ÀÎÇØ ´Ù¸¥ ÁÖ¼Ò·Î º¯°æµÉ ¼ö ÀÖ±â ¶§¹®
+// IOCPEvent í´ëž˜ìŠ¤ëŠ” OVERLAPPED í´ëž˜ìŠ¤ë¥¼ ìƒì† ë°›ëŠ”ë‹¤
+// ì´ë•Œ IOCPEventë¥¼ ë‹¤ì‹œ ìƒì† ë°›ì•„ ConnectEvent, AcceptEvent í´ëž˜ìŠ¤ë¥¼ ìƒì„±í•˜ê²Œë˜ëŠ”ë°
+// virtual í•¨ìˆ˜ë¥¼ ì‚¬ìš©í•´ì„œëŠ” ì•ˆëœë‹¤
+// ì´ìœ ëŠ” vtable(ê°€ìƒ í•¨ìˆ˜ í…Œì´ë¸”) ìƒì„±ìœ¼ë¡œ ì¸í•´
+// í´ëž˜ìŠ¤ í¬ì¸í„° ì£¼ì†Œ ë§¨ ì²«ìžë¦¬ê°€ OVERLAPPEDë¥¼ ê°€ë¦¬ì¼œì•¼ í•˜ëŠ”ë°
+// vtableë¡œ ì¸í•´ ë‹¤ë¥¸ ì£¼ì†Œë¡œ ë³€ê²½ë  ìˆ˜ ìžˆê¸° ë•Œë¬¸
 //---------------------------------------------
 
 class IOCPEvent : public OVERLAPPED

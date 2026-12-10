@@ -1,4 +1,4 @@
-#include "pch.h"
+ï»¿#include "pch.h"
 #include "DeadLockProfiler.h"
 
 //-----------------------------------------------
@@ -9,7 +9,7 @@ void DeadLockProfiler::PushLock(const char* szName)
 {
     LockGuard cGuard(m_cLock);
 
-    //¾ÆÀÌµğ¸¦ Ã£°Å³ª ¹ß±Ş
+    //ì•„ì´ë””ë¥¼ ì°¾ê±°ë‚˜ ë°œê¸‰
     int32 iLockID = 0;
 
     auto itFind = m_mapNameToID.find(szName);
@@ -26,10 +26,10 @@ void DeadLockProfiler::PushLock(const char* szName)
     }
 
 
-    // Àâ°í ÀÖ´Â lockÀÌ ÀÖ¾ú´Ù¸é
+    // ì¡ê³  ìˆëŠ” lockì´ ìˆì—ˆë‹¤ë©´
     if (l_stkLockStack.empty() == false)
     {
-        //±âÁ¸¿¡ ¹ß°ßµÇÁö ¾ÊÀº ÄÉÀÌ½º¶ó¸é µ¥µå¶ô ¿©ºÎ ´Ù½Ã È®ÀÎ.
+        //ê¸°ì¡´ì— ë°œê²¬ë˜ì§€ ì•Šì€ ì¼€ì´ìŠ¤ë¼ë©´ ë°ë“œë½ ì—¬ë¶€ ë‹¤ì‹œ í™•ì¸.
         const int32 iPrevID = l_stkLockStack.top();
         if (iLockID != iPrevID)
         {
@@ -63,9 +63,9 @@ void DeadLockProfiler::PopLock(const char* szName)
 
 void DeadLockProfiler::CheckCycle()
 {
-    //»çÀÌÅ¬ È®ÀÎÀ» À§ÇÑ ÃÊ±â°ª¼¼ÆÃ
+    //ì‚¬ì´í´ í™•ì¸ì„ ìœ„í•œ ì´ˆê¸°ê°’ì„¸íŒ…
     const int32 iLockCount = static_cast<int32>(m_mapNameToID.size());
-    //¹æ¹®ÀÌ ¾ÈµÈ °æ¿ì·Î ¼¼ÆÃ(-1)
+    //ë°©ë¬¸ì´ ì•ˆëœ ê²½ìš°ë¡œ ì„¸íŒ…(-1)
     m_vDiscoveredOrder = std::vector<int32>(iLockCount, -1);
     m_iDiscoveredCount = 0;
     m_vFinished = std::vector<bool>(iLockCount, false);
@@ -75,7 +75,7 @@ void DeadLockProfiler::CheckCycle()
         DepthFirstSearch(iLockID);
 
 
-    //¿¬»êÀÌ ³¡³µÀ¸¸é Á¤¸®
+    //ì—°ì‚°ì´ ëë‚¬ìœ¼ë©´ ì •ë¦¬
     m_vDiscoveredOrder.clear();
     m_vFinished.clear();
     m_vParent.clear();
@@ -106,11 +106,11 @@ void DeadLockProfiler::DepthFirstSearch(int32 iHere)
             continue;
         }
 
-        //here°¡ thereº¸´Ù ¸ÕÀú ¹ß°ßµÇ¾ú´Ù¸é, there´Â hereÀÇ ÈÄ¼ÕÀÌ´Ù. (¼ø¹æÇâ °£¼±)
+        //hereê°€ thereë³´ë‹¤ ë¨¼ì € ë°œê²¬ë˜ì—ˆë‹¤ë©´, thereëŠ” hereì˜ í›„ì†ì´ë‹¤. (ìˆœë°©í–¥ ê°„ì„ )
         if (m_vDiscoveredOrder[iHere] < m_vDiscoveredOrder[iThere])
             continue;
 
-        //¼ø¹æÇâÀÌ ¾Æ´Ï°í, Dfs(there)°¡ ¾ÆÁ÷ Á¾¿äÇÏÁö ¾Ê¾Ò´Ù¸é, there´Â hereÀÇ ºÎ¸ğÀÌ´Ù.(¿ª¹æÇâ °£¼±)
+        //ìˆœë°©í–¥ì´ ì•„ë‹ˆê³ , Dfs(there)ê°€ ì•„ì§ ì¢…ìš”í•˜ì§€ ì•Šì•˜ë‹¤ë©´, thereëŠ” hereì˜ ë¶€ëª¨ì´ë‹¤.(ì—­ë°©í–¥ ê°„ì„ )
         if (m_vFinished[iThere] == false)
         {
             printf("%s -> %s\n", m_mapIdToName[iHere], m_mapIdToName[iThere]);

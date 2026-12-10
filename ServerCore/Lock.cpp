@@ -1,4 +1,4 @@
-#include "pch.h"
+ï»¿#include "pch.h"
 #include "Lock.h"
 #include "CoreTLS.h"
 #include "DeadLockProfiler.h"
@@ -8,7 +8,7 @@ void Lock::WriteLock(const char* szName)
     if (g_pDeadLockProfiler) g_pDeadLockProfiler->PushLock(szName);
 #endif // _DEBUG
 
-    //µ¿ÀÏÇÑ ¾²·¹µå°¡ ¼ÒÀ¯ÇÏ°í ÀÖ´Ù¸é ¹«Á¶°Ç ¼º°ø
+    //ë™ì¼í•œ ì“°ë ˆë“œê°€ ì†Œìœ í•˜ê³  ìˆë‹¤ë©´ ë¬´ì¡°ê±´ ì„±ê³µ
     const uint32 iLockThreadID = (m_iLockFlag.load() & WRITE_THREAD_MASK) >> 16;
 
     if (iLockThreadID == l_iThreadID)
@@ -17,10 +17,10 @@ void Lock::WriteLock(const char* szName)
         return;
     }
 
-    //tickÃ¼Å©
+    //tickì²´í¬
     const int64 iBeginTick = ::GetTickCount64();
 
-    //¾Æ¹«µµ ¼ÒÀ¯ ¹× °øÀ¯ÇÏ°í ÀÖÁö ¾ÊÀ» ¶§, °æÇÕÇØ¼­ ¼ÒÀ¯±ÇÀ» ¾ò´Â´Ù.
+    //ì•„ë¬´ë„ ì†Œìœ  ë° ê³µìœ í•˜ê³  ìˆì§€ ì•Šì„ ë•Œ, ê²½í•©í•´ì„œ ì†Œìœ ê¶Œì„ ì–»ëŠ”ë‹¤.
     const uint32 iDesired = ((l_iThreadID << 16) & WRITE_THREAD_MASK);
 
     while (true)
@@ -48,7 +48,7 @@ void Lock::WriteUnlock(const char* szName)
     if (g_pDeadLockProfiler) g_pDeadLockProfiler->PopLock(szName);
 #endif // _DEBUG
 
-    //ReadLock ´Ù Ç®±â Àü¿¡´Â WriteUnlock ºÒ°¡
+    //ReadLock ë‹¤ í’€ê¸° ì „ì—ëŠ” WriteUnlock ë¶ˆê°€
     if ((m_iLockFlag.load() & READ_COUNT_MASK) != 0)
         CRASH("INVALID_UNLOCK_ORDER");
 
@@ -64,7 +64,7 @@ void Lock::ReadLock(const char* szName)
     if (g_pDeadLockProfiler) g_pDeadLockProfiler->PushLock(szName);
 #endif // _DEBUG
 
-    // µ¿ÀÏÇÑ ¾²·¹µå°¡ ¼ÒÀ¯ÇÏ°í ÀÖÀ» °æ¿ì ¹«Á¶°Ç ¼º°ø
+    // ë™ì¼í•œ ì“°ë ˆë“œê°€ ì†Œìœ í•˜ê³  ìˆì„ ê²½ìš° ë¬´ì¡°ê±´ ì„±ê³µ
     const uint32 iLockThreadID = (m_iLockFlag.load() & WRITE_THREAD_MASK) >> 16;
 
     if (iLockThreadID == l_iThreadID)
@@ -73,14 +73,14 @@ void Lock::ReadLock(const char* szName)
         return;
     }
 
-    // ¾Æ¹«µµ ¼ÒÀ¯ÇÏ°í ÀÖÁö ¾ÊÀ» °æ¿ì °æÇÕÇØ¼­ °øÀ¯ Ä«¿îÆ®¸¦ ¿Ã¸°´Ù.
-        //tickÃ¼Å©
+    // ì•„ë¬´ë„ ì†Œìœ í•˜ê³  ìˆì§€ ì•Šì„ ê²½ìš° ê²½í•©í•´ì„œ ê³µìœ  ì¹´ìš´íŠ¸ë¥¼ ì˜¬ë¦°ë‹¤.
+        //tickì²´í¬
     const int64 iBeginTick = ::GetTickCount64();
     while (true)
     {
         for (uint32 iSpinCount = 0; iSpinCount < MAX_SPIN_COUNT; iSpinCount++)
         {
-            //Write Flag°¡ 0ÀÎÁö È®ÀÎ
+            //Write Flagê°€ 0ì¸ì§€ í™•ì¸
             uint32 iExpected = (m_iLockFlag.load() & READ_COUNT_MASK);
 
             if (m_iLockFlag.compare_exchange_strong(OUT iExpected, iExpected + 1))

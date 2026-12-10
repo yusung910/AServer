@@ -1,4 +1,4 @@
-#include "pch.h"
+ï»¿#include "pch.h"
 #include "SocketUtils.h"
 
 //----------------------------------------------------------
@@ -13,7 +13,7 @@ void SocketUtils::Init()
     WSADATA cWsaData;
     ASSERT_CRASH(::WSAStartup(MAKEWORD(2, 2), OUT & cWsaData) == 0);
 
-    // ·±Å¸ÀÓ¿¡ ÁÖ¼Ò ¾ò¾î¿À´Â API
+    // ëŸ°íƒ€ì„ì— ì£¼ì†Œ ì–»ì–´ì˜¤ëŠ” API
     SOCKET hDummySocket = CreateSocket();
     ASSERT_CRASH(BindWindowsFunction(hDummySocket, WSAID_CONNECTEX, reinterpret_cast<LPVOID*>(&s_fnConnectEx)));
     ASSERT_CRASH(BindWindowsFunction(hDummySocket, WSAID_DISCONNECTEX, reinterpret_cast<LPVOID*>(&s_fnDisconnectEx)));
@@ -30,8 +30,8 @@ bool SocketUtils::BindWindowsFunction(SOCKET hSocket, GUID cGuid, LPVOID* pFn)
 {
     DWORD iBytes = 0;
 
-    //ConnectEX, DisconnectEx, AcceptExÀÇ Æ÷ÀÎÅÍ ÁÖ¼Ò¸¦ ¹İÈ¯ÇÏ´Â ÇÔ¼ö
-    //ÀÚ
+    //ConnectEX, DisconnectEx, AcceptExì˜ í¬ì¸í„° ì£¼ì†Œë¥¼ ë°˜í™˜í•˜ëŠ” í•¨ìˆ˜
+    //ì
 
     return SOCKET_ERROR != ::WSAIoctl(hSocket, SIO_GET_EXTENSION_FUNCTION_POINTER, &cGuid, sizeof(cGuid), pFn, sizeof(*pFn), OUT & iBytes, NULL, NULL);
 }
@@ -69,7 +69,7 @@ bool SocketUtils::SetTcpNoDelay(SOCKET hSocket, bool bFlag)
     return SetSocketOption(hSocket, SOL_SOCKET, TCP_NODELAY, bFlag);
 }
 
-//ListenSocketÀÇ Æ¯¼ºÀ» ClientSocket¿¡ ±×´ë·Î Àû¿ë
+//ListenSocketì˜ íŠ¹ì„±ì„ ClientSocketì— ê·¸ëŒ€ë¡œ ì ìš©
 bool SocketUtils::SetUpdateAcceptSocket(SOCKET hSocket, SOCKET hListenSocket)
 {
     return SetSocketOption(hSocket, SOL_SOCKET, SO_UPDATE_ACCEPT_CONTEXT, hListenSocket);

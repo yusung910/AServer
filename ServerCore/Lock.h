@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include "Types.h"
 
 //-------------------------------
@@ -12,8 +12,8 @@
 // R : ReadFlag (Shared Lock Count)
 //---------------------------------
 
-//Write -> Read (°¡´É)
-//Read -> Write(ºÒ°¡)
+//Write -> Read (ê°€ëŠ¥)
+//Read -> Write(ë¶ˆê°€)
 class Lock
 {
     enum : uint32

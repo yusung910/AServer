@@ -1,4 +1,4 @@
-#include "pch.h"
+ï»¿#include "pch.h"
 #include "DBSynchronizer.h"
 #include "DBBind.h"
 #include "CoreGlobal.h"
@@ -325,7 +325,7 @@ bool DBSynchronizer::GatherDBIndexes()
 			itIndex = vecIndexes.end() - 1;
 		}
 
-		// ÀÎµ¦½º°¡ °É¸° column Ã£¾Æ¼­ ¸ÅÇÎÇØÁØ´Ù.
+		// ì¸ë±ìŠ¤ê°€ ê±¸ë¦° column ì°¾ì•„ì„œ ë§¤í•‘í•´ì¤€ë‹¤.
 		Vector<DBModel::ColumnRef>& vecColumns = (*itTable)->m_vColumns;
 		auto itColumn = std::find_if(vecColumns.begin(), vecColumns.end(), [iColumnId](DBModel::ColumnRef& pColumn) { return pColumn->m_iColumnId == iColumnId; });
 		ASSERT_CRASH(itColumn != vecColumns.end());
@@ -362,17 +362,17 @@ bool DBSynchronizer::GatherDBStoredProcedures()
 
 void DBSynchronizer::CompareDBModel()
 {
-	// ¾÷µ¥ÀÌÆ® ¸ñ·Ï ÃÊ±âÈ­.
+	// ì—…ë°ì´íŠ¸ ëª©ë¡ ì´ˆê¸°í™”.
 	m_setDependentIndexes.clear();
 	for (Vector<String>& vecQueries : m_arrUpdateQueries)
 		vecQueries.clear();
 
-	// XML¿¡ ÀÖ´Â ¸ñ·ÏÀ» ¿ì¼± °®°í ¿Â´Ù.
+	// XMLì— ìˆëŠ” ëª©ë¡ì„ ìš°ì„  ê°–ê³  ì˜¨ë‹¤.
 	Map<String, DBModel::TableRef> mapXmlTable;
 	for (DBModel::TableRef& pXmlTable : m_vXmlTables)
 		mapXmlTable[pXmlTable->m_strName] = pXmlTable;
 
-	// DB¿¡ ½ÇÁ¸ÇÏ´Â Å×ÀÌºíµéÀ» µ¹¸é¼­ XML¿¡ Á¤ÀÇµÈ Å×ÀÌºíµé°ú ºñ±³ÇÑ´Ù.
+	// DBì— ì‹¤ì¡´í•˜ëŠ” í…Œì´ë¸”ë“¤ì„ ëŒë©´ì„œ XMLì— ì •ì˜ëœ í…Œì´ë¸”ë“¤ê³¼ ë¹„êµí•œë‹¤.
 	for (DBModel::TableRef& pDBTable : m_vDBTables)
 	{
 		auto itTable = mapXmlTable.find(pDBTable->m_strName);
@@ -392,7 +392,7 @@ void DBSynchronizer::CompareDBModel()
 		}
 	}
 
-	// ¸Ê¿¡¼­ Á¦°ÅµÇÁö ¾ÊÀº XML Å×ÀÌºí Á¤ÀÇ´Â »õ·Î Ãß°¡.
+	// ë§µì—ì„œ ì œê±°ë˜ì§€ ì•Šì€ XML í…Œì´ë¸” ì •ì˜ëŠ” ìƒˆë¡œ ì¶”ê°€.
 	for (auto& cPair : mapXmlTable)
 	{
 		DBModel::TableRef& pXmlTable = cPair.second;
@@ -464,12 +464,12 @@ void DBSynchronizer::ExecuteUpdateQueries()
 
 void DBSynchronizer::CompareTables(DBModel::TableRef pDBTable, DBModel::TableRef pXmlTable)
 {
-	// XML¿¡ ÀÖ´Â ÄÃ·³ ¸ñ·ÏÀ» °®°í ¿Â´Ù.
+	// XMLì— ìˆëŠ” ì»¬ëŸ¼ ëª©ë¡ì„ ê°–ê³  ì˜¨ë‹¤.
 	Map<String, DBModel::ColumnRef> mapXmlColumn;
 	for (DBModel::ColumnRef& pXmlColumn : pXmlTable->m_vColumns)
 		mapXmlColumn[pXmlColumn->m_strName] = pXmlColumn;
 
-	// DB¿¡ ½ÇÁ¸ÇÏ´Â Å×ÀÌºí ÄÃ·³µéÀ» µ¹¸é¼­ XML¿¡ Á¤ÀÇµÈ ÄÃ·³µé°ú ºñ±³ÇÑ´Ù.
+	// DBì— ì‹¤ì¡´í•˜ëŠ” í…Œì´ë¸” ì»¬ëŸ¼ë“¤ì„ ëŒë©´ì„œ XMLì— ì •ì˜ëœ ì»¬ëŸ¼ë“¤ê³¼ ë¹„êµí•œë‹¤.
 	for (DBModel::ColumnRef& pDBColumn : pDBTable->m_vColumns)
 	{
 		auto itColumn = mapXmlColumn.find(pDBColumn->m_strName);
@@ -489,7 +489,7 @@ void DBSynchronizer::CompareTables(DBModel::TableRef pDBTable, DBModel::TableRef
 		}
 	}
 
-	// ¸Ê¿¡¼­ Á¦°ÅµÇÁö ¾ÊÀº XML ÄÃ·³ Á¤ÀÇ´Â »õ·Î Ãß°¡.
+	// ë§µì—ì„œ ì œê±°ë˜ì§€ ì•Šì€ XML ì»¬ëŸ¼ ì •ì˜ëŠ” ìƒˆë¡œ ì¶”ê°€.
 	for (auto& cPair : mapXmlColumn)
 	{
 		DBModel::ColumnRef& pXmlColumn = cPair.second;
@@ -519,12 +519,12 @@ void DBSynchronizer::CompareTables(DBModel::TableRef pDBTable, DBModel::TableRef
 		}
 	}
 
-	// XML¿¡ ÀÖ´Â ÀÎµ¦½º ¸ñ·ÏÀ» °®°í ¿Â´Ù.
+	// XMLì— ìˆëŠ” ì¸ë±ìŠ¤ ëª©ë¡ì„ ê°–ê³  ì˜¨ë‹¤.
 	Map<String, DBModel::IndexRef> mapXmlIndex;
 	for (DBModel::IndexRef& pXmlIndex : pXmlTable->m_vIndexes)
 		mapXmlIndex[pXmlIndex->GetUniqueName()] = pXmlIndex;
 
-	// DB¿¡ ½ÇÁ¸ÇÏ´Â Å×ÀÌºí ÀÎµ¦½ºµéÀ» µ¹¸é¼­ XML¿¡ Á¤ÀÇµÈ ÀÎµ¦½ºµé°ú ºñ±³ÇÑ´Ù.
+	// DBì— ì‹¤ì¡´í•˜ëŠ” í…Œì´ë¸” ì¸ë±ìŠ¤ë“¤ì„ ëŒë©´ì„œ XMLì— ì •ì˜ëœ ì¸ë±ìŠ¤ë“¤ê³¼ ë¹„êµí•œë‹¤.
 	for (DBModel::IndexRef& pDBIndex : pDBTable->m_vIndexes)
 	{
 		auto itIndex = mapXmlIndex.find(pDBIndex->GetUniqueName());
@@ -543,7 +543,7 @@ void DBSynchronizer::CompareTables(DBModel::TableRef pDBTable, DBModel::TableRef
 		}
 	}
 
-	// ¸Ê¿¡¼­ Á¦°ÅµÇÁö ¾ÊÀº XML ÀÎµ¦½º Á¤ÀÇ´Â »õ·Î Ãß°¡.
+	// ë§µì—ì„œ ì œê±°ë˜ì§€ ì•Šì€ XML ì¸ë±ìŠ¤ ì •ì˜ëŠ” ìƒˆë¡œ ì¶”ê°€.
 	for (auto& cPair : mapXmlIndex)
 	{
 		DBModel::IndexRef pXmlIndex = cPair.second;
@@ -581,7 +581,7 @@ void DBSynchronizer::CompareColumns(DBModel::TableRef pDBTable, DBModel::ColumnR
 		g_pConsoleLog->WriteStdOut(Color::YELLOW, L"Updating Column [%s] : (%s) -> (%s)\n", pDBTable->m_strName.c_str(), pDBColumn->CreateText().c_str(), pXmlColumn->CreateText().c_str());
 	}
 
-	// ¿¬°üµÈ ÀÎµ¦½º°¡ ÀÖÀ¸¸é ³ªÁß¿¡ »èÁ¦ÇÏ±â À§ÇØ ±â·ÏÇÑ´Ù.
+	// ì—°ê´€ëœ ì¸ë±ìŠ¤ê°€ ìˆìœ¼ë©´ ë‚˜ì¤‘ì— ì‚­ì œí•˜ê¸° ìœ„í•´ ê¸°ë¡í•œë‹¤.
 	if (iFlag & (ColumnFlag::Type | ColumnFlag::Length | ColumnFlag::Nullable))
 	{
 		for (DBModel::IndexRef& pDBIndex : pDBTable->m_vIndexes)
@@ -652,12 +652,12 @@ void DBSynchronizer::CompareColumns(DBModel::TableRef pDBTable, DBModel::ColumnR
 
 void DBSynchronizer::CompareStoredProcedures()
 {
-	// XML¿¡ ÀÖ´Â ÇÁ·Î½ÃÀú ¸ñ·ÏÀ» °®°í ¿Â´Ù.
+	// XMLì— ìˆëŠ” í”„ë¡œì‹œì € ëª©ë¡ì„ ê°–ê³  ì˜¨ë‹¤.
 	Map<String, DBModel::ProcedureRef> mapXmlProcedures;
 	for (DBModel::ProcedureRef& pXmlProcedure : m_vXmlProcedures)
 		mapXmlProcedures[pXmlProcedure->m_strName] = pXmlProcedure;
 
-	// DB¿¡ ½ÇÁ¸ÇÏ´Â Å×ÀÌºí ÇÁ·Î½ÃÀúµéÀ» µ¹¸é¼­ XML¿¡ Á¤ÀÇµÈ ÇÁ·Î½ÃÀúµé°ú ºñ±³ÇÑ´Ù.
+	// DBì— ì‹¤ì¡´í•˜ëŠ” í…Œì´ë¸” í”„ë¡œì‹œì €ë“¤ì„ ëŒë©´ì„œ XMLì— ì •ì˜ëœ í”„ë¡œì‹œì €ë“¤ê³¼ ë¹„êµí•œë‹¤.
 	for (DBModel::ProcedureRef& pDBProcedure : m_vDBProcedures)
 	{
 		auto itProcedure = mapXmlProcedures.find(pDBProcedure->m_strName);
@@ -674,7 +674,7 @@ void DBSynchronizer::CompareStoredProcedures()
 		}
 	}
 
-	// ¸Ê¿¡¼­ Á¦°ÅµÇÁö ¾ÊÀº XML ÇÁ·Î½ÃÀú Á¤ÀÇ´Â »õ·Î Ãß°¡.
+	// ë§µì—ì„œ ì œê±°ë˜ì§€ ì•Šì€ XML í”„ë¡œì‹œì € ì •ì˜ëŠ” ìƒˆë¡œ ì¶”ê°€.
 	for (auto& cPair : mapXmlProcedures)
 	{
 		g_pConsoleLog->WriteStdOut(Color::YELLOW, L"Updating Procedure : %s\n", cPair.first.c_str());

@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include "Allocator.h"
 
 class MemoryPool;
@@ -10,7 +10,7 @@ class MemoryManager
 {
     enum
     {
-        // -> 1024±îÁö 32 ´ÜÀ§, -> 2048±îÁö 128 ´ÜÀ§, ->4096±îÁö 256´ÜÀ§
+        // -> 1024ê¹Œì§€ 32 ë‹¨ìœ„, -> 2048ê¹Œì§€ 128 ë‹¨ìœ„, ->4096ê¹Œì§€ 256ë‹¨ìœ„
         POOL_COUNT = (1024 / 32) + (1024 / 128) + (2048 / 256),
         MAX_ALLOC_SIZE = 4096
     };
@@ -25,22 +25,22 @@ public:
 public:
     std::vector<MemoryPool*> m_vPools;
 
-    //¸Þ¸ð¸® Å©±â <> Ç®
-    // O(1) ºü¸£°Ô Ã£±â À§ÇÑ Å×ÀÌºí
+    //ë©”ëª¨ë¦¬ í¬ê¸° <> í’€
+    // O(1) ë¹ ë¥´ê²Œ ì°¾ê¸° ìœ„í•œ í…Œì´ë¸”
     MemoryPool* m_arrPoolTable[MAX_ALLOC_SIZE + 1];
 
 };
 
 template<typename Type, typename... Args>
-//º¸Æí ÂüÁ¶Çü º¯¼ö¸¦ ÀÎÀÚ°ªÀ¸·Î Àü´Þ¹Þ¾Æ
-//lvalue, rvalue »ó°ü ¾øÀÌ »ç¿ë ÇÒ ¼ö ÀÖµµ·Ï ÇÔ
+//ë³´íŽ¸ ì°¸ì¡°í˜• ë³€ìˆ˜ë¥¼ ì¸ìžê°’ìœ¼ë¡œ ì „ë‹¬ë°›ì•„
+//lvalue, rvalue ìƒê´€ ì—†ì´ ì‚¬ìš© í•  ìˆ˜ ìžˆë„ë¡ í•¨
 Type* xnew(Args&&... ArgList)
 {
-    //¸Þ¸ð¸®¸¸ ÇÒ´ç
+    //ë©”ëª¨ë¦¬ë§Œ í• ë‹¹
     Type* pMemory = static_cast<Type*>(PullAllocator::Alloc(sizeof(Type)));
 
     // placement new
-    // ¸Þ¸ð¸® À§¿¡ °´Ã¼ »ý¼ºÀÚ ¿äÃ»
+    // ë©”ëª¨ë¦¬ ìœ„ì— ê°ì²´ ìƒì„±ìž ìš”ì²­
     new(pMemory)Type(std::forward<Args>(ArgList)...);
 
     return pMemory;

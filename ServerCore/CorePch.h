@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 
 #include "Types.h"
 #include "DefineEnum.h"
@@ -19,8 +19,8 @@
 #include <ws2tcpip.h>
 #pragma comment(lib, "ws2_32.lib")
 
-//¼ø¼­ À¯ÀÇ
-//ÀÌ°Ç ±»ÀÌ..
+//ìˆœì„œ ìœ ì˜
+//ì´ê±´ êµ³ì´..
 //using namespace std;
 #include "Lock.h"
 #include "ObjectPool.h"

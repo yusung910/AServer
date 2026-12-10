@@ -1,4 +1,4 @@
-#pragma once
+О╩©#pragma once
 //---------------------------------------------
 // IOCP Object
 //---------------------------------------------
@@ -22,10 +22,10 @@ public:
 
     HANDLE GetHandle() { return m_hIocpHandle; }
 
-    //╪рдо ╣Н╥о
+    //Л├▄Л╪⌠ К⌠╠К║²
     bool Register(IOCPObjectRef pIocpObject);
 
-    //IOCP е╫╩Ж
+    //IOCP М┐░Л┐┴
     bool Dispatch(uint32 iTimoutMS = INFINITE);
 
 private:

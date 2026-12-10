@@ -1,4 +1,4 @@
-#include "pch.h"
+ï»¿#include "pch.h"
 #include "MemoryPool.h"
 
 //---------------------------------
@@ -19,7 +19,7 @@ MemoryPool::~MemoryPool()
 void MemoryPool::Push(MemoryHeader* pcPtr)
 {
     pcPtr->m_iAllocSize = 0;
-    // Pool¿¡ ¸Ş¸ğ¸® ¹İ³³
+    // Poolì— ë©”ëª¨ë¦¬ ë°˜ë‚©
     ::InterlockedPushEntrySList(&m_cHeader, static_cast<PSLIST_ENTRY>(pcPtr));
 
     m_iUseCount.fetch_sub(1);

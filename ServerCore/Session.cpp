@@ -1,4 +1,4 @@
-#include "pch.h"
+ï»¿#include "pch.h"
 #include "Session.h"
 #include "Service.h"
 #include "SocketUtils.h"
@@ -22,19 +22,19 @@ void Session::Send(SendBufferRef pBuffer)
 
     bool bRegisterSend = false;
 
-    // ÇöÀç RegisterSend°¡ °É¸®Áö ¾ÊÀº »óÅÂÀÏ °æ¿ì, °É¾îÁØ´Ù
+    // í˜„ì¬ RegisterSendê°€ ê±¸ë¦¬ì§€ ì•Šì€ ìƒíƒœì¼ ê²½ìš°, ê±¸ì–´ì¤€ë‹¤
     {
-        //¶ô »ı¼º
+        //ë½ ìƒì„±
         WRITE_LOCK;
 
         m_qSendQueue.push(pBuffer);
 
-        //bool _sendRegisteredÀÇ °ªÀÌ true·Î ¹Ù²î±â Àü¿¡ false ÀÏ °æ¿ì
-        // RegisterSend()¸¦ ½ÇÇà
+        //bool _sendRegisteredì˜ ê°’ì´ trueë¡œ ë°”ë€Œê¸° ì „ì— false ì¼ ê²½ìš°
+        // RegisterSend()ë¥¼ ì‹¤í–‰
         if (m_bSendRegistered.exchange(true) == false)
             bRegisterSend = true;
 
-        //¶ô ÇØÁ¦
+        //ë½ í•´ì œ
     }
 
     if(bRegisterSend)
@@ -98,7 +98,7 @@ bool Session::RegisterConnect()
     if (SocketUtils::SetReuseAddress(m_hSocket, true) == false)
         return false;
 
-    //¾î¶² Æ÷Æ®¿©µµ »ó°ü ¾øÀ½
+    //ì–´ë–¤ í¬íŠ¸ì—¬ë„ ìƒê´€ ì—†ìŒ
     if (SocketUtils::BindAnyAddress(m_hSocket, 0) == false)
         return false;
 
@@ -106,7 +106,7 @@ bool Session::RegisterConnect()
     m_cConnectEvent.m_pOwner = shared_from_this();
 
     DWORD iNumOfBytes = 0;
-    //¸ñÀûÁö ÁÖ¼Ò
+    //ëª©ì ì§€ ì£¼ì†Œ
     SOCKADDR_IN cSockAddr = GetService()->GetNetworkAddress().GetSockAddr();
 
     if (false == SocketUtils::s_fnConnectEx(m_hSocket, reinterpret_cast<SOCKADDR*>(&cSockAddr), sizeof(cSockAddr), nullptr, 0, &iNumOfBytes, &m_cConnectEvent))
@@ -142,7 +142,7 @@ void Session::RegisterRecv()
         int32 iErrorCode = ::WSAGetLastError();
         if (iErrorCode != WSA_IO_PENDING)
         {
-            // ¼ÒÄÏ Åë½Å ¿¡·¯ ¹ß»ı
+            // ì†Œì¼“ í†µì‹  ì—ëŸ¬ ë°œìƒ
             HandleError(iErrorCode);
             m_cRecvEvent.m_pOwner = nullptr; //Release_REF
         }
@@ -157,7 +157,7 @@ void Session::RegisterSend()
     m_cSendEvent.Init();
     m_cSendEvent.m_pOwner = shared_from_this();
 
-    // º¸³¾ µ¥ÀÌÅÍ¸¦ SendEvent¿¡ µî·Ï
+    // ë³´ë‚¼ ë°ì´í„°ë¥¼ SendEventì— ë“±ë¡
     {
         WRITE_LOCK;
 
@@ -174,7 +174,7 @@ void Session::RegisterSend()
     }
 
 
-    //Scatter - Gather (Èğ¾îÁ® ÀÖ´Â µ¥ÀÌÅÍµéÀ» ¸ğ¾Æ¼­ ÇÑ¹ø¿¡ º¸³½´Ù)
+    //Scatter - Gather (í©ì–´ì ¸ ìˆëŠ” ë°ì´í„°ë“¤ì„ ëª¨ì•„ì„œ í•œë²ˆì— ë³´ë‚¸ë‹¤)
     Vector<WSABUF> vWsaBuffers;
     vWsaBuffers.reserve(m_cSendEvent.m_vSendBuffers.size());
     for(SendBufferRef pSendBuffer : m_cSendEvent.m_vSendBuffers)
@@ -192,7 +192,7 @@ void Session::RegisterSend()
         int32 iErrorCode = ::WSAGetLastError();
         if (iErrorCode != WSA_IO_PENDING)
         {
-            // ¼ÒÄÏ Åë½Å ¿¡·¯ ¹ß»ı
+            // ì†Œì¼“ í†µì‹  ì—ëŸ¬ ë°œìƒ
             HandleError(iErrorCode);
             m_cSendEvent.m_pOwner = nullptr; //Release_REF
             m_cSendEvent.m_vSendBuffers.clear(); //Release_REF
@@ -210,7 +210,7 @@ bool Session::RegisterDisconnect()
         int32 iErrorCode = ::WSAGetLastError();
         if (iErrorCode != WSA_IO_PENDING)
         {
-            // ¼ÒÄÏ Åë½Å ¿¡·¯ ¹ß»ı
+            // ì†Œì¼“ í†µì‹  ì—ëŸ¬ ë°œìƒ
             m_cDisconnectEvent.m_pOwner = nullptr; //Release_REF
             return false;
         }
@@ -224,13 +224,13 @@ void Session::ProcessConnect()
 
     m_bConnected.store(true);
     
-    //¼¼¼Ç µî·Ï
+    //ì„¸ì…˜ ë“±ë¡
     GetService()->AddSession(GetSessionRef());
 
-    // ÄÁÅÙÃ÷ ÄÚµå¿¡¼­ ¿À¹ö¶óÀÌµù
+    // ì»¨í…ì¸  ì½”ë“œì—ì„œ ì˜¤ë²„ë¼ì´ë”©
     OnConnected();
 
-    //¼ö½Å µî·Ï
+    //ìˆ˜ì‹  ë“±ë¡
     RegisterRecv();
 
 }
@@ -261,10 +261,10 @@ void Session::ProcessRecv(int32 iNumOfBytes)
         return;
     }
 
-    // ÄÁÅÙÃ÷ ÄÚµå¿¡¼­ ¿À¹ö·Îµù
+    // ì»¨í…ì¸  ì½”ë“œì—ì„œ ì˜¤ë²„ë¡œë”©
     m_cRecvBuffer.Clean();
 
-    //¼ö½Åµî·Ï
+    //ìˆ˜ì‹ ë“±ë¡
     RegisterRecv();
 
 }
@@ -279,7 +279,7 @@ void Session::ProcessSend(int32 iNumOfBytes)
         return;
     }
 
-    // ÄÁÅÙÃ÷ ÄÚµå¿¡¼­ ¿À¹ö·Îµù
+    // ì»¨í…ì¸  ì½”ë“œì—ì„œ ì˜¤ë²„ë¡œë”©
     OnSend(iNumOfBytes);
 
     WRITE_LOCK;
@@ -292,7 +292,7 @@ void Session::ProcessSend(int32 iNumOfBytes)
 void Session::ProcessDisconnect()
 {
     //-------------------------------------------------
-    OnDisconnected(); // ÄÁÅÙÃ÷ ÄÚµå¿¡¼­ ÀçÁ¤ÀÇ
+    OnDisconnected(); // ì»¨í…ì¸  ì½”ë“œì—ì„œ ì¬ì •ì˜
     GetService()->ReleaseSession(GetSessionRef());
     //-------------------------------------------------
 
@@ -307,7 +307,7 @@ void Session::HandleError(int32 iErrorCode)
     case WSAECONNABORTED:
         break;
     default:
-        //to do:ÃßÈÄ ½º·¹µå·Î ·Î±×¸¦ ±â·ÏÇÏ°Ô²û º¯°æ
+        //to do:ì¶”í›„ ìŠ¤ë ˆë“œë¡œ ë¡œê·¸ë¥¼ ê¸°ë¡í•˜ê²Œë” ë³€ê²½
         std::cout << "Handle Error : " << iErrorCode << std::endl;
         break;
     }
@@ -337,18 +337,18 @@ int32 PacketSession::OnRecv(BYTE* pBuffer, int32 iLen)
     {
         int32 iDataSize = iLen - iProcessLen;
 
-        // ÃÖ¼ÒÇÑ Çì´õ´Â ÆÄ½Ì °¡´ÉÇØ¾ßÇÔ. Çì´õ Å©±â´Â 4byte
+        // ìµœì†Œí•œ í—¤ë”ëŠ” íŒŒì‹± ê°€ëŠ¥í•´ì•¼í•¨. í—¤ë” í¬ê¸°ëŠ” 4byte
         if (iDataSize < sizeof(PacketHeader))
             break;
 
         PacketHeader cHeader = *(reinterpret_cast<PacketHeader*>(&pBuffer[iProcessLen]));
         if (cHeader.m_iSize < sizeof(PacketHeader))
             return -1;
-        //Çì´õ¿¡ ±â·ÏµÈ ÆĞÅ¶ Å©±â¸¦ ÆÄ½Ì ÇÒ ¼ö ÀÖ¾î¾ß ÇÑ´Ù.
+        //í—¤ë”ì— ê¸°ë¡ëœ íŒ¨í‚· í¬ê¸°ë¥¼ íŒŒì‹± í•  ìˆ˜ ìˆì–´ì•¼ í•œë‹¤.
         if (iDataSize < cHeader.m_iSize)
             break;
 
-        //ÆĞÅ¶ ÆÄ½Ì ¼º°ø
+        //íŒ¨í‚· íŒŒì‹± ì„±ê³µ
         OnRecvPacket(&pBuffer[iProcessLen], cHeader.m_iSize);
 
         iProcessLen += cHeader.m_iSize;

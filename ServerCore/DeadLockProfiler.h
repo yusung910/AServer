@@ -1,4 +1,4 @@
-#pragma once
+О╩©#pragma once
 #include <stack>
 #include <map>
 #include <vector>
@@ -28,16 +28,16 @@ private:
     Mutex m_cLock;
 
 private:
-    //ЁК╣Е╟║ ╧ъ╟ъ╣х ╪Ь╪╜╦╕ ╠Б╥ого╢б ╧Х©╜
+    //К┘╦К⌠°Й╟─ К╟°Й╡╛К░° Л┬°Л└°К╔╪ Й╦╟К║²М∙≤К┼■ К╟╟Л≈╢
     std::vector<int32> m_vDiscoveredOrder;
 
-    //ЁК╣Е╟║ ╧ъ╟ъ╣х ╪Ь╪╜
+    //К┘╦К⌠°Й╟─ К╟°Й╡╛К░° Л┬°Л└°
     int32 m_iDiscoveredCount = 0;
 
-    //Dfs(i)╟║ а╬╥А╣г╬З╢баЖ ©╘╨н
+    //Dfs(i)Й╟─ Л╒┘Кё▄К░≤Л≈┬К┼■Л╖─ Л≈╛К╤─
     std::vector<bool> m_vFinished;
 
-    //╨н╦П
+    //К╤─К╙╗
     std::vector<int32> m_vParent;
 
 };

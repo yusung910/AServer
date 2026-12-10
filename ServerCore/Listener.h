@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include "IOCPCore.h"
 #include "NetworkAddress.h"
 class AcceptEvent;
@@ -14,20 +14,20 @@ public:
     ~Listener();
 
 public:
-    //¿ÜºÎ¿¡¼­ È£Ãâ
+    //ì™¸ë¶€ì—ì„œ í˜¸ì¶œ
     bool StartAccept(ServerServiceRef pService);
     void CloseSocket();
     void Release();
 
 public:
-    //ÀÎÅÍÆäÀÌ½º ±¸Çö
+    //ì¸í„°í˜ì´ìŠ¤ êµ¬í˜„
     virtual HANDLE GetHandle() override;
     virtual void Dispatch(class IOCPEvent* pIocpEvent, int32 iNumOfBytes = 0) override;
 
 private:
-    // ¼ö½Å°ü·Ã ÇÔ¼öµé
+    // ìˆ˜ì‹ ê´€ë ¨ í•¨ìˆ˜ë“¤
     
-    // ºñµ¿±â¸¦ °É¾îÁÖ´Â ÇÔ¼ö
+    // ë¹„ë™ê¸°ë¥¼ ê±¸ì–´ì£¼ëŠ” í•¨ìˆ˜
     void RegisterAccept(AcceptEvent* pAcceptEvent);
 
     void ProcessAccept(AcceptEvent* pAcceptEvent);

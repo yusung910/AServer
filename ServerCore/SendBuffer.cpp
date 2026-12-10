@@ -1,4 +1,4 @@
-#include "pch.h"
+ï»¿#include "pch.h"
 #include "SendBuffer.h"
 //--------------------------------------------
 // Send Buffer
@@ -62,7 +62,7 @@ void SendBufferChunk::Close(uint32 iWriteSize)
 // Send Buffer Manager
 //--------------------------------------------
 // 
-//Buffer PoolÀÇ ÀÏºÎºĞÀ» »ç¿ëÇÒ¸¸Å­ ¹İÈ¯ÇÑ´Ù.
+//Buffer Poolì˜ ì¼ë¶€ë¶„ì„ ì‚¬ìš©í• ë§Œí¼ ë°˜í™˜í•œë‹¤.
 SendBufferRef SendBufferManager::Open(uint32 iSize)
 {
     if (l_pSendBufferChunk == nullptr)
@@ -73,7 +73,7 @@ SendBufferRef SendBufferManager::Open(uint32 iSize)
 
     ASSERT_CRASH(l_pSendBufferChunk->IsOpen() == false);
 
-    // »ç¿ë ¿Ï·á µÇ¾úÀ» °æ¿ì ±³Ã¼
+    // ì‚¬ìš© ì™„ë£Œ ë˜ì—ˆì„ ê²½ìš° êµì²´
     if (l_pSendBufferChunk->FreeSize() < iSize)
     {
         l_pSendBufferChunk = Pop();
@@ -99,7 +99,7 @@ SendBufferChunkRef SendBufferManager::Pop()
     return SendBufferChunkRef(xnew<SendBufferChunk>(), PushGlobal);
 }
 
-//»ç¿ëÇÑ ¹öÆÛ¸¦ ¹İÈ¯
+//ì‚¬ìš©í•œ ë²„í¼ë¥¼ ë°˜í™˜
 void SendBufferManager::Push(SendBufferChunkRef pBuffer)
 {
     WRITE_LOCK;

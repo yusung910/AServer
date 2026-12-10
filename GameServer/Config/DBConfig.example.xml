@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DatabaseConfig>
+    <Database ID="0" ThreadCount="5" DBConnectionPoolCount="5"
+              Driver="" DBName=""
+              UID="" PWD="" IP="" PORT="" DBSchemaFile=""/>
+</DatabaseConfig>

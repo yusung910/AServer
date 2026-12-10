@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include "NetworkAddress.h"
 #include "IOCPCore.h"
 #include "Listener.h"
@@ -13,7 +13,7 @@ enum class ServiceType :uint8
 //-------------------------------------------------
 // Service
 //-------------------------------------------------
-//¹İÈ¯°ªÀÌ SessionRef, ÀÎÀÚ°ªÀÌ void
+//ë°˜í™˜ê°’ì´ SessionRef, ì¸ìê°’ì´ void
 using SessionFactory = std::function<SessionRef(void)>;
 
 class Service : public std::enable_shared_from_this<Service>

@@ -1,4 +1,4 @@
-#include "pch.h"
+ï»¿#include "pch.h"
 #include "Listener.h"
 #include "SocketUtils.h"
 #include "IOCPEvent.h"
@@ -46,7 +46,7 @@ bool Listener::StartAccept(ServerServiceRef pService)
     {
         AcceptEvent* pAcceptEvent = xnew<AcceptEvent>();
 
-        //ÀÌ ¹æ¹ýÀº ³­¸®³²
+        //ì´ ë°©ë²•ì€ ë‚œë¦¬ë‚¨
         //acceptEvent->session = std::shared_ptr<IOCPObject>(this);
 
         pAcceptEvent->m_pOwner = shared_from_this();
@@ -101,9 +101,9 @@ void Listener::RegisterAccept(AcceptEvent* pAcceptEvent)
         const int32 iErrorCode = ::WSAGetLastError();
         if (iErrorCode != WSA_IO_PENDING)
         {
-            //To do ¿¡·¯ ·Î±× ±â·Ï
+            //To do ì—ëŸ¬ ë¡œê·¸ ê¸°ë¡
             
-            // ´Ù½Ã RegisterAccept ½Ãµµ
+            // ë‹¤ì‹œ RegisterAccept ì‹œë„
             RegisterAccept(pAcceptEvent);
         }
     }
@@ -113,7 +113,7 @@ void Listener::ProcessAccept(AcceptEvent* pAcceptEvent)
 {
     if (m_bIsClosed.load())
         return;
-    //ClientÀÇ ¿¬°á ¿äÃ»À» ¹Þ±â Àü¿¡ »ý¼ºÇØ³õÀº Session°´Ã¼¸¦ È£Ãâ
+    //Clientì˜ ì—°ê²° ìš”ì²­ì„ ë°›ê¸° ì „ì— ìƒì„±í•´ë†“ì€ Sessionê°ì²´ë¥¼ í˜¸ì¶œ
     SessionRef pSession = pAcceptEvent->m_pSession;
     if (false == SocketUtils::SetUpdateAcceptSocket(pSession->GetSocket(), m_hSocket))
     {
@@ -130,10 +130,10 @@ void Listener::ProcessAccept(AcceptEvent* pAcceptEvent)
         return;
     }
 
-    //Á¢¼Ó Å¬¶ó Á¤º¸ È£ÃâÇØ¼­ Session °´Ã¼ÀÇ Address¿¡ ÀúÀå
+    //ì ‘ì† í´ë¼ ì •ë³´ í˜¸ì¶œí•´ì„œ Session ê°ì²´ì˜ Addressì— ì €ìž¥
     pSession->SetNetworkAddress(NetworkAddress(cSockAddress));
 
-    //¼¼¼Ç Á¢¼Ó
+    //ì„¸ì…˜ ì ‘ì†
     pSession->ProcessConnect();
 
     // To do

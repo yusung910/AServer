@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 
 //---------------------------------
 // RefCountable
@@ -38,11 +38,11 @@ public:
     TSharedPtr() {}
     TSharedPtr(T* pPtr) { Set(pPtr); }
 
-    // º¹»ç
+    // ë³µì‚¬
     TSharedPtr(const TSharedPtr& cRhs) { Set(cRhs.m_pPtr); }
-    // ÀÌµ¿
+    // ì´ë™
     TSharedPtr(TSharedPtr&& cRhs) { m_pPtr = cRhs.m_pPtr; cRhs.m_pPtr = nullptr; }
-    // »ó¼Ó °ü°è º¹»ç
+    // ìƒì† ê´€ê³„ ë³µì‚¬
     template<typename U>
     TSharedPtr(const TSharedPtr<U>& cRhs) { Set(static_cast<T*>(cRhs.m_pPtr)); }
 
@@ -53,7 +53,7 @@ public:
     //operator
     //------------------------------------------------
     
-    //º¹»ç ¿¬»êÀÚ
+    //ë³µì‚¬ ì—°ì‚°ì
     TSharedPtr& operator=(const TSharedPtr& cRhs)
     {
         if (m_pPtr != cRhs.m_pPtr)
@@ -64,7 +64,7 @@ public:
         return *this;
     }
 
-    // ÀÌµ¿ ¿¬»êÀÚ
+    // ì´ë™ ì—°ì‚°ì
     TSharedPtr& operator=(TSharedPtr&& cRhs)
     {
         Release();
