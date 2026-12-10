@@ -29,5 +29,4 @@ Release/
 *.lastbuildstate
 *.log
 *.user
-GameServer\Config\DBConfig.xml
 GameServer/Config/DBConfig.xml
