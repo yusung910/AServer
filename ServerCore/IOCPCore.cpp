@@ -43,7 +43,7 @@ bool IOCPCore::Dispatch(uint32 iTimoutMS)
             if(pIocpEvent != nullptr)
             {
                 IOCPObjectRef pIocpObject = pIocpEvent->m_pOwner;
-                pIocpEvent->m_eEventType = EventType::Error;
+                pIocpEvent->m_iErrorCode= iErrCode;
                 pIocpObject->Dispatch(pIocpEvent, iNumOfBytes);
             }
             // TODO : 로그 생성

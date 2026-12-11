@@ -83,6 +83,14 @@ void Listener::Dispatch(IOCPEvent* pIocpEvent, int32 iNumOfBytes)
     ASSERT_CRASH(pIocpEvent->m_eEventType == EventType::Accept);
 
     AcceptEvent* pAcceptEvent = static_cast<AcceptEvent*>(pIocpEvent);
+
+    if (pIocpEvent->m_iErrorCode != 0)
+    {
+        if (m_bIsClosed.load() == false)
+            RegisterAccept(pAcceptEvent);       // 실패한 accept는 버리고 다시 대기
+        return;
+    }
+
     ProcessAccept(pAcceptEvent);
 }
 

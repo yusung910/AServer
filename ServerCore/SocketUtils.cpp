@@ -66,7 +66,7 @@ bool SocketUtils::SetSendBufferSize(SOCKET hSocket, int32 iSize)
 
 bool SocketUtils::SetTcpNoDelay(SOCKET hSocket, bool bFlag)
 {
-    return SetSocketOption(hSocket, SOL_SOCKET, TCP_NODELAY, bFlag);
+    return SetSocketOption(hSocket, IPPROTO_TCP, TCP_NODELAY, bFlag);
 }
 
 //ListenSocket의 특성을 ClientSocket에 그대로 적용

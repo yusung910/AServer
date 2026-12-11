@@ -34,6 +34,7 @@ public:
 public:
     EventType m_eEventType;
     IOCPObjectRef m_pOwner;
+    int32 m_iErrorCode = 0;
 };
 
 

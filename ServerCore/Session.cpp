@@ -68,7 +68,12 @@ HANDLE Session::GetHandle()
 
 void Session::Dispatch(IOCPEvent* pIocpEvent, int32 iNumOfBytes)
 {
-    // to do
+    if (pIocpEvent->m_iErrorCode != 0)
+    {
+        ProcessError(pIocpEvent, pIocpEvent->m_iErrorCode);
+        return;
+    }
+
     switch (pIocpEvent->m_eEventType)
     {
     case EventType::Connect:
@@ -297,6 +302,23 @@ void Session::ProcessDisconnect()
     //-------------------------------------------------
 
     m_cDisconnectEvent.m_pOwner = nullptr;
+}
+
+void Session::ProcessError(IOCPEvent* pIocpEvent, int32 iErrorCode)
+{
+    switch (pIocpEvent->m_eEventType)
+    {
+    case EventType::Disconnect:
+        ProcessDisconnect();                    // DisconnectEx가 실패해도 정리는 해야 함 (owner 해제 포함)
+        return;
+    case EventType::Send:
+        m_cSendEvent.m_vSendBuffers.clear();
+        break;
+    default:
+        break;
+    }
+    pIocpEvent->m_pOwner = nullptr;             // 실패한 그 이벤트의 참조만 해제
+    HandleError(iErrorCode);                    // Disconnect 호출 (Connect 실패라면 m_bConnected가 false라 바로 리턴)
 }
 
 void Session::HandleError(int32 iErrorCode)

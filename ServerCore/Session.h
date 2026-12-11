@@ -57,6 +57,7 @@ private:
     void ProcessRecv(int32 iNumOfBytes);
     void ProcessSend(int32 iNumOfBytes);
     void ProcessDisconnect();
+    void ProcessError(IOCPEvent* pIocpEvent, int32 iErrorCode);
 
     void HandleError(int32 iErrorCode);
 
