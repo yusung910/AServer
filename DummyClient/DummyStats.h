@@ -1,6 +1,6 @@
 #pragma once
 #include "pch.h"
-
+#include "CSVWriter.h"
 // =====================================================================================
 // RTT (Round Trip Time, 왕복 지연 시간)
 // -------------------------------------------------------------------------------------
@@ -110,6 +110,16 @@ private:
     uint64 m_i64TotalRttCount = 0;       // 전체 RTT 측정 개수
     uint64 m_i64TotalSend = 0;           // 전체 송신 패킷 수
     uint64 m_i64TotalRecv = 0;           // 전체 수신 패킷 수
+
+
+public:
+    void OpenCsv(int32 iClientCount, int32 iIntervalMs, const char* szMode);   // main에서 1회 호출
+
+private:
+    CSVWriter   m_cCsv;
+    int32       m_iCfgClientCount = 0;      // 요약 파일에 테스트 조건으로 남김
+    int32       m_iCfgIntervalMs = 0;
+    const char* m_szCfgMode = "";
 };
 
 extern DummyStats g_cStats;

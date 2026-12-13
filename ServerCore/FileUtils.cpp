@@ -25,3 +25,10 @@ Vector<BYTE> FileUtils::ReadFile(const WCHAR* szPath)
 	return vBytes;
 }
 
+std::wstring FileUtils::GetExeDirectory()
+{
+    WCHAR szPath[MAX_PATH] = {};
+    ::GetModuleFileNameW(nullptr, szPath, MAX_PATH);
+    return std::filesystem::path(szPath).parent_path().wstring();
+}
+

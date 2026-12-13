@@ -19,6 +19,9 @@ int main()
 
     const DummyConfig cCfg = LoadDummyConfig();
 
+    g_cStats.OpenCsv(cCfg.iClientCount, cCfg.iIntervalMs,
+        cCfg.eMode == TestMode::Chat ? "Chat" : "Ping");
+
     ServerPacketHandler::Init();
 
     ClientServiceRef pService = MakeShared<ClientService>(

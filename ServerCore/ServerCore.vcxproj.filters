@@ -204,6 +204,9 @@
     <ClInclude Include="ProcessMonitor.h">
       <Filter>99_Utils</Filter>
     </ClInclude>
+    <ClInclude Include="CSVWriter.h">
+      <Filter>99_Utils</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="CorePCH.cpp">
@@ -333,6 +336,9 @@
       <Filter>99_Utils</Filter>
     </ClCompile>
     <ClCompile Include="ProcessMonitor.cpp">
+      <Filter>99_Utils</Filter>
+    </ClCompile>
+    <ClCompile Include="CSVWriter.cpp">
       <Filter>99_Utils</Filter>
     </ClCompile>
   </ItemGroup>

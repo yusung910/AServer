@@ -186,6 +186,7 @@
     <ClInclude Include="CorePch.h" />
     <ClInclude Include="CoreTLS.h" />
     <ClInclude Include="CrashDump.h" />
+    <ClInclude Include="CSVWriter.h" />
     <ClInclude Include="DBConnectionGuard.h" />
     <ClInclude Include="DBRequest.h" />
     <ClInclude Include="DBSynchronizer.h" />
@@ -239,6 +240,7 @@
     <ClCompile Include="CorePch.cpp" />
     <ClCompile Include="CoreTLS.cpp" />
     <ClCompile Include="CrashDump.cpp" />
+    <ClCompile Include="CSVWriter.cpp" />
     <ClCompile Include="DBSynchronizer.cpp" />
     <ClCompile Include="DeadLockProfiler.cpp" />
     <ClInclude Include="DefineEnum.h" />

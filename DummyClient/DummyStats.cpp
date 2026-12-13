@@ -77,6 +77,15 @@ void DummyStats::Report(uint64 i64ElapsedSec)
         dAvg,
         Percentile(arrHist, i64RttCnt, 0.50),
         Percentile(arrHist, i64RttCnt, 0.99));
+
+
+    m_cCsv.WriteLine("%llu,%d,%d,%d,%llu,%llu,%.2f,%.2f,%.2f",
+        i64ElapsedSec,
+        m_iConnected.load(), m_iLoggedIn.load(), m_iConnectFailed.load(),
+        i64Send, i64Recv,
+        dAvg,
+        Percentile(arrHist, i64RttCnt, 0.50),
+        Percentile(arrHist, i64RttCnt, 0.99));
 }
 
 void DummyStats::PrintSummary()
@@ -94,4 +103,26 @@ void DummyStats::PrintSummary()
     std::printf("RTT max    : %.2f ms%s\n", MaxMs(m_arrTotalHist),
         m_arrTotalHist[BUCKET_COUNT] ? " (200ms 초과 있음)" : "");
     std::printf("=============================\n");
+
+    CSVWriter cSummary;
+    if (cSummary.Open(L"DummySummary",
+        "ClientCount,IntervalMs,Mode,TotalSend,TotalRecv,RttCount,AvgMs,P50Ms,P99Ms,MaxMs"))
+    {
+        cSummary.WriteLine("%d,%d,%s,%llu,%llu,%llu,%.2f,%.2f,%.2f,%.2f",
+            m_iCfgClientCount, m_iCfgIntervalMs, m_szCfgMode,
+            m_i64TotalSend, m_i64TotalRecv, m_i64TotalRttCount,
+            dAvg,
+            Percentile(m_arrTotalHist, m_i64TotalRttCount, 0.50),
+            Percentile(m_arrTotalHist, m_i64TotalRttCount, 0.99),
+            MaxMs(m_arrTotalHist));
+    }
+}
+
+void DummyStats::OpenCsv(int32 iClientCount, int32 iIntervalMs, const char* szMode)
+{
+    m_iCfgClientCount = iClientCount;
+    m_iCfgIntervalMs = iIntervalMs;
+    m_szCfgMode = szMode;
+
+    m_cCsv.Open(L"Dummy", "ElapsedSec,Conn,Login,Fail,SendPerSec,RecvPerSec,AvgMs,P50Ms,P99Ms");
 }

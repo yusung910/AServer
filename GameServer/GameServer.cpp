@@ -18,6 +18,8 @@
 #include "XmlParser.h"
 #include "Global.h"
 #include "ProcessMonitor.h"
+#include "CSVWriter.h"
+
 enum
 {
     WORKER_TICK = 64
@@ -118,6 +120,9 @@ int main()
     ProcessMonitor cMonitor;
     uint64 i64NextReport = ::GetTickCount64() + 1000;
 
+    CSVWriter cMonitorCSV;
+    cMonitorCSV.Open(L"Monitor", "Sessions,ProcessCpu,SystemCpu,WorkingSetMem(MB),PrivateMem(MB),Handles");
+
     while (g_bShutdownRequested.load() == false)
     {
         std::this_thread::sleep_for(std::chrono::milliseconds(100));
@@ -128,7 +133,14 @@ int main()
 
         const ProcessUsage cUsage = cMonitor.Sample();
         g_pConsoleLog->WriteStdOut(Color::GREEN,
-            L"[Monitor] Session %4d | CPU %5.1f%% (System %5.1f%%) | Working Memory %7.1f MB | Private Memory %7.1f MB | Handle %5u\n",
+            L"[Monitor] Session %4d | CPU %5.1f%% (System %5.1f%%) | WorkingSet Memory %7.1f MB | Private Memory %7.1f MB | Handle %5u\n",
+            pGameService->GetCurrentSessionCount(),
+            cUsage.dProcessCpu, cUsage.dSystemCpu,
+            cUsage.i64WorkingSet / (1024.0 * 1024.0),
+            cUsage.i64PrivateBytes / (1024.0 * 1024.0),
+            cUsage.iHandleCount);
+
+        cMonitorCSV.WriteLine("%d,%.1f,%.1f,%.1f,%.1f,%u",
             pGameService->GetCurrentSessionCount(),
             cUsage.dProcessCpu, cUsage.dSystemCpu,
             cUsage.i64WorkingSet / (1024.0 * 1024.0),
