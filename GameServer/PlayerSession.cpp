@@ -6,11 +6,11 @@
 
 void PlayerSession::OnConnected()
 {
-    g_pSessionManager.Add(std::static_pointer_cast<PlayerSession>(shared_from_this()));
+    g_pSessionManager->Add(std::static_pointer_cast<PlayerSession>(shared_from_this()));
 }
 void PlayerSession::OnDisconnected()
 {
-    g_pSessionManager.Remove(std::static_pointer_cast<PlayerSession>(shared_from_this()));
+    g_pSessionManager->Remove(std::static_pointer_cast<PlayerSession>(shared_from_this()));
     // PlayerSession::OnDisconnected
     if (LobbyRef pLobby = g_pLobby)
     {

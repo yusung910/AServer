@@ -42,6 +42,7 @@ void StompAllocator::Release(void* pPtr)
 //--------------------------------
 void* PullAllocator::Alloc(int32 iSize)
 {
+    ASSERT_CRASH(g_pMemoryManager != nullptr);
     return g_pMemoryManager->Allocate(iSize);
 }
 

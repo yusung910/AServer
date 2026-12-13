@@ -81,6 +81,7 @@ int main()
     ClientPacketHandler::Init();
     g_pLogin = MakeShared<Login>();
     g_pLobby = MakeShared<Lobby>();
+    g_pSessionManager = MakeShared<PlayerSessionManager>();
 
     ServerServiceRef pGameService = MakeShared<ServerService>(
         NetworkAddress(L"0.0.0.0", 7878),
@@ -169,5 +170,6 @@ int main()
 
     g_pLobby = nullptr;
     g_pLogin = nullptr;
+    g_pSessionManager = nullptr;
     return 0;
 }

@@ -58,14 +58,14 @@ void Login::SendLoginAck(uint64 i64SessionID, bool bIsSuccess, int64 i64AccountS
         pcPlayer->m_ePlayerType = Protocol::PlayerType::DUMMY;
         pcPlayer->m_iAccountId = i64AccountSeq;
         pcPlayer->m_iSessionID = i64SessionID;
-        pcPlayer->m_pSession = g_pSessionManager.Find(i64SessionID);
+        pcPlayer->m_pSession = g_pSessionManager->Find(i64SessionID);
         pcPlayer->m_strCharacterName = strAccountName;
 
         g_pLobby->DoAsync([pcPlayer]() {g_pLobby->Enter(pcPlayer); });
     }
 
     auto pSendBuffer = ClientPacketHandler::MakeSendBuffer(cPkt);
-    g_pSessionManager.Send(i64SessionID, pSendBuffer);
+    g_pSessionManager->Send(i64SessionID, pSendBuffer);
 
     m_setLoggingIn.erase(i64SessionID);
 }

@@ -54,8 +54,11 @@ MemoryManager::~MemoryManager()
 
 void* MemoryManager::Allocate(int32 iSize)
 {
+    // ① 음수 크기와 +헤더 크기 오버플로 차단 → 인덱스는 항상 1 이상
+    ASSERT_CRASH(iSize >= 0 && iSize <= INT32_MAX - static_cast<int32>(sizeof(MemoryHeader)));
+
     MemoryHeader* pcHeader = nullptr;
-    const int32 iAllocSize = iSize + sizeof(MemoryHeader);
+    const int32 iAllocSize = iSize + static_cast<int32>(sizeof(MemoryHeader));
 
 #ifdef _STOMP
     pcHeader = reinterpret_cast<MemoryHeader*>(StompAllocator::Alloc(iAllocSize));
@@ -70,6 +73,8 @@ void* MemoryManager::Allocate(int32 iSize)
         pcHeader = m_arrPoolTable[iAllocSize]->Pop();
     }
 #endif
+    ASSERT_CRASH(pcHeader != nullptr);
+
     return MemoryHeader::AttachHeader(pcHeader, iAllocSize);
 }
 

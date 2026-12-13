@@ -2,8 +2,7 @@
 #include "PlayerSessionManager.h"
 #include "PlayerSession.h"
 
-PlayerSessionManager g_pSessionManager;
-
+PlayerSessionManagerRef g_pSessionManager = nullptr;
 void PlayerSessionManager::Add(PlayerSessionRef pSession)
 {
     WRITE_LOCK;

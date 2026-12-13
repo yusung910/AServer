@@ -15,5 +15,4 @@ private:
     Map<uint64, PlayerSessionRef> m_mapAccount;
 };
 
-
-extern PlayerSessionManager g_pSessionManager;
+extern PlayerSessionManagerRef g_pSessionManager;

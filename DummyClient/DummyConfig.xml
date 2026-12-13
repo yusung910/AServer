@@ -8,6 +8,6 @@
     Mode        : Ping(순수 네트워크 지연) / Chat(로비 브로드캐스트 포함)
 -->
 <Configs>
-    <DummyConfig IsUse="true" IP="192.168.45.70" Port="7878" ClientCount="5000" RampPerSec="500" DurationSec="60" IntervalMs="1000" ThreadCount="4" Mode="Chat"/>
-    <DummyConfig IsUse="false" IP="127.0.0.1" Port="7878" ClientCount="5000" RampPerSec="500" DurationSec="60" IntervalMs="1000" ThreadCount="4" Mode="Chat"/>
+    <DummyConfig IsUse="true" IP="192.168.45.70" Port="7878" ClientCount="1000" RampPerSec="500" DurationSec="60" IntervalMs="1000" ThreadCount="4" Mode="Ping"/>
+    <DummyConfig IsUse="false" IP="127.0.0.1" Port="7878" ClientCount="1000" RampPerSec="500" DurationSec="60" IntervalMs="1000" ThreadCount="4" Mode="Ping"/>
 </Configs>
