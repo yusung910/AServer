@@ -173,7 +173,6 @@ Tools\ProcedureGenerator\GenerateProcedure.bat
 | 서버 | Windows Server 2019 <!-- TODO: CPU / RAM --> |
 | 클라이언트 | 별도 PC에서 DummyClient 실행 <!-- TODO: CPU / RAM --> |
 | 서버 워커 스레드 | IOCP 워커 5 + DB 스레드 <!-- TODO: N --> |
-| 빌드 | Release x64 |
 
 #### 결과
 CPU와 메모리는 서버의 `[Monitor]` 출력 기준입니다. 메모리는 프로세스 전용 커밋 메모리(Private Bytes)입니다.
