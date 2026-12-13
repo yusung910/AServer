@@ -21,12 +21,13 @@ ServerCore 라이브러리 · GameServer · 부하 테스트용 DummyClient
 
 | 항목 | 내용 |
 |---|---|
-| **네트워크** | IOCP 비동기 I/O, 세션/서비스 구조, Protobuf 패킷 + 코드 자동 생성 |
-| **동시성** | TaskQueue 기반 액터 모델, 전용 DB 스레드와 비동기 DB 요청 |
+| **네트워크** | IOCP 비동기 I/O, Session / Service 구조, Protobuf 패킷 및 코드 자동 생성 |
+| **동시성** | TaskQueue 기반 액터 모델, 전용 DB 스레드, 비동기 DB 요청 |
 | **메모리** | 크기별 메모리 풀, 오브젝트 풀, Debug 전용 Stomp Allocator |
-| **안정성** | 크래시 덤프, CPU/메모리 모니터링, 순서가 보장된 종료 처리 |
-| **검증** | 자체 부하 테스트 도구(RTT p50/p99 측정) |
-| **트러블슈팅** | 원격 서버에서 발생하는 크래시를 덤프 분석으로 추적해 메모리 할당기 버그 2건 수정 → [자세히](#트러블슈팅) |
+| **안정성** | 크래시 덤프, CPU / 메모리 모니터링, 단계별 종료 처리 |
+| **검증** | 자체 부하 테스트 도구 (RTT p50 / p99 측정) |
+| **성능** | Release 기준 5,000명 동시 접속 Ping p99 2.5 ms, 서버 CPU 3.7 % |
+| **트러블슈팅** | 덤프 분석 기반 메모리 할당기 버그 2건, 고부하 네트워크 중단 원인 추적 → [상세](#트러블슈팅) |
 
 <br>
 
@@ -48,35 +49,36 @@ ServerCore 라이브러리 · GameServer · 부하 테스트용 DummyClient
 
 ### ServerCore
 
-네트워크, 메모리, 동시성, DB 처리를 담당하는 공용 static 라이브러리
+- 네트워크, 메모리, 동시성, DB 공용 static 라이브러리
 
 | 분류 | 내용 |
 |---|---|
 | 네트워크 | IOCP 비동기 I/O (AcceptEx / ConnectEx / DisconnectEx)<br>Session / Service / Listener |
 | 버퍼 | RecvBuffer, SendBuffer 청크 풀링 |
-| 메모리 | 크기별 MemoryPool(SList), ObjectPool, STL 커스텀 Allocator<br>Debug 전용 Stomp Allocator (해제된 메모리 접근 즉시 탐지) |
-| 동기화 | Reader-Writer Lock<br>DeadLockProfiler (Debug 빌드에서 락 순서 사이클 탐지) |
+| 메모리 | 크기별 MemoryPool (SList), ObjectPool, STL 커스텀 Allocator<br>Debug 전용 Stomp Allocator (해제 메모리 접근 즉시 탐지) |
+| 동기화 | Reader-Writer Lock<br>DeadLockProfiler (Debug 전용, 락 순서 사이클 탐지) |
 | 작업 처리 | TaskQueue 기반 액터 모델, TaskTimer, GlobalTaskQueue |
-| DB | ODBC ConnectionPool, DBManager(전용 스레드), 비동기 `RequestDB<SP>`<br>XML 스키마 기반 테이블/프로시저 자동 동기화 |
-| 장애 대응 | 크래시 덤프(`CrashDump`), CPU/메모리 모니터(`ProcessMonitor`) |
-| 기타 | XML 설정 로딩, 순서가 보장된 graceful shutdown |
+| DB | ODBC ConnectionPool, DBManager (전용 스레드), 비동기 `RequestDB<SP>`<br>XML 스키마 기반 테이블 / 프로시저 자동 동기화 |
+| 장애 대응 | 크래시 덤프 (`CrashDump`), CPU / 메모리 모니터 (`ProcessMonitor`) |
+| 기타 | XML 설정 로딩, 단계별 graceful shutdown |
 
 <br>
 
 ### GameServer
 
 - 로그인: 계정 조회 / 신규 계정 생성 (비동기 DB)
-- 로비 입장 및 채팅 브로드캐스트
-- Ping 에코 (부하 테스트 RTT 측정용)
-- 1초 주기 자원 모니터링 (세션 수, CPU, 메모리, 핸들 수)
+- 로비 입장, 채팅 브로드캐스트
+- Ping 에코 (RTT 측정용)
+- 1초 주기 자원 모니터링 (세션 수, CPU, 메모리, 핸들 수), CSV 기록
 
 <br>
 
 ### DummyClient (부하 테스트 도구)
 
-- XML 설정으로 접속 수, 초당 접속 속도, 송신 주기, 측정 시간, 모드(Ping / Chat) 지정
-- 10ms 틱 루프에서 세션을 슬롯으로 나눠 송신 부하를 고르게 분산
-- 0.1ms 단위 RTT 히스토그램으로 평균 / p50 / p99 / 최대 지연 집계
+- XML 설정: 접속 수, 초당 접속 수, 송신 주기, 측정 시간, 모드 (Ping / Chat)
+- 10ms 틱 루프, 세션 슬롯 분할로 송신 부하 균등 분산
+- 0.1ms 단위 RTT 히스토그램: 평균 / p50 / p99 / 최대 집계
+- 초당 통계 및 요약 CSV 기록
 
 <br>
 
@@ -85,7 +87,7 @@ ServerCore 라이브러리 · GameServer · 부하 테스트용 DummyClient
 | 도구 | 역할 |
 |---|---|
 | PacketGenerator | `.proto` → 패킷 ID / 핸들러 코드 자동 생성 (Python + Jinja2) |
-| ProcedureGenerator | DB 스키마 XML → 저장 프로시저 바인딩 코드(`GenProcedures.h`) 자동 생성 |
+| ProcedureGenerator | DB 스키마 XML → 저장 프로시저 바인딩 코드 (`GenProcedures.h`) 자동 생성 |
 
 <br>
 
@@ -108,9 +110,9 @@ flowchart LR
 
 | 스레드 | 수 | 역할 |
 |---|:---:|---|
-| IOCP 워커 | 5 | 완료 통지 처리(10ms 대기), 예약 작업 배분, GlobalTaskQueue 실행<br>틱당 64ms 예산 |
-| DB 스레드 | N | 쿼리 실행 후 결과를 요청한 TaskQueue로 되돌림<br>N = `DBConfig.xml`의 `ThreadCount` |
-| 메인 | 1 | 종료 요청 대기, 1초마다 모니터링 출력 |
+| IOCP 워커 | 5 | 완료 통지 처리 (10ms 대기), 예약 작업 배분, GlobalTaskQueue 실행<br>틱당 64ms 예산 |
+| DB 스레드 | N | 쿼리 실행, 결과를 요청 TaskQueue로 반환<br>N = `DBConfig.xml`의 `ThreadCount` |
+| 메인 | 1 | 종료 요청 대기, 1초 주기 모니터링 |
 | 입력 | 1 | 콘솔 `exit` 명령 처리 |
 
 <br>
@@ -128,21 +130,21 @@ Client ─▶ IOCP Recv ─▶ PacketSession::OnRecv ─▶ PacketHandler (패�
 
 ```
 Login::OnCSLoginReq ─▶ RequestDB<SP::GetAccount> ─▶ DBTaskQueue ─▶ DB 스레드에서 실행
-                    ─▶ 결과 콜백을 요청한 TaskQueue로 되돌림 ─▶ Login::OnGetAccountResult
+                    ─▶ 결과 콜백을 요청한 TaskQueue로 반환 ─▶ Login::OnGetAccountResult
 ```
 
 <br>
 
 ### 크래시 덤프
 
-| 설계 | 이유 |
+| 설계 | 목적 |
 |---|---|
-| `main` 이전(전역 객체 생성자)에서 필터 설치 | `main` 초반(설정 파일 파싱 등)의 크래시도 기록 |
-| 덤프는 별도 스레드에서 기록 | 스택 오버플로로 죽은 스레드에는 덤프를 쓸 스택이 없음 |
-| invalid parameter / pure call / abort 처리기 등록 | 기본 필터를 거치지 않는 CRT 에러도 기록 |
-| 여러 스레드가 동시에 죽으면 첫 스레드만 기록 | IOCP 워커가 같은 버그로 함께 죽는 경우 대비 |
-| 기록 후 `TerminateProcess` | 깨진 상태에서 종료 절차가 멈춰 포트를 계속 잡는 것을 방지 |
-| WER LocalDumps / ProcDump 병행 | 힙 손상처럼 프로세스 내부 덤프가 실패하는 크래시 대비 |
+| `main` 이전 (전역 객체 생성자) 필터 설치 | 설정 파일 파싱 등 초기화 단계 크래시 기록 |
+| 별도 스레드에서 덤프 기록 | 스택 오버플로 시 스택 부족 대응 |
+| invalid parameter / pure call / abort 처리기 등록 | 기본 필터를 거치지 않는 CRT 에러 기록 |
+| 동시 크래시 시 첫 스레드만 기록 | 다수 IOCP 워커 동시 크래시 대응 |
+| 기록 후 `TerminateProcess` | 손상 상태에서 종료 절차 정지 및 포트 점유 방지 |
+| WER LocalDumps / ProcDump 병행 | 힙 손상 등 프로세스 내부 덤프 실패 대응 |
 
 <br>
 
@@ -150,7 +152,7 @@ Login::OnCSLoginReq ─▶ RequestDB<SP::GetAccount> ─▶ DBTaskQueue ─▶ D
 
 1. `exit` 입력 / Ctrl+C → 신규 접속 차단 (`CloseService`)
 2. 세션 정리 대기 (최대 5초)
-3. 남은 DB 작업 처리 후 DB 스레드 종료
+3. 잔여 DB 작업 처리, DB 스레드 종료
 4. 로직 워커 종료 및 Join
 5. 순환 참조 해제
 
@@ -162,15 +164,15 @@ Login::OnCSLoginReq ─▶ RequestDB<SP::GetAccount> ─▶ DBTaskQueue ─▶ D
 
 ```
 AServer
-├─ ServerCore/        네트워크, 메모리, 락, Task, DB, 덤프/모니터링 (static lib)
-├─ Common/            Protobuf 정의(.proto) 및 생성 코드 (static lib)
+├─ ServerCore/        네트워크, 메모리, 락, Task, DB, 덤프 / 모니터링 (static lib)
+├─ Common/            Protobuf 정의 (.proto) 및 생성 코드 (static lib)
 ├─ GameServer/        게임 서버 (Login, Lobby, PlayerSession ...)
 │   └─ Config/        DBConfig.example.xml, Account.xml (DB 스키마)
 ├─ DummyClient/       부하 테스트 클라이언트 (DummyConfig.xml, DummyStats)
 ├─ Tools/
 │   ├─ PacketGenerator/
 │   └─ ProcedureGenerator/
-└─ Libraries/         외부 라이브러리 (Protobuf 헤더/lib)
+└─ Libraries/         외부 라이브러리 (Protobuf 헤더 / lib)
 ```
 
 <br>
@@ -185,8 +187,8 @@ AServer
 |---|---|
 | OS | Windows 10 / 11 |
 | IDE | Visual Studio 2026 (v145 툴셋), C++20 |
-| 플랫폼 | **x64 전용** (Protobuf lib가 x64로만 제공됨) |
-| Protobuf | 3.17.3 (`Libraries/`에 포함) |
+| 플랫폼 | **x64 전용** (Protobuf lib x64 only) |
+| Protobuf | 3.17.3 (`Libraries/` 포함) |
 | DB | MS SQL Server + ODBC Driver 17 for SQL Server |
 | 코드 생성기 | Python 3 + Jinja2 |
 
@@ -194,23 +196,23 @@ AServer
 
 ### 빌드
 
-1. `AServer.slnx`를 열고 솔루션 플랫폼을 **x64**로 선택
+1. `AServer.slnx` 열기, 솔루션 플랫폼 **x64** 선택
 2. 빌드 순서: ServerCore → Common → GameServer / DummyClient
 
 > [!NOTE]
-> 성능 측정은 **Release** 빌드 기준
-> Debug 빌드는 Stomp Allocator와 DeadLockProfiler가 켜져 있어 CPU와 메모리 수치가 실제보다 크게 측정됨
+> - 성능 측정: **Release** 빌드 기준
+> - Debug 빌드: Stomp Allocator, DeadLockProfiler 활성화로 CPU / 메모리 수치 증가
 
 <br>
 
 ### DB 설정
 
-1. `GameServer/Config/DBConfig.example.xml`을 `DBConfig.xml`로 복사
-2. 접속 정보(Driver, DBName, UID, PWD, IP, PORT)와 스키마 파일(`DBSchemaFile`) 입력
-3. 서버를 시작하면 스키마 파일(예: `Account.xml`)을 읽어 테이블, 인덱스, 프로시저를 DB와 자동 동기화
+1. `GameServer/Config/DBConfig.example.xml` → `DBConfig.xml` 복사
+2. 접속 정보 (Driver, DBName, UID, PWD, IP, PORT), 스키마 파일 (`DBSchemaFile`) 입력
+3. 서버 시작 시 스키마 파일 (예: `Account.xml`) 기준 테이블 / 인덱스 / 프로시저 자동 동기화
 
 > [!IMPORTANT]
-> `DBConfig.xml`은 DB 비밀번호를 포함하므로 `.gitignore`에 등록
+> `DBConfig.xml`: DB 비밀번호 포함, `.gitignore` 등록
 
 <br>
 
@@ -227,18 +229,18 @@ Tools\ProcedureGenerator\GenerateProcedure.bat
 
 1. `GameServer.exe` 실행 (기본 포트 7878)
 2. `DummyClient.exe` 실행
-   - exe 옆 `DummyConfig.xml`에서 `IsUse="true"`인 설정 사용
+   - exe 경로의 `DummyConfig.xml` 중 `IsUse="true"` 설정 사용
 
    ```xml
    <DummyConfig IsUse="true" IP="127.0.0.1" Port="7878" ClientCount="100" RampPerSec="500"
                 DurationSec="60" IntervalMs="1000" ThreadCount="4" Mode="Ping"/>
    ```
 
-3. 서버 콘솔에 `exit`를 입력하면 정상 종료
+3. 서버 콘솔 `exit` 입력 → 정상 종료
 
 > [!TIP]
-> 크래시 발생 시 exe 옆 `Dump\` 폴더에 `<프로그램>_<날짜>_<시각>_<PID>.dmp` 생성
-> 디버거를 붙인 상태에서는 생성되지 않음
+> - 크래시 덤프: exe 경로의 `Dump\<프로그램>_<날짜>_<시각>_<PID>.dmp`
+> - 디버거 연결 상태에서는 미생성
 
 <br>
 
@@ -250,13 +252,11 @@ Tools\ProcedureGenerator\GenerateProcedure.bat
 
 | 항목 | 값 |
 |---|---|
-| 조건 | 더미 100명, 1초에 1회 Ping, 60초 |
-| 송신 / 수신 | 5,936 / 5,935 |
+| 조건 | 더미 100명, 1초 주기 Ping, 60초 |
+| 송신 / 수신 | 5,936 / 5,935 (차이 1건: 측정 종료 시점 응답 대기) |
 | RTT 평균 | 0.23 ms |
 | RTT p50 / p99 | 0.30 ms / 0.80 ms |
 | RTT 최대 | 3.20 ms |
-
-송신과 수신의 차이 1건은 측정 종료 시점에 응답 대기 중이던 패킷
 
 <br>
 
@@ -267,21 +267,22 @@ Tools\ProcedureGenerator\GenerateProcedure.bat
 | 서버 OS | Windows Server 2019 Datacenter (1809, 빌드 17763) |
 | 서버 CPU | Intel N100 (4코어 4스레드) |
 | 서버 RAM | 16 GB |
-| DB | MS SQL Server, 게임 서버와 같은 PC에서 실행 |
-| 클라이언트 | 별도 PC에서 DummyClient 실행 |
+| DB | MS SQL Server, 게임 서버와 동일 PC |
+| 클라이언트 | 별도 PC, DummyClient |
 
 <br>
 
 ### 부하 테스트 (Release x64)
 
-| 시나리오 | 내용 | 서버가 처리할 양 | 보는 것 |
+| 시나리오 | 내용 | 서버 처리량 | 측정 목적 |
 |---|---|---|---|
-| Ping 에코 | 접속자마다 주기적으로 Ping, 서버는 보낸 사람에게만 응답 | 접속자 수에 비례 (N) | 서버 처리 능력, RTT |
-| Chat 브로드캐스트 | 접속자마다 주기적으로 채팅, 서버는 로비 전원에게 전달 | 접속자 수의 제곱 (N × N) | 브로드캐스트 구조의 한계 |
+| Ping 에코 | 주기적 Ping, 송신자에게만 응답 | N (접속자 수 비례) | 서버 처리 능력, RTT |
+| Chat 브로드캐스트 | 주기적 채팅, 로비 전원에게 전달 | N × N | 브로드캐스트 구조 한계 |
 
-- 서버와 DummyClient 모두 Release x64, 각각 별도 PC
-- 접속 속도 초당 500명, 접속 후 60초 측정
-- RTT는 클라이언트 `DummySummary_*.csv`(60초 전체 집계), CPU와 메모리는 서버 `Monitor_*.csv`(전원 접속 구간 평균)
+- 서버 / DummyClient: Release x64, 별도 PC
+- 초당 접속 500명, 접속 후 60초 측정
+- RTT: 클라이언트 `DummySummary_*.csv` (60초 전체 집계)
+- CPU / 메모리: 서버 `Monitor_*.csv` (전원 접속 구간 평균)
 
 <br>
 
@@ -294,15 +295,16 @@ Tools\ProcedureGenerator\GenerateProcedure.bat
 | 3,000 | 3초 | 1,000 | 2.7 / 19.7 % | 10.8 % | 1,968 MB | 0.77 ms | 0.70 ms | 1.90 ms | 15.1 ms |
 | 5,000 | 3초 | 1,667 | 3.7 / 10.7 % | 15.2 % | 3,390 MB | 0.96 ms | 0.90 ms | 2.50 ms | 17.3 ms |
 
-- **5,000명 동시 접속에서도 p99 2.5 ms, 서버 CPU 평균 3.7 %**: 접속자 증가에도 지연과 CPU 증가가 거의 없음
-- 60초 동안 보낸 요청과 받은 응답의 차이 4 ~ 11건: 측정 종료 시점에 응답 대기 중이던 패킷
-- 메모리는 접속 직후 증가 후 측정 내내 일정. 대부분 세션별 RecvBuffer(64 KB × 10 = 640 KB)
+- 5,000명 동시 접속: p99 2.5 ms, 서버 CPU 3.7 %
+- 접속자 증가 대비 지연 / CPU 증가 미미
+- 요청 대비 응답 누락 4 ~ 11건 (측정 종료 시점 응답 대기)
+- 메모리: 접속 완료 후 일정, 대부분 세션별 RecvBuffer (64 KB × 10 = 640 KB)
 
 <br>
 
 #### Chat 브로드캐스트
 
-| 동시 접속 | 송신 주기 | 필요한 전달 수 (초당) | 실제 수신 (초당, 15 ~ 60초 평균) | 평균 지연 (10초 → 60초) | 서버 CPU 평균 | 서버 PC 전체 CPU | 서버 메모리 |
+| 동시 접속 | 송신 주기 | 필요 전달 수<br>(초당) | 실제 수신<br>(초당, 15 ~ 60초 평균) | 평균 지연<br>(10초 → 60초) | 서버 CPU<br>평균 | 서버 PC<br>전체 CPU | 서버 메모리 |
 |---:|---:|---:|---:|---:|---:|---:|---:|
 | 1,000 | 3초 | 333,333 | 210,876 | 3.8 → 23.5 초 | 32.1 % | 48.5 % | 750 MB |
 | 3,000 | 3초 | 3,000,000 | 212,616 | 6.4 → 51.7 초 | 30.6 % | 59.2 % | 1,980 MB |
@@ -310,16 +312,19 @@ Tools\ProcedureGenerator\GenerateProcedure.bat
 
 **분석**
 
-- **접속자 수와 관계없이 초당 약 18만 ~ 21만 건에서 전달량 정체.** 1,000명에서도 필요량의 63 %에 그쳐 지연이 계속 누적
-- **서버 CPU는 접속자 수와 관계없이 약 30 %로 일정.** 같은 1,000명 Ping(2.1 %)의 15배이며, 4코어 N100에서 코어 1개를 꽉 쓰는 수준. 원인은 채팅 한 건을 전원에게 뿌리는 작업이 `Lobby` TaskQueue(액터) 하나에서 **한 스레드로 직렬 처리**되는 구조
-- **서버 메모리는 Ping과 거의 동일.** 처리하지 못한 채팅은 서버 메모리가 아니라 Lobby 작업 큐와 TCP 버퍼 쪽에서 적체
+- 처리량 상한: 접속자 수와 무관하게 초당 약 18만 ~ 21만 건
+- 1,000명 기준 필요량의 63 % 처리, 지연 지속 누적
+- 서버 CPU: 접속자 수와 무관하게 약 30 % (4코어 중 1코어 포화)
+- 동일 1,000명 Ping 대비 CPU 15배
+- 병목: `Lobby` TaskQueue (액터) 단일 스레드 직렬 브로드캐스트
+- 서버 메모리: Ping과 동일 수준, 미처리 채팅은 Lobby 작업 큐 및 TCP 버퍼에 적체
 
 **개선 방향**
 
-- 로비를 채널로 나누거나 주변 유저에게만 전달(AOI)해 **N × N 자체를 줄임**
-- 브로드캐스트를 여러 스레드로 나눠 처리 (세션 묶음별 분할)
-- 같은 틱의 채팅을 묶어 한 번에 전송
-- 세션별 RecvBuffer 크기 축소 (현재 640 KB)
+- 채널 분할 / AOI 기반 전달 범위 축소 (N × N 감소)
+- 세션 묶음 단위 브로드캐스트 병렬 처리
+- 동일 틱 채팅 일괄 전송
+- 세션별 RecvBuffer 축소 (현재 640 KB)
 
 <br>
 
@@ -329,92 +334,89 @@ Tools\ProcedureGenerator\GenerateProcedure.bat
 
 | # | 문제 | 원인 |
 |:---:|---|---|
-| 1 | 원격 서버에서만 부하 테스트 약 5초 만에 크래시 | 오브젝트 풀이 CRT 힙 메모리를 `VirtualFree`로 해제 |
-| 2 | 1번 수정 후 세션 정리 시 크래시 | Stomp Allocator 해제 주소 계산 오류 |
-| 3 | 프로세스 종료 시점 크래시 | `thread_local`과 전역 객체의 소멸 순서 |
+| 1 | 원격 서버 한정, 부하 테스트 약 5초 후 크래시 | 오브젝트 풀의 CRT 힙 메모리 `VirtualFree` 해제 |
+| 2 | 1번 수정 후 세션 정리 시 크래시 | Stomp Allocator 해제 주소 오류 |
+| 3 | 프로세스 종료 시 크래시 | `thread_local`과 전역 객체 소멸 순서 |
 | 4 | 원격 배포 직후 크래시 | 설정 파일 누락, 작업 디렉터리 차이 |
-| 5 | 부하 테스트 중 약 20초 만에 전원 수신 중단 | 에러 처리 경로의 문자열 버그 + 서버 NIC 리셋 |
+| 5 | 부하 테스트 중 전원 수신 중단 | 에러 처리 경로 문자열 버그, 서버 NIC 리셋 |
 
 <br>
 
-### 1. 원격 서버에서만 부하 테스트 약 5초 만에 크래시
+### 1. 원격 서버 한정, 부하 테스트 약 5초 후 크래시
 
 **문제**
 
-로컬에서는 60초 테스트가 정상이지만, 원격 서버(Windows Server 2019)에서만 더미 100명 접속 약 5초 후 서버 종료.
-이벤트 로그에는 `ntdll.dll` 안의 `0xC0000005`만 남고 덤프는 없음.
+- 로컬 60초 테스트 정상, 원격 서버 (Windows Server 2019)에서만 더미 100명 접속 약 5초 후 종료
+- 이벤트 로그: `ntdll.dll` 내부 `0xC0000005`, 덤프 없음
 
 **추적**
 
-1. 크래시 덤프 장치(`CrashDump`) 구현.
-   프로세스 내부 덤프는 힙이 깨진 크래시에서 실패할 수 있어, 원격 서버에 ProcDump를 붙여 전체 메모리 덤프(233 MB) 확보.
-2. 원격 빌드의 pdb로 콜스택 확인 결과 `ObjectPool<Task>::Push` → `operator delete`에서 쓰기 접근 위반.
-3. 덤프의 메모리 정보에서 크래시 주소가 속한 약 1.1 MB 구역이 **FREE**(OS에 반납된 상태)임을 확인.
-   주변에는 64 KB 간격으로 4 KB 페이지가 줄지어 있음(버려진 Stomp 페이지).
+1. 크래시 덤프 (`CrashDump`) 구현, 원격 서버 ProcDump로 전체 메모리 덤프 (233 MB) 확보
+2. 원격 빌드 pdb로 콜스택 확인: `ObjectPool<Task>::Push` → `operator delete` 쓰기 접근 위반
+3. 덤프 메모리 정보 확인: 크래시 주소 포함 약 1.1 MB 구역 **FREE** (OS 반납 상태)
+4. 주변 64 KB 간격 4 KB 페이지 다수 확인 (해제되지 않은 Stomp 페이지)
 
 **원인**
 
-Debug 전용 `_STOMP` 모드에서 할당과 해제가 서로 다른 방식을 사용.
-
-- `ObjectPool::Pop`: 메모리 풀(CRT 힙)에서 객체 생성
-- `ObjectPool::Push`: 그 주소를 `StompAllocator::Release`(`VirtualFree`)로 해제
-
-대부분은 `VirtualFree`가 조용히 실패하고 끝남.
-그러나 객체가 힙이 새로 받은 구역의 첫 페이지에 놓이면 `VirtualFree`가 성공해 **CRT 힙 구역이 통째로 사라짐.**
-힙 배치는 OS마다 달라서, 원격 환경에서 로그인이 몰려 힙이 커지는 시점에만 드러남.
+- Debug 전용 `_STOMP` 모드의 할당 / 해제 경로 불일치
+  - `ObjectPool::Pop`: 메모리 풀 (CRT 힙) 할당
+  - `ObjectPool::Push`: `StompAllocator::Release` (`VirtualFree`) 해제
+- 일반적으로 `VirtualFree` 실패로 종료
+- 객체가 힙 신규 구역의 첫 페이지에 위치할 경우 `VirtualFree` 성공 → **CRT 힙 구역 전체 해제**
+- OS별 힙 배치 차이로 원격 환경의 로그인 집중 구간에서만 발생
 
 **해결**
 
-- 할당과 해제 경로를 일치시킴
-- `VirtualFree` 반환값을 `ASSERT_CRASH`로 검사
-- `_STOMP`는 Debug 빌드에서만 켜지도록 제한
+- 할당 / 해제 경로 일치
+- `VirtualFree` 반환값 `ASSERT_CRASH` 검사
+- `_STOMP` Debug 빌드 한정
 
-**배운 점**
+**교훈**
 
-- 터진 곳(`ntdll`)과 원인은 다를 수 있음
-- 시스템 호출의 실패를 검사하지 않으면 버그가 엉뚱한 시점과 위치에서 드러남
+- 크래시 발생 위치 (`ntdll`)와 원인 위치의 불일치 가능성
+- 시스템 호출 실패 미검사 시 다른 시점 / 위치에서 증상 발현
 
 <br>
 
-### 2. 반환값 검사를 넣자 드러난 Stomp 해제 주소 오류
+### 2. Stomp Allocator 해제 주소 오류
 
 **문제**
 
-1번 수정 후 DummyClient가 세션을 정리할 때마다 `StompAllocator::Release`의 `ASSERT_CRASH`에서 크래시 발생.
+- 1번 수정 후 DummyClient 세션 정리 시 `StompAllocator::Release`의 `ASSERT_CRASH` 발생
 
 **원인**
 
-`MemoryManager::Release`가 할당받은 주소(헤더)가 아니라, 헤더 뒤의 사용자 포인터를 해제.
+- `MemoryManager::Release`에서 할당 주소 (헤더) 대신 헤더 뒤 사용자 포인터 해제
 
-| 값 | 계산 |
+| 항목 | 값 |
 |---|---|
-| RecvBuffer 크기 | 64 KB × 10 = 정확히 160페이지 |
-| 헤더 위치 | 첫 페이지의 마지막 32바이트 (헤더 크기 32바이트) |
-| 사용자 포인터 | 다음 페이지로 넘어감 → 페이지 단위로 내린 주소가 할당 시작 주소와 다름 |
-| 결과 | `VirtualFree`가 항상 실패, 세션 하나당 약 640 KB 누수 |
+| RecvBuffer 크기 | 64 KB × 10 = 160페이지 |
+| 헤더 위치 | 첫 페이지 마지막 32바이트 (헤더 크기 32바이트) |
+| 사용자 포인터 | 다음 페이지 시작 → 할당 시작 주소와 불일치 |
+| 결과 | `VirtualFree` 항상 실패, 세션당 약 640 KB 누수 |
 
-반환값을 검사하지 않던 동안에는 조용히 누수.
+- 반환값 검사 추가 전까지 누수 미탐지
 
 **해결**
 
-`StompAllocator::Release(pcHeader)`로 할당받은 주소를 그대로 반납.
+- `StompAllocator::Release(pcHeader)`: 할당 주소 그대로 반납
 
 <br>
 
-### 3. 프로세스 종료 시점 크래시
+### 3. 프로세스 종료 시 크래시
 
 **문제**
 
-DummyClient가 테스트를 마치고 종료할 때마다 크래시 발생.
+- DummyClient 테스트 종료 시마다 크래시
 
 **원인**
 
-MSVC는 프로세스 종료 시 메인 스레드의 `thread_local` 변수를 전역 객체보다 먼저 소멸.
-전역 객체 소멸자(`~CoreGlobal`)에서 `TaskTimer::Clear()`가 락을 잡을 때, DeadLockProfiler가 이미 소멸된 `thread_local` 락 스택에 접근.
+- MSVC: 프로세스 종료 시 메인 스레드 `thread_local` 변수를 전역 객체보다 먼저 소멸
+- 전역 객체 소멸자 (`~CoreGlobal`) → `TaskTimer::Clear()` 락 획득 → DeadLockProfiler의 소멸된 `thread_local` 락 스택 접근
 
 **해결**
 
-소멸자에서 DeadLockProfiler를 가장 먼저 해제해, 이후 정리 작업은 프로파일러를 거치지 않도록 변경.
+- 소멸자에서 DeadLockProfiler 최우선 해제, 이후 정리 작업의 프로파일러 경유 차단
 
 <br>
 
@@ -422,55 +424,58 @@ MSVC는 프로세스 종료 시 메인 스레드의 `thread_local` 변수를 전
 
 **문제**
 
-Jenkins로 배포한 원격 PC에서 서버가 시작하자마자 `0xC0000005`로 크래시.
+- Jenkins 배포 원격 PC에서 서버 시작 직후 `0xC0000005` 크래시
 
 **원인**
 
-- 배포 스크립트가 exe / dll / pdb만 복사해 `DBConfig.xml`, `Account.xml` 누락
-- 작업 스케줄러로 실행하면 작업 디렉터리가 Visual Studio와 달라, 상대 경로로 설정 파일 탐색 실패
+- 배포 스크립트의 exe / dll / pdb만 복사 → `DBConfig.xml`, `Account.xml` 누락
+- 작업 스케줄러 실행 시 작업 디렉터리 차이 → 상대 경로 설정 파일 탐색 실패
 
 <br>
 
-### 5. 부하 테스트 중 약 20초 만에 전원 수신 중단
+### 5. 부하 테스트 중 전원 수신 중단
 
 **문제**
 
-Release 빌드 Chat 테스트(3,000명)에서 20 ~ 30초쯤 **모든 클라이언트의 수신이 동시에 0**이 되고, 약 18초 뒤 접속이 한꺼번에 끊김.
-5회 중 5회 재현, 덤프 없음.
+- Release Chat 테스트 (3,000명) 20 ~ 30초 시점, **전 클라이언트 수신 동시 중단**
+- 약 18초 후 전체 접속 동시 종료
+- 5회 중 5회 재현, 덤프 없음
 
 **추적**
 
-1. 처음에는 크래시를 의심했지만, 서버 `Monitor_*.csv` 확인 결과 중단 중에도 **서버 프로세스는 살아 있고 세션 3,000개를 그대로 유지**.
-2. 같은 시점에 서버 PC 전체 CPU에서 서버 프로세스 바깥의 몫(NIC 인터럽트, 커널 네트워크 처리)이 사라짐. 패킷이 아예 오가지 않았다는 의미.
-3. 클라이언트와 서버 어느 쪽도 끊는 코드를 실행하지 않았는데, 약 18초 뒤 **양쪽이 동시에** 접속 끊김. Windows TCP 재전송 한도(0.3초부터 두 배씩 5회, 약 19초)와 일치.
-4. 서버 PC 시스템 이벤트 로그에서 NIC 리셋 기록 발견.
+1. 서버 `Monitor_*.csv` 확인: 중단 중 **서버 프로세스 정상 동작, 세션 3,000개 유지**
+2. 동일 시점 서버 PC 전체 CPU 중 프로세스 외 부분 (NIC 인터럽트, 커널 네트워크 처리) 소멸 → 패킷 송수신 중단
+3. 양측 모두 연결 종료 코드 미실행 상태에서 약 18초 후 동시 연결 종료
+   - Windows TCP 재전송 한도 (0.3초부터 2배씩 5회, 약 19초)와 일치
+4. 서버 PC 시스템 이벤트 로그의 NIC 리셋 기록
    > 네트워크 인터페이스 "Realtek PCIe GBE Family Controller #2"의 다시 설정을 시작했습니다. … 이유: The network driver detected that its hardware has stopped responding to commands. 이 네트워크 인터페이스는 마지막으로 초기화된 이후 5번 다시 설정되었습니다.
 
-   리셋 횟수 5회와 수신 중단 횟수 5회가 일치.
-5. 송신 에러 처리 경로인 `Session::HandleError`에서 문자열 버그 발견.
+   - NIC 리셋 5회 = 수신 중단 5회
+5. 송신 에러 처리 경로 `Session::HandleError`의 문자열 버그 발견
 
 **원인**
 
-- 서버 NIC가 응답을 멈추고 드라이버가 리셋하는 동안 네트워크가 끊겨, TCP 재전송 한도를 넘긴 모든 연결이 종료
-- `HandleError`가 에러 코드를 문자열에 붙이려다 **포인터 덧셈** 수행
+- 서버 NIC 무응답 및 드라이버 리셋 → 네트워크 단절 → TCP 재전송 한도 초과로 전체 연결 종료
+- `HandleError`의 문자열 결합 대신 **포인터 덧셈**
 
 ```cpp
-Disconnect(L"HandleError : " + iErrorCode);                                // 문자열 시작에서 iErrorCode 글자 뒤의 메모리를 가리킴
+Disconnect(L"HandleError : " + iErrorCode);                                // 문자열 시작 + iErrorCode 위치의 메모리 참조
 Disconnect((L"HandleError : " + std::to_wstring(iErrorCode)).c_str());     // 수정
 ```
 
-  송신 에러(예: 10055) 발생 시 문자열에서 수만 바이트 떨어진 엉뚱한 메모리를 문자열로 읽음.
+- 송신 에러 (예: 10055) 발생 시 문자열 범위 밖 메모리 참조
 
 **해결**
 
-- `HandleError` 수정 후 같은 조건(3,000명, 5,000명)에서 중단 재현 없음
-- 서버 NIC 리셋은 OS 이벤트 로그에서 직접 확인된 현상이므로, 랜카드 절전 기능(EEE / Green Ethernet)과 Large Send Offload 끄기, 드라이버 교체를 점검 대상으로 유지
+- `HandleError` 수정 후 동일 조건 (3,000명, 5,000명) 재현 없음
+- NIC 점검 항목 유지: 절전 기능 (EEE / Green Ethernet), Large Send Offload 비활성화, 드라이버 교체
 
-**배운 점**
+**교훈**
 
-- 크래시처럼 보여도 프로세스 생존 여부부터 확인 필요. 서버 · 클라이언트 · OS 로그를 시간순으로 맞추자 원인 범위가 프로그램 바깥까지 확장
-- 접속이 양쪽에서 동시에, 일정한 시간 뒤에 끊기면 TCP 재전송 타임아웃 의심
-- 평소에는 실행되지 않는 에러 처리 코드에 숨은 버그는 고부하 상황에서만 드러남
+- 크래시 의심 시 프로세스 생존 여부 우선 확인
+- 서버 / 클라이언트 / OS 로그 시간축 정렬을 통한 프로그램 외부 원인 식별
+- 양측 동시, 일정 시간 후 연결 종료 시 TCP 재전송 타임아웃 의심
+- 에러 처리 경로의 잠복 버그는 고부하 상황에서만 발현
 
 <br>
 
@@ -480,13 +485,14 @@ Disconnect((L"HandleError : " + std::to_wstring(iErrorCode)).c_str());     // �
 
 - [x] 크래시 덤프 (MiniDumpWriteDump + WER LocalDumps / ProcDump 병행)
 - [x] 프로세스 CPU / 메모리 모니터링
-- [x] 모니터링 값 CSV 기록 (서버 `Monitor_*.csv`, 클라이언트 `Dummy_*.csv`)
-- [x] Release 빌드 Ping / Chat 1,000 / 3,000 / 5,000 동시 접속 부하 테스트
-- [ ] 브로드캐스트 병렬 처리, 세션별 RecvBuffer 크기 축소
+- [x] 모니터링 CSV 기록 (서버 `Monitor_*.csv`, 클라이언트 `Dummy_*.csv`)
+- [x] Release 빌드 Ping / Chat 1,000 / 3,000 / 5,000명 부하 테스트
+- [ ] 브로드캐스트 병렬 처리
+- [ ] 세션별 RecvBuffer 축소
 - [ ] 채팅 전달 범위 축소 (채널 분할 / AOI)
 - [ ] 세션별 송신 큐 상한
-- [ ] 설정 파일 경로를 exe 기준으로 해석
+- [ ] 설정 파일 경로 exe 기준 해석
 - [ ] 파일 로거 / 로그 레벨
 - [ ] 로그인 비밀번호 검증
-- [ ] 게임 입장(EnterGame) 및 필드 이동 동기화
+- [ ] 게임 입장 (EnterGame) 및 필드 이동 동기화
 - [ ] GameServer 전역 객체 정리 (GameGlobal / GameServerApp 분리)
