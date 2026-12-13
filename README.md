@@ -19,7 +19,7 @@ ServerCore 라이브러리 · GameServer · 부하 테스트용 DummyClient
 
 ## 한눈에 보기
 
-| | |
+| 항목 | 내용 |
 |---|---|
 | **네트워크** | IOCP 비동기 I/O, 세션/서비스 구조, Protobuf 패킷 + 코드 자동 생성 |
 | **동시성** | TaskQueue 기반 액터 모델, 전용 DB 스레드와 비동기 DB 요청 |
