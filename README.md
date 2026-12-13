@@ -348,8 +348,7 @@ Tools\ProcedureGenerator\GenerateProcedure.bat
 
 1. 크래시 덤프 장치(`CrashDump`) 구현.
    프로세스 내부 덤프는 힙이 깨진 크래시에서 실패할 수 있어, 원격 서버에 ProcDump를 붙여 전체 메모리 덤프(233 MB) 확보.
-2. WinDbg가 없는 환경이라 `dbghelp.dll`로 덤프를 읽는 분석 스크립트 작성.
-   원격 빌드의 pdb로 콜스택 확인 결과 `ObjectPool<Task>::Push` → `operator delete`에서 쓰기 접근 위반.
+2. 원격 빌드의 pdb로 콜스택 확인 결과 `ObjectPool<Task>::Push` → `operator delete`에서 쓰기 접근 위반.
 3. 덤프의 메모리 정보에서 크래시 주소가 속한 약 1.1 MB 구역이 **FREE**(OS에 반납된 상태)임을 확인.
    주변에는 64 KB 간격으로 4 KB 페이지가 줄지어 있음(버려진 Stomp 페이지).
 
