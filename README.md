@@ -278,7 +278,6 @@ Tools\ProcedureGenerator\GenerateProcedure.bat
 | DB | MS SQL Server, 게임 서버와 같은 PC에서 실행 |
 | 클라이언트 | 별도 PC에서 DummyClient 실행 <!-- TODO: CPU / RAM --> |
 | 서버 스레드 | IOCP 워커 5 + DB 스레드 <!-- TODO: N --> |
-| 빌드 | Release x64 |
 
 <br>
 
