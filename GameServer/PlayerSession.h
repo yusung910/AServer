@@ -6,7 +6,7 @@ class PlayerSession : public PacketSession
 public:
     ~PlayerSession()
     {
-        std::cout << "~PlayerSession" << std::endl;;
+
     }
     virtual void OnConnected() override;
     virtual void OnDisconnected() override;

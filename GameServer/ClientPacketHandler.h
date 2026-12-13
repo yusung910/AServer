@@ -6,17 +6,20 @@ extern PacketHandlerFunc g_arrPacketHandler[UINT16_MAX + 1];
 
 enum MessageID : uint16
 {
-    CSHostHelloReq = 1000,
-    SCHostHelloAck = 1001,
-    CSLoginReq = 1002,
-    SCLoginAck = 1003,
-    CSEnterGameReq = 1004,
-    SCEnterGameAck = 1005,
-    CSChatReq = 1006,
-    SCChatAck = 1007,
+    CSPingReq = 1000,
+    SCPingAck = 1001,
+    CSHostHelloReq = 1002,
+    SCHostHelloAck = 1003,
+    CSLoginReq = 1004,
+    SCLoginAck = 1005,
+    CSEnterGameReq = 1006,
+    SCEnterGameAck = 1007,
+    CSChatReq = 1008,
+    SCChatAck = 1009,
 };
 
 bool INVALID(PacketSessionRef& pSession, BYTE* pBuffer, int32 iLen);
+bool Handle_CSPingReq(PacketSessionRef& pSession, Protocol::CSPingReq& cPkt);
 bool Handle_CSHostHelloReq(PacketSessionRef& pSession, Protocol::CSHostHelloReq& cPkt);
 bool Handle_CSLoginReq(PacketSessionRef& pSession, Protocol::CSLoginReq& cPkt);
 bool Handle_CSEnterGameReq(PacketSessionRef& pSession, Protocol::CSEnterGameReq& cPkt);
@@ -31,6 +34,7 @@ public:
         {
             g_arrPacketHandler[i] = INVALID;
         }
+        g_arrPacketHandler[MessageID::CSPingReq] = [](PacketSessionRef& pSession, BYTE* pBuffer, int32 iLen){return HandlePacket<Protocol::CSPingReq>(Handle_CSPingReq, pSession, pBuffer, iLen);};
         g_arrPacketHandler[MessageID::CSHostHelloReq] = [](PacketSessionRef& pSession, BYTE* pBuffer, int32 iLen){return HandlePacket<Protocol::CSHostHelloReq>(Handle_CSHostHelloReq, pSession, pBuffer, iLen);};
         g_arrPacketHandler[MessageID::CSLoginReq] = [](PacketSessionRef& pSession, BYTE* pBuffer, int32 iLen){return HandlePacket<Protocol::CSLoginReq>(Handle_CSLoginReq, pSession, pBuffer, iLen);};
         g_arrPacketHandler[MessageID::CSEnterGameReq] = [](PacketSessionRef& pSession, BYTE* pBuffer, int32 iLen){return HandlePacket<Protocol::CSEnterGameReq>(Handle_CSEnterGameReq, pSession, pBuffer, iLen);};
@@ -41,6 +45,7 @@ public:
         PacketHeader* pcHeader = reinterpret_cast<PacketHeader*>(pBuffer);
         return g_arrPacketHandler[pcHeader->m_iId](pSession, pBuffer, iLen);
     }
+    static SendBufferRef MakeSendBuffer(Protocol::SCPingAck& cPkt) { return MakeSendBuffer(cPkt, MessageID::SCPingAck); }
     static SendBufferRef MakeSendBuffer(Protocol::SCHostHelloAck& cPkt) { return MakeSendBuffer(cPkt, MessageID::SCHostHelloAck); }
     static SendBufferRef MakeSendBuffer(Protocol::SCLoginAck& cPkt) { return MakeSendBuffer(cPkt, MessageID::SCLoginAck); }
     static SendBufferRef MakeSendBuffer(Protocol::SCEnterGameAck& cPkt) { return MakeSendBuffer(cPkt, MessageID::SCEnterGameAck); }

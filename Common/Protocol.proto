@@ -46,6 +46,15 @@ package Protocol;
 import "Enum.proto";
 import "Struct.proto";
 
+message CSPingReq
+{
+	uint64 clientTick = 1;
+}
+
+message SCPingAck
+{
+	uint64 clientTick = 1;
+}
 
 message CSHostHelloReq
 {
@@ -87,10 +96,12 @@ message CSChatReq
 {
 	uint64 AccountSeq = 1;
 	string message = 2;
+	uint64 clientTick = 3;
 }
 
 message SCChatAck
 {
-	string message = 2;
-	PlayerInfo playerInfo = 3;
+	string message = 1;
+	PlayerInfo playerInfo = 2;
+	uint64 clientTick = 3;
 }

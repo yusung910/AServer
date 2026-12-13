@@ -37,13 +37,12 @@ void Lobby::BroadCastChat(uint64 i64SessionID, const Protocol::CSChatReq& cPkt)
 
     Protocol::SCChatAck cAck;
     cAck.set_message(cPkt.message());
+    cAck.set_clienttick(cPkt.clienttick());
     auto cPlayerInfo = cAck.mutable_playerinfo();
 
     cPlayerInfo->set_id(pPCRef->m_iAccountId);
     cPlayerInfo->set_name(pPCRef->m_strCharacterName);
     cPlayerInfo->set_type(Protocol::PlayerType::DUMMY);
-
-    std::cout << "[ " << pPCRef->m_strCharacterName << " ] : " << cPkt.message() << std::endl;
 
     auto pSendBuffer = ClientPacketHandler::MakeSendBuffer(cAck);
     BroadCast(pSendBuffer);

@@ -81,7 +81,7 @@ void MemoryManager::Release(void* pPtr)
     ASSERT_CRASH(iAllocSize > 0);
 
 #ifdef _STOMP
-    StompAllocator::Release(pPtr);
+    StompAllocator::Release(pcHeader);
 #else
     if (iAllocSize > MAX_ALLOC_SIZE)
     {

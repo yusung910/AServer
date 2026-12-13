@@ -54,3 +54,11 @@ bool Handle_CSChatReq(PacketSessionRef& pSession, Protocol::CSChatReq& cPkt)
     });
     return true;
 }
+
+bool Handle_CSPingReq(PacketSessionRef& pSession, Protocol::CSPingReq& cPkt)
+{
+    Protocol::SCPingAck cAck;
+    cAck.set_clienttick(cPkt.clienttick());
+    pSession->Send(ClientPacketHandler::MakeSendBuffer(cAck));
+    return true;
+}

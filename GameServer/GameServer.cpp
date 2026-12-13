@@ -17,7 +17,7 @@
 #include "DBManager.h"
 #include "XmlParser.h"
 #include "Global.h"
-
+#include "ProcessMonitor.h"
 enum
 {
     WORKER_TICK = 64
@@ -109,12 +109,32 @@ int main()
                 g_bShutdownRequested.store(true);
                 break;
             }
+            else if (strCmd == L"crash")
+                CRASH("TestCrash");
         }
         });
     cInputThread.detach();
 
+    ProcessMonitor cMonitor;
+    uint64 i64NextReport = ::GetTickCount64() + 1000;
+
     while (g_bShutdownRequested.load() == false)
+    {
         std::this_thread::sleep_for(std::chrono::milliseconds(100));
+
+        if (::GetTickCount64() < i64NextReport)
+            continue;
+        i64NextReport += 1000;
+
+        const ProcessUsage cUsage = cMonitor.Sample();
+        g_pConsoleLog->WriteStdOut(Color::GREEN,
+            L"[Monitor] Session %4d | CPU %5.1f%% (System %5.1f%%) | Working Memory %7.1f MB | Private Memory %7.1f MB | Handle %5u\n",
+            pGameService->GetCurrentSessionCount(),
+            cUsage.dProcessCpu, cUsage.dSystemCpu,
+            cUsage.i64WorkingSet / (1024.0 * 1024.0),
+            cUsage.i64PrivateBytes / (1024.0 * 1024.0),
+            cUsage.iHandleCount);
+    }
 
     pGameService->CloseService();
 

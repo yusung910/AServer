@@ -43,7 +43,11 @@ USING_SHARED_PTR(DBTaskQueue);
 #define LEN16(arr) static_cast<int16>(sizeof(arr)/sizeof(arr[0]))
 #define LEN32(arr) static_cast<int32>(sizeof(arr)/sizeof(arr[0]))
 
+#ifdef _DEBUG
 #define _STOMP
+#endif // _DEBUG
+
+
 
 
 template<typename SPType>

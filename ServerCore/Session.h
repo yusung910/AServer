@@ -66,6 +66,7 @@ protected:
     virtual void OnConnected() {}
     virtual int32 OnRecv(BYTE* pBuffer, int32 iLen) { return iLen; }
     virtual void OnSend(int32 iLen) {}
+    virtual void OnConnectFailed(int32 iErrorCode) {}
     virtual void OnDisconnected() {}
 
 private:

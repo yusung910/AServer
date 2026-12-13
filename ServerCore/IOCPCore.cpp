@@ -43,7 +43,12 @@ bool IOCPCore::Dispatch(uint32 iTimoutMS)
             if(pIocpEvent != nullptr)
             {
                 IOCPObjectRef pIocpObject = pIocpEvent->m_pOwner;
-                pIocpEvent->m_iErrorCode= iErrCode;
+
+                DWORD iBytes = 0, iFlags = 0;
+                ::WSAGetOverlappedResult(reinterpret_cast<SOCKET>(pIocpObject->GetHandle()),
+                    pIocpEvent, &iBytes, FALSE, &iFlags);
+                pIocpEvent->m_iErrorCode = ::WSAGetLastError();   // 이제 10061 / 10060 / 10054
+
                 pIocpObject->Dispatch(pIocpEvent, iNumOfBytes);
             }
             // TODO : 로그 생성

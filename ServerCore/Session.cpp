@@ -52,9 +52,6 @@ void Session::Disconnect(const WCHAR* szCause)
     if (m_bConnected.exchange(false) == false)
         return;
 
-    // temp
-    std::wcout << "Disconnect : " << szCause << std::endl;
-
     if (false == RegisterDisconnect())
     {
         ProcessDisconnect();
@@ -308,12 +305,22 @@ void Session::ProcessError(IOCPEvent* pIocpEvent, int32 iErrorCode)
 {
     switch (pIocpEvent->m_eEventType)
     {
+    case EventType::Connect:
+    {
+        OnConnectFailed(iErrorCode);
+        pIocpEvent->m_pOwner = nullptr;
+        return;
+    }
     case EventType::Disconnect:
+    {
         ProcessDisconnect();                    // DisconnectEx가 실패해도 정리는 해야 함 (owner 해제 포함)
         return;
+    }
     case EventType::Send:
+    {
         m_cSendEvent.m_vSendBuffers.clear();
         break;
+    }
     default:
         break;
     }
@@ -330,10 +337,9 @@ void Session::HandleError(int32 iErrorCode)
         break;
     default:
         //to do:추후 스레드로 로그를 기록하게끔 변경
-        std::cout << "Handle Error : " << iErrorCode << std::endl;
         break;
     }
-    Disconnect(L"HandleError");
+    Disconnect(L"HandleError : " + iErrorCode);
 }
 
 

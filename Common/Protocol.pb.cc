@@ -17,6 +17,30 @@
 
 PROTOBUF_PRAGMA_INIT_SEG
 namespace Protocol {
+constexpr CSPingReq::CSPingReq(
+  ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized)
+  : clienttick_(uint64_t{0u}){}
+struct CSPingReqDefaultTypeInternal {
+  constexpr CSPingReqDefaultTypeInternal()
+    : _instance(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized{}) {}
+  ~CSPingReqDefaultTypeInternal() {}
+  union {
+    CSPingReq _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT CSPingReqDefaultTypeInternal _CSPingReq_default_instance_;
+constexpr SCPingAck::SCPingAck(
+  ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized)
+  : clienttick_(uint64_t{0u}){}
+struct SCPingAckDefaultTypeInternal {
+  constexpr SCPingAckDefaultTypeInternal()
+    : _instance(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized{}) {}
+  ~SCPingAckDefaultTypeInternal() {}
+  union {
+    SCPingAck _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT SCPingAckDefaultTypeInternal _SCPingAck_default_instance_;
 constexpr CSHostHelloReq::CSHostHelloReq(
   ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized)
   : isconnected_(false){}
@@ -97,7 +121,8 @@ PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT SCEnterGameAckDefaultTypeIntern
 constexpr CSChatReq::CSChatReq(
   ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized)
   : message_(&::PROTOBUF_NAMESPACE_ID::internal::fixed_address_empty_string)
-  , accountseq_(uint64_t{0u}){}
+  , accountseq_(uint64_t{0u})
+  , clienttick_(uint64_t{0u}){}
 struct CSChatReqDefaultTypeInternal {
   constexpr CSChatReqDefaultTypeInternal()
     : _instance(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized{}) {}
@@ -110,7 +135,8 @@ PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT CSChatReqDefaultTypeInternal _C
 constexpr SCChatAck::SCChatAck(
   ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized)
   : message_(&::PROTOBUF_NAMESPACE_ID::internal::fixed_address_empty_string)
-  , playerinfo_(nullptr){}
+  , playerinfo_(nullptr)
+  , clienttick_(uint64_t{0u}){}
 struct SCChatAckDefaultTypeInternal {
   constexpr SCChatAckDefaultTypeInternal()
     : _instance(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized{}) {}
@@ -121,11 +147,23 @@ struct SCChatAckDefaultTypeInternal {
 };
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT SCChatAckDefaultTypeInternal _SCChatAck_default_instance_;
 }  // namespace Protocol
-static ::PROTOBUF_NAMESPACE_ID::Metadata file_level_metadata_Protocol_2eproto[8];
+static ::PROTOBUF_NAMESPACE_ID::Metadata file_level_metadata_Protocol_2eproto[10];
 static constexpr ::PROTOBUF_NAMESPACE_ID::EnumDescriptor const** file_level_enum_descriptors_Protocol_2eproto = nullptr;
 static constexpr ::PROTOBUF_NAMESPACE_ID::ServiceDescriptor const** file_level_service_descriptors_Protocol_2eproto = nullptr;
 
 const ::PROTOBUF_NAMESPACE_ID::uint32 TableStruct_Protocol_2eproto::offsets[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
+  ~0u,  // no _has_bits_
+  PROTOBUF_FIELD_OFFSET(::Protocol::CSPingReq, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  PROTOBUF_FIELD_OFFSET(::Protocol::CSPingReq, clienttick_),
+  ~0u,  // no _has_bits_
+  PROTOBUF_FIELD_OFFSET(::Protocol::SCPingAck, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  PROTOBUF_FIELD_OFFSET(::Protocol::SCPingAck, clienttick_),
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::Protocol::CSHostHelloReq, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -174,6 +212,7 @@ const ::PROTOBUF_NAMESPACE_ID::uint32 TableStruct_Protocol_2eproto::offsets[] PR
   ~0u,  // no _weak_field_map_
   PROTOBUF_FIELD_OFFSET(::Protocol::CSChatReq, accountseq_),
   PROTOBUF_FIELD_OFFSET(::Protocol::CSChatReq, message_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::CSChatReq, clienttick_),
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::Protocol::SCChatAck, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -181,19 +220,24 @@ const ::PROTOBUF_NAMESPACE_ID::uint32 TableStruct_Protocol_2eproto::offsets[] PR
   ~0u,  // no _weak_field_map_
   PROTOBUF_FIELD_OFFSET(::Protocol::SCChatAck, message_),
   PROTOBUF_FIELD_OFFSET(::Protocol::SCChatAck, playerinfo_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::SCChatAck, clienttick_),
 };
 static const ::PROTOBUF_NAMESPACE_ID::internal::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
-  { 0, -1, sizeof(::Protocol::CSHostHelloReq)},
-  { 6, -1, sizeof(::Protocol::SCHostHelloAck)},
-  { 12, -1, sizeof(::Protocol::CSLoginReq)},
-  { 19, -1, sizeof(::Protocol::SCLoginAck)},
-  { 27, -1, sizeof(::Protocol::CSEnterGameReq)},
-  { 33, -1, sizeof(::Protocol::SCEnterGameAck)},
-  { 41, -1, sizeof(::Protocol::CSChatReq)},
-  { 48, -1, sizeof(::Protocol::SCChatAck)},
+  { 0, -1, sizeof(::Protocol::CSPingReq)},
+  { 6, -1, sizeof(::Protocol::SCPingAck)},
+  { 12, -1, sizeof(::Protocol::CSHostHelloReq)},
+  { 18, -1, sizeof(::Protocol::SCHostHelloAck)},
+  { 24, -1, sizeof(::Protocol::CSLoginReq)},
+  { 31, -1, sizeof(::Protocol::SCLoginAck)},
+  { 39, -1, sizeof(::Protocol::CSEnterGameReq)},
+  { 45, -1, sizeof(::Protocol::SCEnterGameAck)},
+  { 53, -1, sizeof(::Protocol::CSChatReq)},
+  { 61, -1, sizeof(::Protocol::SCChatAck)},
 };
 
 static ::PROTOBUF_NAMESPACE_ID::Message const * const file_default_instances[] = {
+  reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Message*>(&::Protocol::_CSPingReq_default_instance_),
+  reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Message*>(&::Protocol::_SCPingAck_default_instance_),
   reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Message*>(&::Protocol::_CSHostHelloReq_default_instance_),
   reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Message*>(&::Protocol::_SCHostHelloAck_default_instance_),
   reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Message*>(&::Protocol::_CSLoginReq_default_instance_),
@@ -206,19 +250,21 @@ static ::PROTOBUF_NAMESPACE_ID::Message const * const file_default_instances[] =
 
 const char descriptor_table_protodef_Protocol_2eproto[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) =
   "\n\016Protocol.proto\022\010Protocol\032\nEnum.proto\032\014"
-  "Struct.proto\"%\n\016CSHostHelloReq\022\023\n\013isConn"
-  "ected\030\001 \001(\010\"%\n\016SCHostHelloAck\022\023\n\013isConne"
-  "cted\030\001 \001(\010\"/\n\nCSLoginReq\022\017\n\007account\030\001 \001("
-  "\t\022\020\n\010password\030\002 \001(\t\"Z\n\nSCLoginAck\022\021\n\tisS"
-  "uccess\030\001 \001(\010\022\017\n\007message\030\002 \001(\t\022(\n\nplayerI"
-  "nfo\030\003 \001(\0132\024.Protocol.PlayerInfo\"\"\n\016CSEnt"
-  "erGameReq\022\020\n\010playerId\030\001 \001(\004\"^\n\016SCEnterGa"
-  "meAck\022\021\n\tisSuccess\030\001 \001(\010\022\017\n\007message\030\002 \001("
-  "\t\022(\n\nplayerInfo\030\003 \001(\0132\024.Protocol.PlayerI"
-  "nfo\"0\n\tCSChatReq\022\022\n\nAccountSeq\030\001 \001(\004\022\017\n\007"
-  "message\030\002 \001(\t\"F\n\tSCChatAck\022\017\n\007message\030\002 "
-  "\001(\t\022(\n\nplayerInfo\030\003 \001(\0132\024.Protocol.Playe"
-  "rInfob\006proto3"
+  "Struct.proto\"\037\n\tCSPingReq\022\022\n\nclientTick\030"
+  "\001 \001(\004\"\037\n\tSCPingAck\022\022\n\nclientTick\030\001 \001(\004\"%"
+  "\n\016CSHostHelloReq\022\023\n\013isConnected\030\001 \001(\010\"%\n"
+  "\016SCHostHelloAck\022\023\n\013isConnected\030\001 \001(\010\"/\n\n"
+  "CSLoginReq\022\017\n\007account\030\001 \001(\t\022\020\n\010password\030"
+  "\002 \001(\t\"Z\n\nSCLoginAck\022\021\n\tisSuccess\030\001 \001(\010\022\017"
+  "\n\007message\030\002 \001(\t\022(\n\nplayerInfo\030\003 \001(\0132\024.Pr"
+  "otocol.PlayerInfo\"\"\n\016CSEnterGameReq\022\020\n\010p"
+  "layerId\030\001 \001(\004\"^\n\016SCEnterGameAck\022\021\n\tisSuc"
+  "cess\030\001 \001(\010\022\017\n\007message\030\002 \001(\t\022(\n\nplayerInf"
+  "o\030\003 \001(\0132\024.Protocol.PlayerInfo\"D\n\tCSChatR"
+  "eq\022\022\n\nAccountSeq\030\001 \001(\004\022\017\n\007message\030\002 \001(\t\022"
+  "\022\n\nclientTick\030\003 \001(\004\"Z\n\tSCChatAck\022\017\n\007mess"
+  "age\030\001 \001(\t\022(\n\nplayerInfo\030\002 \001(\0132\024.Protocol"
+  ".PlayerInfo\022\022\n\nclientTick\030\003 \001(\004b\006proto3"
   ;
 static const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable*const descriptor_table_Protocol_2eproto_deps[2] = {
   &::descriptor_table_Enum_2eproto,
@@ -226,8 +272,8 @@ static const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable*const descriptor
 };
 static ::PROTOBUF_NAMESPACE_ID::internal::once_flag descriptor_table_Protocol_2eproto_once;
 const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable descriptor_table_Protocol_2eproto = {
-  false, false, 533, descriptor_table_protodef_Protocol_2eproto, "Protocol.proto", 
-  &descriptor_table_Protocol_2eproto_once, descriptor_table_Protocol_2eproto_deps, 2, 8,
+  false, false, 639, descriptor_table_protodef_Protocol_2eproto, "Protocol.proto", 
+  &descriptor_table_Protocol_2eproto_once, descriptor_table_Protocol_2eproto_deps, 2, 10,
   schemas, file_default_instances, TableStruct_Protocol_2eproto::offsets,
   file_level_metadata_Protocol_2eproto, file_level_enum_descriptors_Protocol_2eproto, file_level_service_descriptors_Protocol_2eproto,
 };
@@ -238,6 +284,376 @@ PROTOBUF_ATTRIBUTE_WEAK const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable
 // Force running AddDescriptors() at dynamic initialization time.
 PROTOBUF_ATTRIBUTE_INIT_PRIORITY static ::PROTOBUF_NAMESPACE_ID::internal::AddDescriptorsRunner dynamic_init_dummy_Protocol_2eproto(&descriptor_table_Protocol_2eproto);
 namespace Protocol {
+
+// ===================================================================
+
+class CSPingReq::_Internal {
+ public:
+};
+
+CSPingReq::CSPingReq(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor();
+  if (!is_message_owned) {
+    RegisterArenaDtor(arena);
+  }
+  // @@protoc_insertion_point(arena_constructor:Protocol.CSPingReq)
+}
+CSPingReq::CSPingReq(const CSPingReq& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  clienttick_ = from.clienttick_;
+  // @@protoc_insertion_point(copy_constructor:Protocol.CSPingReq)
+}
+
+inline void CSPingReq::SharedCtor() {
+clienttick_ = uint64_t{0u};
+}
+
+CSPingReq::~CSPingReq() {
+  // @@protoc_insertion_point(destructor:Protocol.CSPingReq)
+  if (GetArenaForAllocation() != nullptr) return;
+  SharedDtor();
+  _internal_metadata_.Delete<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+inline void CSPingReq::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+}
+
+void CSPingReq::ArenaDtor(void* object) {
+  CSPingReq* _this = reinterpret_cast< CSPingReq* >(object);
+  (void)_this;
+}
+void CSPingReq::RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena*) {
+}
+void CSPingReq::SetCachedSize(int size) const {
+  _cached_size_.Set(size);
+}
+
+void CSPingReq::Clear() {
+// @@protoc_insertion_point(message_clear_start:Protocol.CSPingReq)
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  clienttick_ = uint64_t{0u};
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* CSPingReq::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  while (!ctx->Done(&ptr)) {
+    ::PROTOBUF_NAMESPACE_ID::uint32 tag;
+    ptr = ::PROTOBUF_NAMESPACE_ID::internal::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // uint64 clientTick = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 8)) {
+          clienttick_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      default: {
+      handle_unusual:
+        if ((tag == 0) || ((tag & 7) == 4)) {
+          CHK_(ptr);
+          ctx->SetLastTag(tag);
+          goto success;
+        }
+        ptr = UnknownFieldParse(tag,
+            _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+            ptr, ctx);
+        CHK_(ptr != nullptr);
+        continue;
+      }
+    }  // switch
+  }  // while
+success:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto success;
+#undef CHK_
+}
+
+::PROTOBUF_NAMESPACE_ID::uint8* CSPingReq::_InternalSerialize(
+    ::PROTOBUF_NAMESPACE_ID::uint8* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:Protocol.CSPingReq)
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // uint64 clientTick = 1;
+  if (this->_internal_clienttick() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteUInt64ToArray(1, this->_internal_clienttick(), target);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:Protocol.CSPingReq)
+  return target;
+}
+
+size_t CSPingReq::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:Protocol.CSPingReq)
+  size_t total_size = 0;
+
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // uint64 clientTick = 1;
+  if (this->_internal_clienttick() != 0) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::UInt64Size(
+        this->_internal_clienttick());
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    return ::PROTOBUF_NAMESPACE_ID::internal::ComputeUnknownFieldsSize(
+        _internal_metadata_, total_size, &_cached_size_);
+  }
+  int cached_size = ::PROTOBUF_NAMESPACE_ID::internal::ToCachedSize(total_size);
+  SetCachedSize(cached_size);
+  return total_size;
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData CSPingReq::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSizeCheck,
+    CSPingReq::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*CSPingReq::GetClassData() const { return &_class_data_; }
+
+void CSPingReq::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message*to,
+                      const ::PROTOBUF_NAMESPACE_ID::Message&from) {
+  static_cast<CSPingReq *>(to)->MergeFrom(
+      static_cast<const CSPingReq &>(from));
+}
+
+
+void CSPingReq::MergeFrom(const CSPingReq& from) {
+// @@protoc_insertion_point(class_specific_merge_from_start:Protocol.CSPingReq)
+  GOOGLE_DCHECK_NE(&from, this);
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  if (from._internal_clienttick() != 0) {
+    _internal_set_clienttick(from._internal_clienttick());
+  }
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void CSPingReq::CopyFrom(const CSPingReq& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:Protocol.CSPingReq)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool CSPingReq::IsInitialized() const {
+  return true;
+}
+
+void CSPingReq::InternalSwap(CSPingReq* other) {
+  using std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(clienttick_, other->clienttick_);
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata CSPingReq::GetMetadata() const {
+  return ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(
+      &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
+      file_level_metadata_Protocol_2eproto[0]);
+}
+
+// ===================================================================
+
+class SCPingAck::_Internal {
+ public:
+};
+
+SCPingAck::SCPingAck(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor();
+  if (!is_message_owned) {
+    RegisterArenaDtor(arena);
+  }
+  // @@protoc_insertion_point(arena_constructor:Protocol.SCPingAck)
+}
+SCPingAck::SCPingAck(const SCPingAck& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  clienttick_ = from.clienttick_;
+  // @@protoc_insertion_point(copy_constructor:Protocol.SCPingAck)
+}
+
+inline void SCPingAck::SharedCtor() {
+clienttick_ = uint64_t{0u};
+}
+
+SCPingAck::~SCPingAck() {
+  // @@protoc_insertion_point(destructor:Protocol.SCPingAck)
+  if (GetArenaForAllocation() != nullptr) return;
+  SharedDtor();
+  _internal_metadata_.Delete<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+inline void SCPingAck::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+}
+
+void SCPingAck::ArenaDtor(void* object) {
+  SCPingAck* _this = reinterpret_cast< SCPingAck* >(object);
+  (void)_this;
+}
+void SCPingAck::RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena*) {
+}
+void SCPingAck::SetCachedSize(int size) const {
+  _cached_size_.Set(size);
+}
+
+void SCPingAck::Clear() {
+// @@protoc_insertion_point(message_clear_start:Protocol.SCPingAck)
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  clienttick_ = uint64_t{0u};
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* SCPingAck::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  while (!ctx->Done(&ptr)) {
+    ::PROTOBUF_NAMESPACE_ID::uint32 tag;
+    ptr = ::PROTOBUF_NAMESPACE_ID::internal::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // uint64 clientTick = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 8)) {
+          clienttick_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      default: {
+      handle_unusual:
+        if ((tag == 0) || ((tag & 7) == 4)) {
+          CHK_(ptr);
+          ctx->SetLastTag(tag);
+          goto success;
+        }
+        ptr = UnknownFieldParse(tag,
+            _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+            ptr, ctx);
+        CHK_(ptr != nullptr);
+        continue;
+      }
+    }  // switch
+  }  // while
+success:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto success;
+#undef CHK_
+}
+
+::PROTOBUF_NAMESPACE_ID::uint8* SCPingAck::_InternalSerialize(
+    ::PROTOBUF_NAMESPACE_ID::uint8* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:Protocol.SCPingAck)
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // uint64 clientTick = 1;
+  if (this->_internal_clienttick() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteUInt64ToArray(1, this->_internal_clienttick(), target);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:Protocol.SCPingAck)
+  return target;
+}
+
+size_t SCPingAck::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:Protocol.SCPingAck)
+  size_t total_size = 0;
+
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // uint64 clientTick = 1;
+  if (this->_internal_clienttick() != 0) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::UInt64Size(
+        this->_internal_clienttick());
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    return ::PROTOBUF_NAMESPACE_ID::internal::ComputeUnknownFieldsSize(
+        _internal_metadata_, total_size, &_cached_size_);
+  }
+  int cached_size = ::PROTOBUF_NAMESPACE_ID::internal::ToCachedSize(total_size);
+  SetCachedSize(cached_size);
+  return total_size;
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData SCPingAck::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSizeCheck,
+    SCPingAck::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*SCPingAck::GetClassData() const { return &_class_data_; }
+
+void SCPingAck::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message*to,
+                      const ::PROTOBUF_NAMESPACE_ID::Message&from) {
+  static_cast<SCPingAck *>(to)->MergeFrom(
+      static_cast<const SCPingAck &>(from));
+}
+
+
+void SCPingAck::MergeFrom(const SCPingAck& from) {
+// @@protoc_insertion_point(class_specific_merge_from_start:Protocol.SCPingAck)
+  GOOGLE_DCHECK_NE(&from, this);
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  if (from._internal_clienttick() != 0) {
+    _internal_set_clienttick(from._internal_clienttick());
+  }
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void SCPingAck::CopyFrom(const SCPingAck& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:Protocol.SCPingAck)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool SCPingAck::IsInitialized() const {
+  return true;
+}
+
+void SCPingAck::InternalSwap(SCPingAck* other) {
+  using std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(clienttick_, other->clienttick_);
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata SCPingAck::GetMetadata() const {
+  return ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(
+      &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
+      file_level_metadata_Protocol_2eproto[1]);
+}
 
 // ===================================================================
 
@@ -419,7 +835,7 @@ void CSHostHelloReq::InternalSwap(CSHostHelloReq* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CSHostHelloReq::GetMetadata() const {
   return ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[0]);
+      file_level_metadata_Protocol_2eproto[2]);
 }
 
 // ===================================================================
@@ -602,7 +1018,7 @@ void SCHostHelloAck::InternalSwap(SCHostHelloAck* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata SCHostHelloAck::GetMetadata() const {
   return ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[1]);
+      file_level_metadata_Protocol_2eproto[3]);
 }
 
 // ===================================================================
@@ -844,7 +1260,7 @@ void CSLoginReq::InternalSwap(CSLoginReq* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CSLoginReq::GetMetadata() const {
   return ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[2]);
+      file_level_metadata_Protocol_2eproto[4]);
 }
 
 // ===================================================================
@@ -1123,7 +1539,7 @@ void SCLoginAck::InternalSwap(SCLoginAck* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata SCLoginAck::GetMetadata() const {
   return ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[3]);
+      file_level_metadata_Protocol_2eproto[5]);
 }
 
 // ===================================================================
@@ -1308,7 +1724,7 @@ void CSEnterGameReq::InternalSwap(CSEnterGameReq* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CSEnterGameReq::GetMetadata() const {
   return ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[4]);
+      file_level_metadata_Protocol_2eproto[6]);
 }
 
 // ===================================================================
@@ -1587,7 +2003,7 @@ void SCEnterGameAck::InternalSwap(SCEnterGameAck* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata SCEnterGameAck::GetMetadata() const {
   return ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[5]);
+      file_level_metadata_Protocol_2eproto[7]);
 }
 
 // ===================================================================
@@ -1613,13 +2029,18 @@ CSChatReq::CSChatReq(const CSChatReq& from)
     message_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, from._internal_message(), 
       GetArenaForAllocation());
   }
-  accountseq_ = from.accountseq_;
+  ::memcpy(&accountseq_, &from.accountseq_,
+    static_cast<size_t>(reinterpret_cast<char*>(&clienttick_) -
+    reinterpret_cast<char*>(&accountseq_)) + sizeof(clienttick_));
   // @@protoc_insertion_point(copy_constructor:Protocol.CSChatReq)
 }
 
 inline void CSChatReq::SharedCtor() {
 message_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
-accountseq_ = uint64_t{0u};
+::memset(reinterpret_cast<char*>(this) + static_cast<size_t>(
+    reinterpret_cast<char*>(&accountseq_) - reinterpret_cast<char*>(this)),
+    0, static_cast<size_t>(reinterpret_cast<char*>(&clienttick_) -
+    reinterpret_cast<char*>(&accountseq_)) + sizeof(clienttick_));
 }
 
 CSChatReq::~CSChatReq() {
@@ -1651,7 +2072,9 @@ void CSChatReq::Clear() {
   (void) cached_has_bits;
 
   message_.ClearToEmpty();
-  accountseq_ = uint64_t{0u};
+  ::memset(&accountseq_, 0, static_cast<size_t>(
+      reinterpret_cast<char*>(&clienttick_) -
+      reinterpret_cast<char*>(&accountseq_)) + sizeof(clienttick_));
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
 
@@ -1674,6 +2097,13 @@ const char* CSChatReq::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::
           auto str = _internal_mutable_message();
           ptr = ::PROTOBUF_NAMESPACE_ID::internal::InlineGreedyStringParser(str, ptr, ctx);
           CHK_(::PROTOBUF_NAMESPACE_ID::internal::VerifyUTF8(str, "Protocol.CSChatReq.message"));
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // uint64 clientTick = 3;
+      case 3:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 24)) {
+          clienttick_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
           CHK_(ptr);
         } else goto handle_unusual;
         continue;
@@ -1722,6 +2152,12 @@ failure:
         2, this->_internal_message(), target);
   }
 
+  // uint64 clientTick = 3;
+  if (this->_internal_clienttick() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteUInt64ToArray(3, this->_internal_clienttick(), target);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -1750,6 +2186,13 @@ size_t CSChatReq::ByteSizeLong() const {
     total_size += 1 +
       ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::UInt64Size(
         this->_internal_accountseq());
+  }
+
+  // uint64 clientTick = 3;
+  if (this->_internal_clienttick() != 0) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::UInt64Size(
+        this->_internal_clienttick());
   }
 
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
@@ -1786,6 +2229,9 @@ void CSChatReq::MergeFrom(const CSChatReq& from) {
   if (from._internal_accountseq() != 0) {
     _internal_set_accountseq(from._internal_accountseq());
   }
+  if (from._internal_clienttick() != 0) {
+    _internal_set_clienttick(from._internal_clienttick());
+  }
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
 }
 
@@ -1808,13 +2254,18 @@ void CSChatReq::InternalSwap(CSChatReq* other) {
       &message_, GetArenaForAllocation(),
       &other->message_, other->GetArenaForAllocation()
   );
-  swap(accountseq_, other->accountseq_);
+  ::PROTOBUF_NAMESPACE_ID::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(CSChatReq, clienttick_)
+      + sizeof(CSChatReq::clienttick_)
+      - PROTOBUF_FIELD_OFFSET(CSChatReq, accountseq_)>(
+          reinterpret_cast<char*>(&accountseq_),
+          reinterpret_cast<char*>(&other->accountseq_));
 }
 
 ::PROTOBUF_NAMESPACE_ID::Metadata CSChatReq::GetMetadata() const {
   return ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[6]);
+      file_level_metadata_Protocol_2eproto[8]);
 }
 
 // ===================================================================
@@ -1856,12 +2307,16 @@ SCChatAck::SCChatAck(const SCChatAck& from)
   } else {
     playerinfo_ = nullptr;
   }
+  clienttick_ = from.clienttick_;
   // @@protoc_insertion_point(copy_constructor:Protocol.SCChatAck)
 }
 
 inline void SCChatAck::SharedCtor() {
 message_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
-playerinfo_ = nullptr;
+::memset(reinterpret_cast<char*>(this) + static_cast<size_t>(
+    reinterpret_cast<char*>(&playerinfo_) - reinterpret_cast<char*>(this)),
+    0, static_cast<size_t>(reinterpret_cast<char*>(&clienttick_) -
+    reinterpret_cast<char*>(&playerinfo_)) + sizeof(clienttick_));
 }
 
 SCChatAck::~SCChatAck() {
@@ -1898,6 +2353,7 @@ void SCChatAck::Clear() {
     delete playerinfo_;
   }
   playerinfo_ = nullptr;
+  clienttick_ = uint64_t{0u};
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
 
@@ -1907,19 +2363,26 @@ const char* SCChatAck::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::
     ::PROTOBUF_NAMESPACE_ID::uint32 tag;
     ptr = ::PROTOBUF_NAMESPACE_ID::internal::ReadTag(ptr, &tag);
     switch (tag >> 3) {
-      // string message = 2;
-      case 2:
-        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 18)) {
+      // string message = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 10)) {
           auto str = _internal_mutable_message();
           ptr = ::PROTOBUF_NAMESPACE_ID::internal::InlineGreedyStringParser(str, ptr, ctx);
           CHK_(::PROTOBUF_NAMESPACE_ID::internal::VerifyUTF8(str, "Protocol.SCChatAck.message"));
           CHK_(ptr);
         } else goto handle_unusual;
         continue;
-      // .Protocol.PlayerInfo playerInfo = 3;
-      case 3:
-        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 26)) {
+      // .Protocol.PlayerInfo playerInfo = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 18)) {
           ptr = ctx->ParseMessage(_internal_mutable_playerinfo(), ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // uint64 clientTick = 3;
+      case 3:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 24)) {
+          clienttick_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
           CHK_(ptr);
         } else goto handle_unusual;
         continue;
@@ -1952,22 +2415,28 @@ failure:
   ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
   (void) cached_has_bits;
 
-  // string message = 2;
+  // string message = 1;
   if (!this->_internal_message().empty()) {
     ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
       this->_internal_message().data(), static_cast<int>(this->_internal_message().length()),
       ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
       "Protocol.SCChatAck.message");
     target = stream->WriteStringMaybeAliased(
-        2, this->_internal_message(), target);
+        1, this->_internal_message(), target);
   }
 
-  // .Protocol.PlayerInfo playerInfo = 3;
+  // .Protocol.PlayerInfo playerInfo = 2;
   if (this->_internal_has_playerinfo()) {
     target = stream->EnsureSpace(target);
     target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
       InternalWriteMessage(
-        3, _Internal::playerinfo(this), target, stream);
+        2, _Internal::playerinfo(this), target, stream);
+  }
+
+  // uint64 clientTick = 3;
+  if (this->_internal_clienttick() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteUInt64ToArray(3, this->_internal_clienttick(), target);
   }
 
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
@@ -1986,18 +2455,25 @@ size_t SCChatAck::ByteSizeLong() const {
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
 
-  // string message = 2;
+  // string message = 1;
   if (!this->_internal_message().empty()) {
     total_size += 1 +
       ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
         this->_internal_message());
   }
 
-  // .Protocol.PlayerInfo playerInfo = 3;
+  // .Protocol.PlayerInfo playerInfo = 2;
   if (this->_internal_has_playerinfo()) {
     total_size += 1 +
       ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
         *playerinfo_);
+  }
+
+  // uint64 clientTick = 3;
+  if (this->_internal_clienttick() != 0) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::UInt64Size(
+        this->_internal_clienttick());
   }
 
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
@@ -2034,6 +2510,9 @@ void SCChatAck::MergeFrom(const SCChatAck& from) {
   if (from._internal_has_playerinfo()) {
     _internal_mutable_playerinfo()->::Protocol::PlayerInfo::MergeFrom(from._internal_playerinfo());
   }
+  if (from._internal_clienttick() != 0) {
+    _internal_set_clienttick(from._internal_clienttick());
+  }
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
 }
 
@@ -2056,18 +2535,29 @@ void SCChatAck::InternalSwap(SCChatAck* other) {
       &message_, GetArenaForAllocation(),
       &other->message_, other->GetArenaForAllocation()
   );
-  swap(playerinfo_, other->playerinfo_);
+  ::PROTOBUF_NAMESPACE_ID::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(SCChatAck, clienttick_)
+      + sizeof(SCChatAck::clienttick_)
+      - PROTOBUF_FIELD_OFFSET(SCChatAck, playerinfo_)>(
+          reinterpret_cast<char*>(&playerinfo_),
+          reinterpret_cast<char*>(&other->playerinfo_));
 }
 
 ::PROTOBUF_NAMESPACE_ID::Metadata SCChatAck::GetMetadata() const {
   return ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[7]);
+      file_level_metadata_Protocol_2eproto[9]);
 }
 
 // @@protoc_insertion_point(namespace_scope)
 }  // namespace Protocol
 PROTOBUF_NAMESPACE_OPEN
+template<> PROTOBUF_NOINLINE ::Protocol::CSPingReq* Arena::CreateMaybeMessage< ::Protocol::CSPingReq >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::Protocol::CSPingReq >(arena);
+}
+template<> PROTOBUF_NOINLINE ::Protocol::SCPingAck* Arena::CreateMaybeMessage< ::Protocol::SCPingAck >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::Protocol::SCPingAck >(arena);
+}
 template<> PROTOBUF_NOINLINE ::Protocol::CSHostHelloReq* Arena::CreateMaybeMessage< ::Protocol::CSHostHelloReq >(Arena* arena) {
   return Arena::CreateMessageInternal< ::Protocol::CSHostHelloReq >(arena);
 }

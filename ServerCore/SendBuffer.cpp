@@ -80,13 +80,13 @@ SendBufferRef SendBufferManager::Open(uint32 iSize)
         l_pSendBufferChunk->Reset();
     }
 
-    std::cout << "FREE : " << l_pSendBufferChunk->FreeSize() << std::endl;
+    //std::cout << "FREE : " << l_pSendBufferChunk->FreeSize() << std::endl;
     return l_pSendBufferChunk->Open(iSize);
 }
 
 SendBufferChunkRef SendBufferManager::Pop()
 {
-    std::cout << "PushGlobal SendBuffer Pop" << std::endl;
+    //std::cout << "PushGlobal SendBuffer Pop" << std::endl;
     {
         WRITE_LOCK;
         if (m_vSendBufferChunk.empty() == false)
@@ -108,7 +108,6 @@ void SendBufferManager::Push(SendBufferChunkRef pBuffer)
 
 void SendBufferManager::PushGlobal(SendBufferChunk* pBuffer)
 {
-    std::cout << "PushGlobal SendBufferChunk" << std::endl;
     if (g_pSendBufferManager == nullptr)
     {
         xdelete(pBuffer);

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    ClientCount : 총 접속 수
+    RampPerSec  : 초당 신규 접속 수 (한 번에 몰리면 서버 Accept backlog 초과)
+    DurationSec : 측정 시간(초), 0이면 무한
+    IntervalMs  : 세션당 송신 주기(ms)
+    ThreadCount : IOCP 워커 스레드 수
+    Mode        : Ping(순수 네트워크 지연) / Chat(로비 브로드캐스트 포함)
+-->
+<Configs>
+    <DummyConfig IsUse="true" IP="192.168.45.70" Port="7878" ClientCount="100" RampPerSec="500" DurationSec="60" IntervalMs="1000" ThreadCount="4" Mode="Chat"/>
+    <DummyConfig IsUse="false" IP="127.0.0.1" Port="7878" ClientCount="100" RampPerSec="500" DurationSec="60" IntervalMs="1000" ThreadCount="4" Mode="Chat"/>
+</Configs>

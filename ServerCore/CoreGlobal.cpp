@@ -9,6 +9,7 @@
 #include "DBConnectionPool.h"
 #include "ConsoleLog.h"
 #include "DBManager.h"
+#include "CrashDump.h"
 
 ThreadManager* g_pThreadManager = nullptr;
 DeadLockProfiler* g_pDeadLockProfiler = nullptr;
@@ -48,6 +49,7 @@ class CoreGlobal
 public:
     CoreGlobal()
     {
+        CrashDump::Install();   //가장 먼저
         g_pThreadManager = new ThreadManager();
         g_pDeadLockProfiler = new DeadLockProfiler();
         g_pMemoryManager = new MemoryManager();
@@ -65,6 +67,8 @@ public:
     ~CoreGlobal()
     {
         // 이미 해제된 메모리에 접근을 막기 위함
+        DeleteGlobal(g_pDeadLockProfiler);
+
         DeleteGlobal(g_pThreadManager);
 
         for (auto& [id, pDBManager] : *g_mapDBManager)
@@ -79,7 +83,6 @@ public:
 
         DeleteGlobal(g_pConsoleLog);
 
-        DeleteGlobal(g_pDeadLockProfiler);
         DeleteGlobal(g_pMemoryManager);
         SocketUtils::Clear();
     }

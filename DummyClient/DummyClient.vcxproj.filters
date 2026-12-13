@@ -16,6 +16,12 @@
     <Filter Include="3_Session">
       <UniqueIdentifier>{d5828243-1d8e-4a1a-bbc7-2b607c337914}</UniqueIdentifier>
     </Filter>
+    <Filter Include="4_Config">
+      <UniqueIdentifier>{2f54cb0f-d0a2-4f5a-8029-eb4f489e193e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="5_Stats">
+      <UniqueIdentifier>{7512da7c-8e5c-4844-a2d2-f189c123371c}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="DummyClient.cpp">
@@ -30,6 +36,9 @@
     <ClCompile Include="ClientSession.cpp">
       <Filter>3_Session</Filter>
     </ClCompile>
+    <ClCompile Include="DummyStats.cpp">
+      <Filter>5_Stats</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h">
@@ -41,5 +50,16 @@
     <ClInclude Include="ClientSession.h">
       <Filter>3_Session</Filter>
     </ClInclude>
+    <ClInclude Include="DummyConfig.h">
+      <Filter>4_Config</Filter>
+    </ClInclude>
+    <ClInclude Include="DummyStats.h">
+      <Filter>5_Stats</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <CopyFileToFolders Include="DummyConfig.xml">
+      <Filter>4_Config</Filter>
+    </CopyFileToFolders>
   </ItemGroup>
 </Project>

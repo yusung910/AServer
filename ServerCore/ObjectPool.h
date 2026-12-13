@@ -11,7 +11,7 @@ public:
     {
 #ifdef _STOMP
         MemoryHeader* pcPtr = reinterpret_cast<MemoryHeader*>(StompAllocator::Alloc(s_iAllocSize));
-        T* pMemory = static_cast<T*>(MemoryHeader::AttachHeader(s_cMemoryPool.Pop(), s_iAllocSize));
+        T* pMemory = static_cast<T*>(MemoryHeader::AttachHeader(pcPtr, s_iAllocSize));
 #else
         T* pMemory = static_cast<T*>(MemoryHeader::AttachHeader(s_cMemoryPool.Pop(), s_iAllocSize));
 #endif
