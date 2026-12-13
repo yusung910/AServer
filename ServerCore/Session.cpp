@@ -339,7 +339,7 @@ void Session::HandleError(int32 iErrorCode)
         //to do:추후 스레드로 로그를 기록하게끔 변경
         break;
     }
-    Disconnect(L"HandleError : " + iErrorCode);
+    Disconnect((L"HandleError : " + std::to_wstring(iErrorCode)).c_str());
 }
 
 
