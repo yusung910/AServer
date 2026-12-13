@@ -31,6 +31,9 @@
     <Filter Include="6_ServerConfig">
       <UniqueIdentifier>{e8c2eb26-f2c4-4307-a96b-3c7dc60d8e3c}</UniqueIdentifier>
     </Filter>
+    <Filter Include="4_Contents\1_Chat">
+      <UniqueIdentifier>{0e54c5d2-195e-4072-acd0-615332aae2e7}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="GameServer.cpp">
@@ -56,6 +59,9 @@
     </ClCompile>
     <ClCompile Include="Login.cpp">
       <Filter>4_Contents\0_PreGame</Filter>
+    </ClCompile>
+    <ClCompile Include="Chat.cpp">
+      <Filter>4_Contents\1_Chat</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -85,6 +91,9 @@
     </ClInclude>
     <ClInclude Include="Global.h">
       <Filter>1_Private</Filter>
+    </ClInclude>
+    <ClInclude Include="Chat.h">
+      <Filter>4_Contents\1_Chat</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

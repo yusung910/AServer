@@ -91,8 +91,9 @@ int main()
     );
 
     ASSERT_CRASH(pGameService->Start());
-    
-    for (int i = 0; i < 5; i++)
+
+    const uint32 iWorkerCount = ThreadManager::GetCoreCount();
+    for (uint32 i = 0; i < iWorkerCount; i++)
     {
         g_pThreadManager->Launch([&pGameService]() {
             DoWorkerTask(pGameService);

@@ -72,3 +72,9 @@ void ThreadManager::DistributeReservedTasks()
 
     g_pTaskTimer->Distribute(i64Now);
 }
+
+uint32 ThreadManager::GetCoreCount()
+{
+    // 논리 프로세서 수, 조회 실패(0) 시 최소 1
+    return (std::max)(1u, std::thread::hardware_concurrency());
+}

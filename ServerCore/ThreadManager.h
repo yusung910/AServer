@@ -23,6 +23,7 @@ public:
     static void DoGlobalTaskQueue();
     static void DistributeReservedTasks();
 
+    static uint32 GetCoreCount();
 private:
     Mutex m_cLock;
     std::vector<std::thread> m_vThreads;
