@@ -144,7 +144,7 @@ Login::OnCSLoginReq ─▶ RequestDB<SP::GetAccount> ─▶ DBTaskQueue ─▶ D
 | invalid parameter / pure call / abort 처리기 등록 | 기본 필터를 거치지 않는 CRT 에러 기록 |
 | 동시 크래시 시 첫 스레드만 기록 | 다수 IOCP 워커 동시 크래시 대응 |
 | 기록 후 `TerminateProcess` | 손상 상태에서 종료 절차 정지 및 포트 점유 방지 |
-| WER LocalDumps / ProcDump 병행 | 힙 손상 등 프로세스 내부 덤프 실패 대응 |
+| ProcDump 병행 | 힙 손상 등 프로세스 내부 덤프 실패 대응 |
 
 <br>
 
