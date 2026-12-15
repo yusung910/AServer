@@ -101,10 +101,17 @@ ServerCore 라이브러리 · GameServer · 부하 테스트용 DummyClient
 flowchart LR
     C[클라이언트] -- TCP --> IOCP[(IOCP 완료 포트)]
     IOCP --> W["IOCP 워커 ×코어 수<br/>Dispatch → 예약 작업 → GlobalTaskQueue"]
-    W -- DoAsync --> Q["TaskQueue 액터<br/>Login / Lobby"]
-    Q -- 브로드캐스트 위임 --> S["Chat 샤드 액터 ×코어 수<br/>담당 플레이어 Send"]
-    Q -- RequestDB --> D["DB 스레드 ×N<br/>(DBConfig ThreadCount)"]
-    D -- 결과 콜백 --> Q
+    subgraph A["TaskQueue 상속 액터 (DoAsync · RequestDB 공통)"]
+        L["Login 액터"]
+        B["Lobby 액터"]
+        S["Chat 샤드 액터 ×코어 수<br/>담당 플레이어 Send"]
+        L -- Enter --> B
+        B -- Enter / Leave / BroadCast --> S
+    end
+    W -- DoAsync --> L
+    W -- DoAsync --> B
+    A -- RequestDB --> D["DB 스레드 ×N<br/>(DBConfig ThreadCount)"]
+    D -- 결과 콜백<br/>요청한 액터 큐로 --> A
     M["메인 스레드<br/>종료 대기 + 1초 모니터링"]
     I["입력 스레드<br/>exit 명령"] -.-> M
 ```
