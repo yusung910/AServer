@@ -182,6 +182,7 @@
   <ItemGroup>
     <ClCompile Include="Chat.cpp" />
     <ClCompile Include="GameServer.cpp" />
+    <ClCompile Include="GameServerApp.cpp" />
     <ClCompile Include="Lobby.cpp" />
     <ClCompile Include="Login.cpp" />
     <ClCompile Include="PC.cpp" />
@@ -197,6 +198,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Chat.h" />
+    <ClInclude Include="GameServerApp.h" />
     <ClInclude Include="GenProcedures.h" />
     <ClInclude Include="Global.h" />
     <ClInclude Include="Lobby.h" />

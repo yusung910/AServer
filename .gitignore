@@ -30,3 +30,4 @@ Release/
 *.log
 *.user
 GameServer/Config/DBConfig.xml
+docs/

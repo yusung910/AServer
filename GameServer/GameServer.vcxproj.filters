@@ -63,6 +63,9 @@
     <ClCompile Include="Chat.cpp">
       <Filter>4_Contents\1_Chat</Filter>
     </ClCompile>
+    <ClCompile Include="GameServerApp.cpp">
+      <Filter>0_Main</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h">
@@ -94,6 +97,9 @@
     </ClInclude>
     <ClInclude Include="Chat.h">
       <Filter>4_Contents\1_Chat</Filter>
+    </ClInclude>
+    <ClInclude Include="GameServerApp.h">
+      <Filter>0_Main</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
