@@ -10,7 +10,7 @@
 class RecvBuffer
 {
     //버퍼 사이즈를 여유있게 추가로 생성하기 위한 enum
-    enum { BUFFER_COUNT = 10 };
+    enum { BUFFER_COUNT = 2 };
 
 public:
     RecvBuffer(int32 iBufferSize);

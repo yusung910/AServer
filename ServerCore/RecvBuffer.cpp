@@ -25,7 +25,7 @@ void RecvBuffer::Clean()
         // 메모리 복사 비용을 줄이기 위함.
         if (FreeSize() < m_iBufferSize)
         {
-            ::memcpy(&m_vBuffer[0], &m_vBuffer[m_iReadPos], iDataSize);
+            ::memmove(&m_vBuffer[0], &m_vBuffer[m_iReadPos], iDataSize);
             m_iReadPos = 0;
             m_iWritePos = iDataSize;
         }

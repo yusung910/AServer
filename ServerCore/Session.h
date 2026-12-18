@@ -16,6 +16,7 @@ class Session : public IOCPObject
     enum
     {
         BUFFER_SIZE = 0x10000, //64kb;
+        MAX_PENDING_SEND_BYTES = 256 * 1024
     };
 
 public:
@@ -87,6 +88,7 @@ private:
     // 송신 관련
     Queue<SendBufferRef> m_qSendQueue;
     Atomic<bool> m_bSendRegistered = false;
+    int64 m_i64PendingSendBytes = 0;   // 큐 대기 + 전송 중, WRITE_LOCK 안에서만 접근
 
 private:
     // IOCPEvent 재사용

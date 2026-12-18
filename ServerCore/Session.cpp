@@ -21,20 +21,37 @@ void Session::Send(SendBufferRef pBuffer)
         return;
 
     bool bRegisterSend = false;
-
+    bool bOverflow = false;
     // 현재 RegisterSend가 걸리지 않은 상태일 경우, 걸어준다
     {
         //락 생성
         WRITE_LOCK;
+        const int64 i64Size = pBuffer->WriteSize();
+        if (m_i64PendingSendBytes + i64Size > MAX_PENDING_SEND_BYTES)
+        {
+            bOverflow = true;
+        }
+        else
+        {
+            m_i64PendingSendBytes += i64Size;
+            m_qSendQueue.push(pBuffer);
 
-        m_qSendQueue.push(pBuffer);
+            // bool _sendRegistered의 값이 true로 바뀌기 전에 false 일 경우
+            // RegisterSend()를 실행
+            if (m_bSendRegistered.exchange(true) == false)
+                bRegisterSend = true;
 
-        //bool _sendRegistered의 값이 true로 바뀌기 전에 false 일 경우
-        // RegisterSend()를 실행
-        if (m_bSendRegistered.exchange(true) == false)
-            bRegisterSend = true;
+        }
+
 
         //락 해제
+    }
+
+    if (bOverflow)
+    {
+        // 패킷 사이즈 오버플로우
+        Disconnect(L"Send Queue Size Overflow");
+        return;
     }
 
     if(bRegisterSend)
@@ -285,6 +302,7 @@ void Session::ProcessSend(int32 iNumOfBytes)
     OnSend(iNumOfBytes);
 
     WRITE_LOCK;
+    m_i64PendingSendBytes -= iNumOfBytes;
     if (m_qSendQueue.empty())
         m_bSendRegistered.store(false);
     else
