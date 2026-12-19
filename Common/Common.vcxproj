@@ -29,6 +29,7 @@
     <ClCompile Include="Struct.pb.cc" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="CommonStruct.h" />
     <ClInclude Include="Enum.pb.h" />
     <ClInclude Include="Protocol.pb.h" />
     <ClInclude Include="Struct.pb.h" />

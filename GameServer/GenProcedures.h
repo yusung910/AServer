@@ -18,13 +18,21 @@
 struct FInsertAccount
 {
     // truncated to fit the buffer, always null terminated
-    void SetAccountID(std::wstring_view sv)
+    void SetAccountStr(std::wstring_view sv)
     {
-        const size_t len = (std::min)(sv.size(), _countof(m_szAccountID) - 1);
-        ::wmemcpy(m_szAccountID, sv.data(), len);
-        m_szAccountID[len] = L'\0';
+        const size_t len = (std::min)(sv.size(), _countof(m_szAccountStr) - 1);
+        ::wmemcpy(m_szAccountStr, sv.data(), len);
+        m_szAccountStr[len] = L'\0';
     }
-    const WCHAR* GetAccountID() const { return m_szAccountID; }
+    const WCHAR* GetAccountStr() const { return m_szAccountStr; }
+    // truncated to fit the buffer, always null terminated
+    void SetAccountPass(std::wstring_view sv)
+    {
+        const size_t len = (std::min)(sv.size(), _countof(m_szAccountPass) - 1);
+        ::wmemcpy(m_szAccountPass, sv.data(), len);
+        m_szAccountPass[len] = L'\0';
+    }
+    const WCHAR* GetAccountPass() const { return m_szAccountPass; }
     // truncated to fit the buffer, always null terminated
     void SetIPAddress(std::wstring_view sv)
     {
@@ -33,7 +41,8 @@ struct FInsertAccount
         m_szIPAddress[len] = L'\0';
     }
     const WCHAR* GetIPAddress() const { return m_szIPAddress; }
-    WCHAR m_szAccountID[256] = {};
+    WCHAR m_szAccountStr[41] = {};
+    WCHAR m_szAccountPass[256] = {};
     int32 m_iAccountStatus = 0;
     int32 m_iAccountType = 0;
     int32 m_iLoginPlatformType = 0;
@@ -48,13 +57,29 @@ struct FInsertAccount
 struct FGetAccount
 {
     // truncated to fit the buffer, always null terminated
-    void SetAccountID(std::wstring_view sv)
+    void SetAccountPass(std::wstring_view sv)
     {
-        const size_t len = (std::min)(sv.size(), _countof(m_szAccountID) - 1);
-        ::wmemcpy(m_szAccountID, sv.data(), len);
-        m_szAccountID[len] = L'\0';
+        const size_t len = (std::min)(sv.size(), _countof(m_szAccountPass) - 1);
+        ::wmemcpy(m_szAccountPass, sv.data(), len);
+        m_szAccountPass[len] = L'\0';
     }
-    const WCHAR* GetAccountID() const { return m_szAccountID; }
+    const WCHAR* GetAccountPass() const { return m_szAccountPass; }
+    // truncated to fit the buffer, always null terminated
+    void SetAccountStr(std::wstring_view sv)
+    {
+        const size_t len = (std::min)(sv.size(), _countof(m_szAccountStr) - 1);
+        ::wmemcpy(m_szAccountStr, sv.data(), len);
+        m_szAccountStr[len] = L'\0';
+    }
+    const WCHAR* GetAccountStr() const { return m_szAccountStr; }
+    // truncated to fit the buffer, always null terminated
+    void SetIPAddress(std::wstring_view sv)
+    {
+        const size_t len = (std::min)(sv.size(), _countof(m_szIPAddress) - 1);
+        ::wmemcpy(m_szIPAddress, sv.data(), len);
+        m_szIPAddress[len] = L'\0';
+    }
+    const WCHAR* GetIPAddress() const { return m_szIPAddress; }
     void SetCreateDate(const TIMESTAMP_STRUCT& v) { m_cCreateDate = v; }
     void SetCreateDate(const SYSTEMTIME& st)
     {
@@ -101,8 +126,9 @@ struct FGetAccount
         st.wSecond = m_cUpdateDate.second;
         st.wMilliseconds = static_cast<WORD>(m_cUpdateDate.fraction / 1000000);
     }
+    WCHAR m_szAccountPass[256] = {};
     OUT int32 m_iAccountSeq = 0;
-    OUT WCHAR m_szAccountID[256] = {};
+    OUT WCHAR m_szAccountStr[41] = {};
     OUT int32 m_iAccountStatus = 0;
     OUT int32 m_iAccountType = 0;
     OUT int32 m_iLoginPlatformType = 0;
@@ -110,7 +136,90 @@ struct FGetAccount
     OUT int32 m_iAppVersion = 0;
     OUT int32 m_iBuildType = 0;
     OUT int32 m_iConnectServerID = 0;
-    OUT int32 m_iIPAddress32 = 0;
+    OUT WCHAR m_szIPAddress[46] = {};
+    OUT TIMESTAMP_STRUCT m_cCreateDate = {};
+    OUT TIMESTAMP_STRUCT m_cUpdateDate = {};
+};
+
+struct FInsertChampion
+{
+    // truncated to fit the buffer, always null terminated
+    void SetChampionName(std::wstring_view sv)
+    {
+        const size_t len = (std::min)(sv.size(), _countof(m_szChampionName) - 1);
+        ::wmemcpy(m_szChampionName, sv.data(), len);
+        m_szChampionName[len] = L'\0';
+    }
+    const WCHAR* GetChampionName() const { return m_szChampionName; }
+    int32 m_iAccountSeq = 0;
+    WCHAR m_szChampionName[41] = {};
+    int32 m_iChampionType = 0;
+};
+
+struct FGetChampions
+{
+    // truncated to fit the buffer, always null terminated
+    void SetChampionName(std::wstring_view sv)
+    {
+        const size_t len = (std::min)(sv.size(), _countof(m_szChampionName) - 1);
+        ::wmemcpy(m_szChampionName, sv.data(), len);
+        m_szChampionName[len] = L'\0';
+    }
+    const WCHAR* GetChampionName() const { return m_szChampionName; }
+    void SetCreateDate(const TIMESTAMP_STRUCT& v) { m_cCreateDate = v; }
+    void SetCreateDate(const SYSTEMTIME& st)
+    {
+        m_cCreateDate.year = static_cast<SQLSMALLINT>(st.wYear);
+        m_cCreateDate.month = st.wMonth;
+        m_cCreateDate.day = st.wDay;
+        m_cCreateDate.hour = st.wHour;
+        m_cCreateDate.minute = st.wMinute;
+        m_cCreateDate.second = st.wSecond;
+        m_cCreateDate.fraction = static_cast<SQLUINTEGER>(st.wMilliseconds) * 1000000;   // ns
+    }
+    const TIMESTAMP_STRUCT& GetCreateDate() const { return m_cCreateDate; }
+    void GetCreateDate(OUT SYSTEMTIME& st) const
+    {
+        st = {};
+        st.wYear = static_cast<WORD>(m_cCreateDate.year);
+        st.wMonth = m_cCreateDate.month;
+        st.wDay = m_cCreateDate.day;
+        st.wHour = m_cCreateDate.hour;
+        st.wMinute = m_cCreateDate.minute;
+        st.wSecond = m_cCreateDate.second;
+        st.wMilliseconds = static_cast<WORD>(m_cCreateDate.fraction / 1000000);
+    }
+    void SetUpdateDate(const TIMESTAMP_STRUCT& v) { m_cUpdateDate = v; }
+    void SetUpdateDate(const SYSTEMTIME& st)
+    {
+        m_cUpdateDate.year = static_cast<SQLSMALLINT>(st.wYear);
+        m_cUpdateDate.month = st.wMonth;
+        m_cUpdateDate.day = st.wDay;
+        m_cUpdateDate.hour = st.wHour;
+        m_cUpdateDate.minute = st.wMinute;
+        m_cUpdateDate.second = st.wSecond;
+        m_cUpdateDate.fraction = static_cast<SQLUINTEGER>(st.wMilliseconds) * 1000000;   // ns
+    }
+    const TIMESTAMP_STRUCT& GetUpdateDate() const { return m_cUpdateDate; }
+    void GetUpdateDate(OUT SYSTEMTIME& st) const
+    {
+        st = {};
+        st.wYear = static_cast<WORD>(m_cUpdateDate.year);
+        st.wMonth = m_cUpdateDate.month;
+        st.wDay = m_cUpdateDate.day;
+        st.wHour = m_cUpdateDate.hour;
+        st.wMinute = m_cUpdateDate.minute;
+        st.wSecond = m_cUpdateDate.second;
+        st.wMilliseconds = static_cast<WORD>(m_cUpdateDate.fraction / 1000000);
+    }
+    int32 m_iAccountSeq = 0;
+    OUT int32 m_iChampionSeq = 0;
+    OUT WCHAR m_szChampionName[41] = {};
+    OUT int32 m_iChampionType = 0;
+    OUT int32 m_iStrength = 0;
+    OUT int32 m_iDexterity = 0;
+    OUT int32 m_iIntelligence = 0;
+    OUT int32 m_iVitality = 0;
     OUT TIMESTAMP_STRUCT m_cCreateDate = {};
     OUT TIMESTAMP_STRUCT m_cUpdateDate = {};
 };
@@ -119,47 +228,52 @@ struct FGetAccount
 namespace SP
 {
 	
-    class InsertAccount : public DBBind<9,1>
+    class InsertAccount : public DBBind<10,1>
     {
     public:
     using RowType = FInsertAccount;
-    	InsertAccount(DBConnection& conn) : DBBind(conn, L"{CALL dbo.spInsertAccount(?,?,?,?,?,?,?,?,?)}") { }
-    	template<int32 N> void In_AccountID(WCHAR(&v)[N]) { BindParam(0, v); };
-    	template<int32 N> void In_AccountID(const WCHAR(&v)[N]) { BindParam(0, v); };
-    	void In_AccountID(WCHAR* v, int32 count) { BindParam(0, v, count); };
-    	void In_AccountID(const WCHAR* v, int32 count) { BindParam(0, v, count); };
-    	void In_AccountStatus(int32& v) { BindParam(1, v); };
-    	void In_AccountStatus(int32&& v) { _accountStatus = std::move(v); BindParam(1, _accountStatus); };
-    	void In_AccountType(int32& v) { BindParam(2, v); };
-    	void In_AccountType(int32&& v) { _accountType = std::move(v); BindParam(2, _accountType); };
-    	void In_LoginPlatformType(int32& v) { BindParam(3, v); };
-    	void In_LoginPlatformType(int32&& v) { _loginPlatformType = std::move(v); BindParam(3, _loginPlatformType); };
-    	void In_ClientType(int32& v) { BindParam(4, v); };
-    	void In_ClientType(int32&& v) { _clientType = std::move(v); BindParam(4, _clientType); };
-    	void In_AppVersion(int32& v) { BindParam(5, v); };
-    	void In_AppVersion(int32&& v) { _appVersion = std::move(v); BindParam(5, _appVersion); };
-    	void In_BuildType(int32& v) { BindParam(6, v); };
-    	void In_BuildType(int32&& v) { _buildType = std::move(v); BindParam(6, _buildType); };
-    	void In_ConnectServerID(int32& v) { BindParam(7, v); };
-    	void In_ConnectServerID(int32&& v) { _connectServerID = std::move(v); BindParam(7, _connectServerID); };
-    	template<int32 N> void In_IPAddress(WCHAR(&v)[N]) { BindParam(8, v); };
-    	template<int32 N> void In_IPAddress(const WCHAR(&v)[N]) { BindParam(8, v); };
-    	void In_IPAddress(WCHAR* v, int32 count) { BindParam(8, v, count); };
-    	void In_IPAddress(const WCHAR* v, int32 count) { BindParam(8, v, count); };
+    	InsertAccount(DBConnection& conn) : DBBind(conn, L"{CALL dbo.spInsertAccount(?,?,?,?,?,?,?,?,?,?)}") { }
+    	template<int32 N> void In_AccountStr(WCHAR(&v)[N]) { BindParam(0, v); };
+    	template<int32 N> void In_AccountStr(const WCHAR(&v)[N]) { BindParam(0, v); };
+    	void In_AccountStr(WCHAR* v, int32 count) { BindParam(0, v, count); };
+    	void In_AccountStr(const WCHAR* v, int32 count) { BindParam(0, v, count); };
+    	template<int32 N> void In_AccountPass(WCHAR(&v)[N]) { BindParam(1, v); };
+    	template<int32 N> void In_AccountPass(const WCHAR(&v)[N]) { BindParam(1, v); };
+    	void In_AccountPass(WCHAR* v, int32 count) { BindParam(1, v, count); };
+    	void In_AccountPass(const WCHAR* v, int32 count) { BindParam(1, v, count); };
+    	void In_AccountStatus(int32& v) { BindParam(2, v); };
+    	void In_AccountStatus(int32&& v) { _accountStatus = std::move(v); BindParam(2, _accountStatus); };
+    	void In_AccountType(int32& v) { BindParam(3, v); };
+    	void In_AccountType(int32&& v) { _accountType = std::move(v); BindParam(3, _accountType); };
+    	void In_LoginPlatformType(int32& v) { BindParam(4, v); };
+    	void In_LoginPlatformType(int32&& v) { _loginPlatformType = std::move(v); BindParam(4, _loginPlatformType); };
+    	void In_ClientType(int32& v) { BindParam(5, v); };
+    	void In_ClientType(int32&& v) { _clientType = std::move(v); BindParam(5, _clientType); };
+    	void In_AppVersion(int32& v) { BindParam(6, v); };
+    	void In_AppVersion(int32&& v) { _appVersion = std::move(v); BindParam(6, _appVersion); };
+    	void In_BuildType(int32& v) { BindParam(7, v); };
+    	void In_BuildType(int32&& v) { _buildType = std::move(v); BindParam(7, _buildType); };
+    	void In_ConnectServerID(int32& v) { BindParam(8, v); };
+    	void In_ConnectServerID(int32&& v) { _connectServerID = std::move(v); BindParam(8, _connectServerID); };
+    	template<int32 N> void In_IPAddress(WCHAR(&v)[N]) { BindParam(9, v); };
+    	template<int32 N> void In_IPAddress(const WCHAR(&v)[N]) { BindParam(9, v); };
+    	void In_IPAddress(WCHAR* v, int32 count) { BindParam(9, v, count); };
+    	void In_IPAddress(const WCHAR* v, int32 count) { BindParam(9, v, count); };
     	void Out_Identity(OUT int64& v) { BindCol(0, v); };
 
     	// bind every param from struct (struct must stay alive until Execute)
     	void In_Row(FInsertAccount& row)
     	{
-    		BindParam(0, row.m_szAccountID);
-    		BindParam(1, row.m_iAccountStatus);
-    		BindParam(2, row.m_iAccountType);
-    		BindParam(3, row.m_iLoginPlatformType);
-    		BindParam(4, row.m_iClientType);
-    		BindParam(5, row.m_iAppVersion);
-    		BindParam(6, row.m_iBuildType);
-    		BindParam(7, row.m_iConnectServerID);
-    		BindParam(8, row.m_szIPAddress);
+    		BindParam(0, row.m_szAccountStr);
+    		BindParam(1, row.m_szAccountPass);
+    		BindParam(2, row.m_iAccountStatus);
+    		BindParam(3, row.m_iAccountType);
+    		BindParam(4, row.m_iLoginPlatformType);
+    		BindParam(5, row.m_iClientType);
+    		BindParam(6, row.m_iAppVersion);
+    		BindParam(7, row.m_iBuildType);
+    		BindParam(8, row.m_iConnectServerID);
+    		BindParam(9, row.m_szIPAddress);
     	}
 
     	// bind every result column to struct (filled on Fetch)
@@ -178,17 +292,21 @@ namespace SP
     	int32 _connectServerID = {};
     };
 
-    class GetAccount : public DBBind<1,12>
+    class GetAccount : public DBBind<2,12>
     {
     public:
     using RowType = FGetAccount;
-    	GetAccount(DBConnection& conn) : DBBind(conn, L"{CALL dbo.spGetAccount(?)}") { }
-    	template<int32 N> void In_AccountID(WCHAR(&v)[N]) { BindParam(0, v); };
-    	template<int32 N> void In_AccountID(const WCHAR(&v)[N]) { BindParam(0, v); };
-    	void In_AccountID(WCHAR* v, int32 count) { BindParam(0, v, count); };
-    	void In_AccountID(const WCHAR* v, int32 count) { BindParam(0, v, count); };
+    	GetAccount(DBConnection& conn) : DBBind(conn, L"{CALL dbo.spGetAccount(?,?)}") { }
+    	template<int32 N> void In_AccountStr(WCHAR(&v)[N]) { BindParam(0, v); };
+    	template<int32 N> void In_AccountStr(const WCHAR(&v)[N]) { BindParam(0, v); };
+    	void In_AccountStr(WCHAR* v, int32 count) { BindParam(0, v, count); };
+    	void In_AccountStr(const WCHAR* v, int32 count) { BindParam(0, v, count); };
+    	template<int32 N> void In_AccountPass(WCHAR(&v)[N]) { BindParam(1, v); };
+    	template<int32 N> void In_AccountPass(const WCHAR(&v)[N]) { BindParam(1, v); };
+    	void In_AccountPass(WCHAR* v, int32 count) { BindParam(1, v, count); };
+    	void In_AccountPass(const WCHAR* v, int32 count) { BindParam(1, v, count); };
     	void Out_AccountSeq(OUT int32& v) { BindCol(0, v); };
-    	template<int32 N> void Out_AccountID(OUT WCHAR(&v)[N]) { BindCol(1, v); };
+    	template<int32 N> void Out_AccountStr(OUT WCHAR(&v)[N]) { BindCol(1, v); };
     	void Out_AccountStatus(OUT int32& v) { BindCol(2, v); };
     	void Out_AccountType(OUT int32& v) { BindCol(3, v); };
     	void Out_LoginPlatformType(OUT int32& v) { BindCol(4, v); };
@@ -196,21 +314,22 @@ namespace SP
     	void Out_AppVersion(OUT int32& v) { BindCol(6, v); };
     	void Out_BuildType(OUT int32& v) { BindCol(7, v); };
     	void Out_ConnectServerID(OUT int32& v) { BindCol(8, v); };
-    	void Out_IPAddress32(OUT int32& v) { BindCol(9, v); };
+    	template<int32 N> void Out_IPAddress(OUT WCHAR(&v)[N]) { BindCol(9, v); };
     	void Out_CreateDate(OUT TIMESTAMP_STRUCT& v) { BindCol(10, v); };
     	void Out_UpdateDate(OUT TIMESTAMP_STRUCT& v) { BindCol(11, v); };
 
     	// bind every param from struct (struct must stay alive until Execute)
     	void In_Row(FGetAccount& row)
     	{
-    		BindParam(0, row.m_szAccountID);
+    		BindParam(0, row.m_szAccountStr);
+    		BindParam(1, row.m_szAccountPass);
     	}
 
     	// bind every result column to struct (filled on Fetch)
     	void Out_Row(OUT FGetAccount& row)
     	{
     		BindCol(0, row.m_iAccountSeq);
-    		BindCol(1, row.m_szAccountID);
+    		BindCol(1, row.m_szAccountStr);
     		BindCol(2, row.m_iAccountStatus);
     		BindCol(3, row.m_iAccountType);
     		BindCol(4, row.m_iLoginPlatformType);
@@ -218,12 +337,85 @@ namespace SP
     		BindCol(6, row.m_iAppVersion);
     		BindCol(7, row.m_iBuildType);
     		BindCol(8, row.m_iConnectServerID);
-    		BindCol(9, row.m_iIPAddress32);
+    		BindCol(9, row.m_szIPAddress);
     		BindCol(10, row.m_cCreateDate);
     		BindCol(11, row.m_cUpdateDate);
     	}
 
     private:
+    };
+
+    class InsertChampion : public DBBind<3,0>
+    {
+    public:
+    using RowType = FInsertChampion;
+    	InsertChampion(DBConnection& conn) : DBBind(conn, L"{CALL dbo.spInsertChampion(?,?,?)}") { }
+    	void In_AccountSeq(int32& v) { BindParam(0, v); };
+    	void In_AccountSeq(int32&& v) { _accountSeq = std::move(v); BindParam(0, _accountSeq); };
+    	template<int32 N> void In_ChampionName(WCHAR(&v)[N]) { BindParam(1, v); };
+    	template<int32 N> void In_ChampionName(const WCHAR(&v)[N]) { BindParam(1, v); };
+    	void In_ChampionName(WCHAR* v, int32 count) { BindParam(1, v, count); };
+    	void In_ChampionName(const WCHAR* v, int32 count) { BindParam(1, v, count); };
+    	void In_ChampionType(int32& v) { BindParam(2, v); };
+    	void In_ChampionType(int32&& v) { _championType = std::move(v); BindParam(2, _championType); };
+
+    	// bind every param from struct (struct must stay alive until Execute)
+    	void In_Row(FInsertChampion& row)
+    	{
+    		BindParam(0, row.m_iAccountSeq);
+    		BindParam(1, row.m_szChampionName);
+    		BindParam(2, row.m_iChampionType);
+    	}
+
+    private:
+    	int32 _accountSeq = {};
+    	int32 _championType = {};
+    };
+
+    class GetChampions : public DBBind<2,9>
+    {
+    public:
+    using RowType = FGetChampions;
+    	GetChampions(DBConnection& conn) : DBBind(conn, L"{CALL dbo.spGetChampions(?,?)}") { }
+    	void In_AccountSeq(int32& v) { BindParam(0, v); };
+    	void In_AccountSeq(int32&& v) { _accountSeq = std::move(v); BindParam(0, _accountSeq); };
+    	template<int32 N> void In_ChampionName(WCHAR(&v)[N]) { BindParam(1, v); };
+    	template<int32 N> void In_ChampionName(const WCHAR(&v)[N]) { BindParam(1, v); };
+    	void In_ChampionName(WCHAR* v, int32 count) { BindParam(1, v, count); };
+    	void In_ChampionName(const WCHAR* v, int32 count) { BindParam(1, v, count); };
+    	void Out_ChampionSeq(OUT int32& v) { BindCol(0, v); };
+    	template<int32 N> void Out_ChampionName(OUT WCHAR(&v)[N]) { BindCol(1, v); };
+    	void Out_ChampionType(OUT int32& v) { BindCol(2, v); };
+    	void Out_Strength(OUT int32& v) { BindCol(3, v); };
+    	void Out_Dexterity(OUT int32& v) { BindCol(4, v); };
+    	void Out_Intelligence(OUT int32& v) { BindCol(5, v); };
+    	void Out_Vitality(OUT int32& v) { BindCol(6, v); };
+    	void Out_CreateDate(OUT TIMESTAMP_STRUCT& v) { BindCol(7, v); };
+    	void Out_UpdateDate(OUT TIMESTAMP_STRUCT& v) { BindCol(8, v); };
+
+    	// bind every param from struct (struct must stay alive until Execute)
+    	void In_Row(FGetChampions& row)
+    	{
+    		BindParam(0, row.m_iAccountSeq);
+    		BindParam(1, row.m_szChampionName);
+    	}
+
+    	// bind every result column to struct (filled on Fetch)
+    	void Out_Row(OUT FGetChampions& row)
+    	{
+    		BindCol(0, row.m_iChampionSeq);
+    		BindCol(1, row.m_szChampionName);
+    		BindCol(2, row.m_iChampionType);
+    		BindCol(3, row.m_iStrength);
+    		BindCol(4, row.m_iDexterity);
+    		BindCol(5, row.m_iIntelligence);
+    		BindCol(6, row.m_iVitality);
+    		BindCol(7, row.m_cCreateDate);
+    		BindCol(8, row.m_cUpdateDate);
+    	}
+
+    private:
+    	int32 _accountSeq = {};
     };
 
 

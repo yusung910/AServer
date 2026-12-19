@@ -175,7 +175,8 @@ AServer
 ├─ ServerCore/        네트워크, 메모리, 락, Task, DB, 덤프 / 모니터링 (static lib)
 ├─ Common/            Protobuf 정의 (.proto) 및 생성 코드 (static lib)
 ├─ GameServer/        게임 서버 (Login, Lobby, PlayerSession ...)
-│   └─ Config/        DBConfig.example.xml, Account.xml (DB 스키마)
+│   ├─ Config/        DBConfig.example.xml
+│   └─ DBSchema/      Account.xml, Game.xml (DB 스키마)
 ├─ DummyClient/       부하 테스트 클라이언트 (DummyConfig.xml, DummyStats)
 ├─ Tools/
 │   ├─ PacketGenerator/
@@ -216,7 +217,7 @@ AServer
 ### DB 설정
 
 1. `GameServer/Config/DBConfig.example.xml` → `DBConfig.xml` 복사
-2. 접속 정보 (Driver, DBName, UID, PWD, IP, PORT), 스키마 파일 (`DBSchemaFile`) 입력
+2. 접속 정보 (Driver, DBName, UID, PWD, IP, PORT), 스키마 파일 (`DBSchemaFile`, 예: `DBSchema/Account.xml`) 입력
 3. 서버 시작 시 스키마 파일 (예: `Account.xml`) 기준 테이블 / 인덱스 / 프로시저 자동 동기화
 
 > [!IMPORTANT]

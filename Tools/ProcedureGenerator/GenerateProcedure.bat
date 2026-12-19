@@ -1,11 +1,12 @@
 @ECHO OFF
 REM ------------------------------------------------------------------
 REM  StoredProcedure binding generation (python script, no exe build needed)
-REM   ProcedureGenerator.py : GameServer\Account.xml -> GameServer\GenProcedures.h
+REM   ProcedureGenerator.py : GameServer\DBSchema\*.xml -> GameServer\GenProcedures.h
+REM   New DB : just put its xml into GameServer\DBSchema
 REM
 REM  Usage:
-REM   GenerateProcedure.bat                      (Account.xml -> GenProcedures.h)
-REM   GenerateProcedure.bat <xml path> <output>  (custom input / output)
+REM   GenerateProcedure.bat                      (DBSchema\*.xml -> GenProcedures.h)
+REM   GenerateProcedure.bat <xml or folder> <output>  (custom input / output)
 REM ------------------------------------------------------------------
 SETLOCAL
 
@@ -14,15 +15,15 @@ PUSHD "%SCRIPT_DIR%..\.."
 SET ROOT_DIR=%CD%
 POPD
 
-SET XML_PATH=%ROOT_DIR%\GameServer\Account.xml
-SET OUTPUT_PATH=%ROOT_DIR%\GameServer\GenProcedures.h
+SET XML_PATH=%ROOT_DIR%\GameServer\DBSchema
 IF NOT "%~1"=="" SET XML_PATH=%~f1
-IF NOT "%~2"=="" SET OUTPUT_PATH=%~f2
-
 IF NOT EXIST "%XML_PATH%" (
     ECHO [ERROR] Xml not found: %XML_PATH%
     GOTO :ERROR
 )
+
+SET OUTPUT_PATH=%ROOT_DIR%\GameServer\GenProcedures.h
+IF NOT "%~2"=="" SET OUTPUT_PATH=%~f2
 
 REM --- find python (python > py) ---
 SET PYTHON=
@@ -50,7 +51,7 @@ REM --- ProcedureGenerator.py (run the script directly, GenProcs.exe not needed)
 ECHO == ProcedureGenerator.py ==
 ECHO  input  : %XML_PATH%
 ECHO  output : %OUTPUT_PATH%
-%PYTHON% "%SCRIPT_DIR%ProcedureGenerator.py" --path="%XML_PATH%" --output="%OUTPUT_PATH%" >NUL
+%PYTHON% "%SCRIPT_DIR%ProcedureGenerator.py" --path "%XML_PATH%" --output="%OUTPUT_PATH%" >NUL
 IF ERRORLEVEL 1 GOTO :ERROR
 
 ECHO == Done ==

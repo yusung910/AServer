@@ -27,7 +27,7 @@ bool Handle_SCLoginAck(PacketSessionRef& pSession, Protocol::SCLoginAck& cPkt)
     if (cPkt.issuccess())
     {
         auto pClientSession = std::static_pointer_cast<ClientSession>(pSession);
-        pClientSession->m_i64AccountSeq = cPkt.playerinfo().id();
+        pClientSession->m_i64AccountSeq = cPkt.accountinfo().accountseq();
         if (pClientSession->m_bEntered.exchange(true) == false)     // 그다음 Entered (중복 카운트 방지)
             g_cStats.m_iLoggedIn.fetch_add(1, std::memory_order_relaxed);
     }
@@ -47,13 +47,13 @@ bool Handle_SCChatAck(PacketSessionRef& pSession, Protocol::SCChatAck& cPkt)
     g_cStats.m_i64RecvCount.fetch_add(1, std::memory_order_relaxed);
 
     // 브로드캐스트라 남의 채팅도 받음 → RTT는 "내가 보낸 채팅이 나한테 돌아온 것"만 측정
-    auto pClientSession = std::static_pointer_cast<ClientSession>(pSession);
-    if (cPkt.playerinfo().id() != pClientSession->m_i64AccountSeq)
-        return true;
+    //auto pClientSession = std::static_pointer_cast<ClientSession>(pSession);
+    //if (cPkt.accountinfo() != pClientSession->m_i64AccountSeq)
+    //    return true;
 
-    const uint64 i64SentUs = cPkt.clienttick();
-    if (i64SentUs != 0 && i64SentUs <= i64NowUs)
-        g_cStats.AddRtt(i64NowUs - i64SentUs);
+    //const uint64 i64SentUs = cPkt.clienttick();
+    //if (i64SentUs != 0 && i64SentUs <= i64NowUs)
+    //    g_cStats.AddRtt(i64NowUs - i64SentUs);
     
     return true;
 }
@@ -75,5 +75,23 @@ bool Handle_SCPingAck(PacketSessionRef& pSession, Protocol::SCPingAck& cPkt)
 
     g_cStats.AddRtt(i64NowUs - i64SentUs);
 
+    return true;
+}
+
+bool Handle_SCMoveNtf(PacketSessionRef& pSession, Protocol::SCMoveNtf& cPkt)
+{
+    // TODO
+    return true;
+}
+
+bool Handle_SCSpawnNtf(PacketSessionRef& pSession, Protocol::SCSpawnNtf& cPkt)
+{
+    // TODO
+    return true;
+}
+
+bool Handle_SCDespawnNtf(PacketSessionRef& pSession, Protocol::SCDespawnNtf& cPkt)
+{
+    // TODO
     return true;
 }

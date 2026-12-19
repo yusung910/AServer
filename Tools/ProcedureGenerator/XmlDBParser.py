@@ -5,21 +5,22 @@ class XmlDBParser:
     def __init__(self):
         self.tables = {}
         self.procedures = []
+        self.proc_names = set()     # shared by every xml (all go into namespace SP)
 
+    # can be called once per xml (DB), procedures are accumulated
     def parse_xml(self, path):
+        self.tables = {}            # tables belong to one DB
         tree = ET.parse(path)
         root = tree.getroot()
         for child in root:
             if child.tag == 'Table':
                  self.tables[child.attrib['name']] = Table(child)
-        struct_names = set()
         for child in root:
             if child.tag == 'Procedure':
                 proc = Procedure(child, self.tables)
-                if proc.row is not None:
-                    if proc.row in struct_names:
-                        raise Exception('[%s] duplicate struct name: %s' % (child.attrib['name'], proc.row))
-                    struct_names.add(proc.row)
+                if proc.name in self.proc_names:
+                    raise Exception('[%s] duplicate procedure name: %s' % (child.attrib['name'], path))
+                self.proc_names.add(proc.name)
                 self.procedures.append(proc)
 
 class Table:

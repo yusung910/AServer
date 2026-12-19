@@ -17,7 +17,7 @@ public:
         g_cStats.m_iConnected.fetch_add(1, std::memory_order_relaxed);
 
         Protocol::CSLoginReq cPkt;
-        cPkt.set_account("DUMMY_" + std::to_string(GetSessionID()));
+        cPkt.set_accountstr("DUMMY_" + std::to_string(GetSessionID()));
         auto pSendBuffer = ServerPacketHandler::MakeSendBuffer(cPkt);
         Send(pSendBuffer);
     }

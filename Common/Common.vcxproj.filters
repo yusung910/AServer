@@ -46,5 +46,8 @@
     <ClInclude Include="Struct.pb.h">
       <Filter>1_Generated</Filter>
     </ClInclude>
+    <ClInclude Include="CommonStruct.h">
+      <Filter>3_ObjectStat</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

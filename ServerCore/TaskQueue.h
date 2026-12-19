@@ -36,7 +36,9 @@ public:
     bool RequestDB(DBType eType, uint64 i64Key, DBRow<SPType> cRow,
         void (OwnerType::* fnCallback)(bool, DBRow<SPType>&, FnArgs...), CallArgs&&... args);
 
-
+    template<typename SPType, typename OwnerType, typename... FnArgs, typename... CallArgs>
+    bool RequestDB(DBType eType, uint64 i64Key, DBRow<SPType> cParam,
+        void (OwnerType::* fnCallback)(bool, Vector<DBRow<SPType>>&, FnArgs...), CallArgs&&... args);
 public:
     void Push(TaskRef pcTask, bool bIsPushOnly = false);
     void Execute();

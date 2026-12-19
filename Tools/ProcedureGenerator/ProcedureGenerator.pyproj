@@ -30,6 +30,7 @@
     <Folder Include="Templates\" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="GenerateProcedure.bat" />
     <Content Include="Templates\GenProcedures.h">
       <SubType>Code</SubType>
     </Content>

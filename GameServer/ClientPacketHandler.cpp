@@ -5,6 +5,7 @@
 #include "DBManager.h"
 #include "Login.h"
 #include "Lobby.h"
+#include "Zone.h"
 
 PacketHandlerFunc g_arrPacketHandler[UINT16_MAX + 1];
 
@@ -25,10 +26,8 @@ bool Handle_CSLoginReq(PacketSessionRef& pSession, Protocol::CSLoginReq& cPkt)
 {
     if (pSession == nullptr)
         return false;
-
-    String strAccountName = StringUtils::ToUtf8(cPkt.account());
     
-    g_pLogin->DoAsync([pSession, strAccountName]() { g_pLogin->OnCSLoginReq(pSession->GetSessionID(), strAccountName); });
+    g_pLogin->DoAsync([pSession, cPkt]() { g_pLogin->OnCSLoginReq(pSession->GetSessionID(), cPkt); });
 
     return true;
 }
@@ -36,6 +35,7 @@ bool Handle_CSLoginReq(PacketSessionRef& pSession, Protocol::CSLoginReq& cPkt)
 bool Handle_CSEnterGameReq(PacketSessionRef& pSession, Protocol::CSEnterGameReq& cPkt)
 {
     // TODO
+    g_pZone->DoAsync([pSession, cPkt] {g_pZone->OnEnterGame(pSession->GetSessionID(), cPkt); });
     return true;
 }
 
@@ -47,11 +47,6 @@ bool Handle_CSChatReq(PacketSessionRef& pSession, Protocol::CSChatReq& cPkt)
     if (cPkt.message().empty() || cPkt.message().size() > 512)
         return false;
 
-    const uint64 i64SessionID = pSession->GetSessionID();
-
-    g_pLobby->DoAsync([i64SessionID, cPkt = std::move(cPkt)]() {
-        g_pLobby->BroadCastChat(i64SessionID, cPkt);
-    });
     return true;
 }
 
@@ -60,5 +55,12 @@ bool Handle_CSPingReq(PacketSessionRef& pSession, Protocol::CSPingReq& cPkt)
     Protocol::SCPingAck cAck;
     cAck.set_clienttick(cPkt.clienttick());
     pSession->Send(ClientPacketHandler::MakeSendBuffer(cAck));
+    return true;
+}
+
+bool Handle_CSMoveReq(PacketSessionRef& pSession, Protocol::CSMoveReq& cPkt)
+{
+    // TODO
+    //g_pZone->Move()
     return true;
 }

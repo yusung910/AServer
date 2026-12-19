@@ -67,8 +67,8 @@ struct SCHostHelloAckDefaultTypeInternal {
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT SCHostHelloAckDefaultTypeInternal _SCHostHelloAck_default_instance_;
 constexpr CSLoginReq::CSLoginReq(
   ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized)
-  : account_(&::PROTOBUF_NAMESPACE_ID::internal::fixed_address_empty_string)
-  , password_(&::PROTOBUF_NAMESPACE_ID::internal::fixed_address_empty_string){}
+  : accountstr_(&::PROTOBUF_NAMESPACE_ID::internal::fixed_address_empty_string)
+  , accountpass_(&::PROTOBUF_NAMESPACE_ID::internal::fixed_address_empty_string){}
 struct CSLoginReqDefaultTypeInternal {
   constexpr CSLoginReqDefaultTypeInternal()
     : _instance(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized{}) {}
@@ -80,8 +80,9 @@ struct CSLoginReqDefaultTypeInternal {
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT CSLoginReqDefaultTypeInternal _CSLoginReq_default_instance_;
 constexpr SCLoginAck::SCLoginAck(
   ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized)
-  : message_(&::PROTOBUF_NAMESPACE_ID::internal::fixed_address_empty_string)
-  , playerinfo_(nullptr)
+  : champlist_()
+  , message_(&::PROTOBUF_NAMESPACE_ID::internal::fixed_address_empty_string)
+  , accountinfo_(nullptr)
   , issuccess_(false){}
 struct SCLoginAckDefaultTypeInternal {
   constexpr SCLoginAckDefaultTypeInternal()
@@ -94,7 +95,7 @@ struct SCLoginAckDefaultTypeInternal {
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT SCLoginAckDefaultTypeInternal _SCLoginAck_default_instance_;
 constexpr CSEnterGameReq::CSEnterGameReq(
   ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized)
-  : playerid_(uint64_t{0u}){}
+  : champseq_(uint64_t{0u}){}
 struct CSEnterGameReqDefaultTypeInternal {
   constexpr CSEnterGameReqDefaultTypeInternal()
     : _instance(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized{}) {}
@@ -106,8 +107,7 @@ struct CSEnterGameReqDefaultTypeInternal {
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT CSEnterGameReqDefaultTypeInternal _CSEnterGameReq_default_instance_;
 constexpr SCEnterGameAck::SCEnterGameAck(
   ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized)
-  : message_(&::PROTOBUF_NAMESPACE_ID::internal::fixed_address_empty_string)
-  , playerinfo_(nullptr)
+  : champinfo_(nullptr)
   , issuccess_(false){}
 struct SCEnterGameAckDefaultTypeInternal {
   constexpr SCEnterGameAckDefaultTypeInternal()
@@ -118,6 +118,62 @@ struct SCEnterGameAckDefaultTypeInternal {
   };
 };
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT SCEnterGameAckDefaultTypeInternal _SCEnterGameAck_default_instance_;
+constexpr CSMoveReq::CSMoveReq(
+  ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized)
+  : champfieldinfo_(nullptr)
+  , champid_(uint64_t{0u})
+  , clienttick_(uint64_t{0u}){}
+struct CSMoveReqDefaultTypeInternal {
+  constexpr CSMoveReqDefaultTypeInternal()
+    : _instance(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized{}) {}
+  ~CSMoveReqDefaultTypeInternal() {}
+  union {
+    CSMoveReq _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT CSMoveReqDefaultTypeInternal _CSMoveReq_default_instance_;
+constexpr SCMoveNtf::SCMoveNtf(
+  ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized)
+  : champfieldinfo_(nullptr)
+  , champid_(uint64_t{0u})
+  , clienttick_(uint64_t{0u}){}
+struct SCMoveNtfDefaultTypeInternal {
+  constexpr SCMoveNtfDefaultTypeInternal()
+    : _instance(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized{}) {}
+  ~SCMoveNtfDefaultTypeInternal() {}
+  union {
+    SCMoveNtf _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT SCMoveNtfDefaultTypeInternal _SCMoveNtf_default_instance_;
+constexpr SCSpawnNtf::SCSpawnNtf(
+  ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized)
+  : champfieldinfo_(nullptr)
+  , champid_(uint64_t{0u})
+  , clienttick_(uint64_t{0u}){}
+struct SCSpawnNtfDefaultTypeInternal {
+  constexpr SCSpawnNtfDefaultTypeInternal()
+    : _instance(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized{}) {}
+  ~SCSpawnNtfDefaultTypeInternal() {}
+  union {
+    SCSpawnNtf _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT SCSpawnNtfDefaultTypeInternal _SCSpawnNtf_default_instance_;
+constexpr SCDespawnNtf::SCDespawnNtf(
+  ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized)
+  : champfieldinfo_(nullptr)
+  , champid_(uint64_t{0u})
+  , clienttick_(uint64_t{0u}){}
+struct SCDespawnNtfDefaultTypeInternal {
+  constexpr SCDespawnNtfDefaultTypeInternal()
+    : _instance(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized{}) {}
+  ~SCDespawnNtfDefaultTypeInternal() {}
+  union {
+    SCDespawnNtf _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT SCDespawnNtfDefaultTypeInternal _SCDespawnNtf_default_instance_;
 constexpr CSChatReq::CSChatReq(
   ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized)
   : message_(&::PROTOBUF_NAMESPACE_ID::internal::fixed_address_empty_string)
@@ -135,7 +191,7 @@ PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT CSChatReqDefaultTypeInternal _C
 constexpr SCChatAck::SCChatAck(
   ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized)
   : message_(&::PROTOBUF_NAMESPACE_ID::internal::fixed_address_empty_string)
-  , playerinfo_(nullptr)
+  , champinfo_(nullptr)
   , clienttick_(uint64_t{0u}){}
 struct SCChatAckDefaultTypeInternal {
   constexpr SCChatAckDefaultTypeInternal()
@@ -147,7 +203,7 @@ struct SCChatAckDefaultTypeInternal {
 };
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT SCChatAckDefaultTypeInternal _SCChatAck_default_instance_;
 }  // namespace Protocol
-static ::PROTOBUF_NAMESPACE_ID::Metadata file_level_metadata_Protocol_2eproto[10];
+static ::PROTOBUF_NAMESPACE_ID::Metadata file_level_metadata_Protocol_2eproto[14];
 static constexpr ::PROTOBUF_NAMESPACE_ID::EnumDescriptor const** file_level_enum_descriptors_Protocol_2eproto = nullptr;
 static constexpr ::PROTOBUF_NAMESPACE_ID::ServiceDescriptor const** file_level_service_descriptors_Protocol_2eproto = nullptr;
 
@@ -181,8 +237,8 @@ const ::PROTOBUF_NAMESPACE_ID::uint32 TableStruct_Protocol_2eproto::offsets[] PR
   ~0u,  // no _extensions_
   ~0u,  // no _oneof_case_
   ~0u,  // no _weak_field_map_
-  PROTOBUF_FIELD_OFFSET(::Protocol::CSLoginReq, account_),
-  PROTOBUF_FIELD_OFFSET(::Protocol::CSLoginReq, password_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::CSLoginReq, accountstr_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::CSLoginReq, accountpass_),
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::Protocol::SCLoginAck, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -190,21 +246,53 @@ const ::PROTOBUF_NAMESPACE_ID::uint32 TableStruct_Protocol_2eproto::offsets[] PR
   ~0u,  // no _weak_field_map_
   PROTOBUF_FIELD_OFFSET(::Protocol::SCLoginAck, issuccess_),
   PROTOBUF_FIELD_OFFSET(::Protocol::SCLoginAck, message_),
-  PROTOBUF_FIELD_OFFSET(::Protocol::SCLoginAck, playerinfo_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::SCLoginAck, accountinfo_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::SCLoginAck, champlist_),
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::Protocol::CSEnterGameReq, _internal_metadata_),
   ~0u,  // no _extensions_
   ~0u,  // no _oneof_case_
   ~0u,  // no _weak_field_map_
-  PROTOBUF_FIELD_OFFSET(::Protocol::CSEnterGameReq, playerid_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::CSEnterGameReq, champseq_),
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::Protocol::SCEnterGameAck, _internal_metadata_),
   ~0u,  // no _extensions_
   ~0u,  // no _oneof_case_
   ~0u,  // no _weak_field_map_
   PROTOBUF_FIELD_OFFSET(::Protocol::SCEnterGameAck, issuccess_),
-  PROTOBUF_FIELD_OFFSET(::Protocol::SCEnterGameAck, message_),
-  PROTOBUF_FIELD_OFFSET(::Protocol::SCEnterGameAck, playerinfo_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::SCEnterGameAck, champinfo_),
+  ~0u,  // no _has_bits_
+  PROTOBUF_FIELD_OFFSET(::Protocol::CSMoveReq, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  PROTOBUF_FIELD_OFFSET(::Protocol::CSMoveReq, champid_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::CSMoveReq, clienttick_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::CSMoveReq, champfieldinfo_),
+  ~0u,  // no _has_bits_
+  PROTOBUF_FIELD_OFFSET(::Protocol::SCMoveNtf, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  PROTOBUF_FIELD_OFFSET(::Protocol::SCMoveNtf, champid_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::SCMoveNtf, clienttick_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::SCMoveNtf, champfieldinfo_),
+  ~0u,  // no _has_bits_
+  PROTOBUF_FIELD_OFFSET(::Protocol::SCSpawnNtf, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  PROTOBUF_FIELD_OFFSET(::Protocol::SCSpawnNtf, champid_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::SCSpawnNtf, clienttick_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::SCSpawnNtf, champfieldinfo_),
+  ~0u,  // no _has_bits_
+  PROTOBUF_FIELD_OFFSET(::Protocol::SCDespawnNtf, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  PROTOBUF_FIELD_OFFSET(::Protocol::SCDespawnNtf, champid_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::SCDespawnNtf, clienttick_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::SCDespawnNtf, champfieldinfo_),
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::Protocol::CSChatReq, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -219,7 +307,7 @@ const ::PROTOBUF_NAMESPACE_ID::uint32 TableStruct_Protocol_2eproto::offsets[] PR
   ~0u,  // no _oneof_case_
   ~0u,  // no _weak_field_map_
   PROTOBUF_FIELD_OFFSET(::Protocol::SCChatAck, message_),
-  PROTOBUF_FIELD_OFFSET(::Protocol::SCChatAck, playerinfo_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::SCChatAck, champinfo_),
   PROTOBUF_FIELD_OFFSET(::Protocol::SCChatAck, clienttick_),
 };
 static const ::PROTOBUF_NAMESPACE_ID::internal::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
@@ -229,10 +317,14 @@ static const ::PROTOBUF_NAMESPACE_ID::internal::MigrationSchema schemas[] PROTOB
   { 18, -1, sizeof(::Protocol::SCHostHelloAck)},
   { 24, -1, sizeof(::Protocol::CSLoginReq)},
   { 31, -1, sizeof(::Protocol::SCLoginAck)},
-  { 39, -1, sizeof(::Protocol::CSEnterGameReq)},
-  { 45, -1, sizeof(::Protocol::SCEnterGameAck)},
-  { 53, -1, sizeof(::Protocol::CSChatReq)},
-  { 61, -1, sizeof(::Protocol::SCChatAck)},
+  { 40, -1, sizeof(::Protocol::CSEnterGameReq)},
+  { 46, -1, sizeof(::Protocol::SCEnterGameAck)},
+  { 53, -1, sizeof(::Protocol::CSMoveReq)},
+  { 61, -1, sizeof(::Protocol::SCMoveNtf)},
+  { 69, -1, sizeof(::Protocol::SCSpawnNtf)},
+  { 77, -1, sizeof(::Protocol::SCDespawnNtf)},
+  { 85, -1, sizeof(::Protocol::CSChatReq)},
+  { 93, -1, sizeof(::Protocol::SCChatAck)},
 };
 
 static ::PROTOBUF_NAMESPACE_ID::Message const * const file_default_instances[] = {
@@ -244,6 +336,10 @@ static ::PROTOBUF_NAMESPACE_ID::Message const * const file_default_instances[] =
   reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Message*>(&::Protocol::_SCLoginAck_default_instance_),
   reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Message*>(&::Protocol::_CSEnterGameReq_default_instance_),
   reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Message*>(&::Protocol::_SCEnterGameAck_default_instance_),
+  reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Message*>(&::Protocol::_CSMoveReq_default_instance_),
+  reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Message*>(&::Protocol::_SCMoveNtf_default_instance_),
+  reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Message*>(&::Protocol::_SCSpawnNtf_default_instance_),
+  reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Message*>(&::Protocol::_SCDespawnNtf_default_instance_),
   reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Message*>(&::Protocol::_CSChatReq_default_instance_),
   reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Message*>(&::Protocol::_SCChatAck_default_instance_),
 };
@@ -253,18 +349,30 @@ const char descriptor_table_protodef_Protocol_2eproto[] PROTOBUF_SECTION_VARIABL
   "Struct.proto\"\037\n\tCSPingReq\022\022\n\nclientTick\030"
   "\001 \001(\004\"\037\n\tSCPingAck\022\022\n\nclientTick\030\001 \001(\004\"%"
   "\n\016CSHostHelloReq\022\023\n\013isConnected\030\001 \001(\010\"%\n"
-  "\016SCHostHelloAck\022\023\n\013isConnected\030\001 \001(\010\"/\n\n"
-  "CSLoginReq\022\017\n\007account\030\001 \001(\t\022\020\n\010password\030"
-  "\002 \001(\t\"Z\n\nSCLoginAck\022\021\n\tisSuccess\030\001 \001(\010\022\017"
-  "\n\007message\030\002 \001(\t\022(\n\nplayerInfo\030\003 \001(\0132\024.Pr"
-  "otocol.PlayerInfo\"\"\n\016CSEnterGameReq\022\020\n\010p"
-  "layerId\030\001 \001(\004\"^\n\016SCEnterGameAck\022\021\n\tisSuc"
-  "cess\030\001 \001(\010\022\017\n\007message\030\002 \001(\t\022(\n\nplayerInf"
-  "o\030\003 \001(\0132\024.Protocol.PlayerInfo\"D\n\tCSChatR"
-  "eq\022\022\n\nAccountSeq\030\001 \001(\004\022\017\n\007message\030\002 \001(\t\022"
-  "\022\n\nclientTick\030\003 \001(\004\"Z\n\tSCChatAck\022\017\n\007mess"
-  "age\030\001 \001(\t\022(\n\nplayerInfo\030\002 \001(\0132\024.Protocol"
-  ".PlayerInfo\022\022\n\nclientTick\030\003 \001(\004b\006proto3"
+  "\016SCHostHelloAck\022\023\n\013isConnected\030\001 \001(\010\"5\n\n"
+  "CSLoginReq\022\022\n\naccountStr\030\001 \001(\t\022\023\n\013accoun"
+  "tPass\030\002 \001(\t\"\207\001\n\nSCLoginAck\022\021\n\tisSuccess\030"
+  "\001 \001(\010\022\017\n\007message\030\002 \001(\t\022*\n\013accountInfo\030\003 "
+  "\001(\0132\025.Protocol.AccountInfo\022)\n\tchampList\030"
+  "\004 \003(\0132\026.Protocol.ChampionInfo\"\"\n\016CSEnter"
+  "GameReq\022\020\n\010champSeq\030\001 \001(\004\"N\n\016SCEnterGame"
+  "Ack\022\021\n\tisSuccess\030\001 \001(\010\022)\n\tchampInfo\030\002 \001("
+  "\0132\026.Protocol.ChampionInfo\"e\n\tCSMoveReq\022\017"
+  "\n\007champID\030\001 \001(\004\022\022\n\nclientTick\030\002 \001(\004\0223\n\016c"
+  "hampFieldInfo\030\003 \001(\0132\033.Protocol.ChampionF"
+  "ieldInfo\"e\n\tSCMoveNtf\022\017\n\007champID\030\001 \001(\004\022\022"
+  "\n\nclientTick\030\002 \001(\004\0223\n\016champFieldInfo\030\003 \001"
+  "(\0132\033.Protocol.ChampionFieldInfo\"f\n\nSCSpa"
+  "wnNtf\022\017\n\007champID\030\001 \001(\004\022\022\n\nclientTick\030\002 \001"
+  "(\004\0223\n\016champFieldInfo\030\003 \001(\0132\033.Protocol.Ch"
+  "ampionFieldInfo\"h\n\014SCDespawnNtf\022\017\n\007champ"
+  "ID\030\001 \001(\004\022\022\n\nclientTick\030\002 \001(\004\0223\n\016champFie"
+  "ldInfo\030\003 \001(\0132\033.Protocol.ChampionFieldInf"
+  "o\"D\n\tCSChatReq\022\022\n\nAccountSeq\030\001 \001(\004\022\017\n\007me"
+  "ssage\030\002 \001(\t\022\022\n\nclientTick\030\003 \001(\004\"`\n\tSCCha"
+  "tAck\022\017\n\007message\030\001 \001(\t\022.\n\tchampInfo\030\002 \001(\013"
+  "2\033.Protocol.ChampionFieldInfo\022\022\n\nclientT"
+  "ick\030\003 \001(\004b\006proto3"
   ;
 static const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable*const descriptor_table_Protocol_2eproto_deps[2] = {
   &::descriptor_table_Enum_2eproto,
@@ -272,8 +380,8 @@ static const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable*const descriptor
 };
 static ::PROTOBUF_NAMESPACE_ID::internal::once_flag descriptor_table_Protocol_2eproto_once;
 const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable descriptor_table_Protocol_2eproto = {
-  false, false, 639, descriptor_table_protodef_Protocol_2eproto, "Protocol.proto", 
-  &descriptor_table_Protocol_2eproto_once, descriptor_table_Protocol_2eproto_deps, 2, 10,
+  false, false, 1097, descriptor_table_protodef_Protocol_2eproto, "Protocol.proto", 
+  &descriptor_table_Protocol_2eproto_once, descriptor_table_Protocol_2eproto_deps, 2, 14,
   schemas, file_default_instances, TableStruct_Protocol_2eproto::offsets,
   file_level_metadata_Protocol_2eproto, file_level_enum_descriptors_Protocol_2eproto, file_level_service_descriptors_Protocol_2eproto,
 };
@@ -1039,22 +1147,22 @@ CSLoginReq::CSLoginReq(::PROTOBUF_NAMESPACE_ID::Arena* arena,
 CSLoginReq::CSLoginReq(const CSLoginReq& from)
   : ::PROTOBUF_NAMESPACE_ID::Message() {
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
-  account_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
-  if (!from._internal_account().empty()) {
-    account_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, from._internal_account(), 
+  accountstr_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  if (!from._internal_accountstr().empty()) {
+    accountstr_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, from._internal_accountstr(), 
       GetArenaForAllocation());
   }
-  password_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
-  if (!from._internal_password().empty()) {
-    password_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, from._internal_password(), 
+  accountpass_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  if (!from._internal_accountpass().empty()) {
+    accountpass_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, from._internal_accountpass(), 
       GetArenaForAllocation());
   }
   // @@protoc_insertion_point(copy_constructor:Protocol.CSLoginReq)
 }
 
 inline void CSLoginReq::SharedCtor() {
-account_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
-password_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+accountstr_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+accountpass_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
 }
 
 CSLoginReq::~CSLoginReq() {
@@ -1066,8 +1174,8 @@ CSLoginReq::~CSLoginReq() {
 
 inline void CSLoginReq::SharedDtor() {
   GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
-  account_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
-  password_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  accountstr_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  accountpass_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
 }
 
 void CSLoginReq::ArenaDtor(void* object) {
@@ -1086,8 +1194,8 @@ void CSLoginReq::Clear() {
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
 
-  account_.ClearToEmpty();
-  password_.ClearToEmpty();
+  accountstr_.ClearToEmpty();
+  accountpass_.ClearToEmpty();
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
 
@@ -1097,21 +1205,21 @@ const char* CSLoginReq::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID:
     ::PROTOBUF_NAMESPACE_ID::uint32 tag;
     ptr = ::PROTOBUF_NAMESPACE_ID::internal::ReadTag(ptr, &tag);
     switch (tag >> 3) {
-      // string account = 1;
+      // string accountStr = 1;
       case 1:
         if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 10)) {
-          auto str = _internal_mutable_account();
+          auto str = _internal_mutable_accountstr();
           ptr = ::PROTOBUF_NAMESPACE_ID::internal::InlineGreedyStringParser(str, ptr, ctx);
-          CHK_(::PROTOBUF_NAMESPACE_ID::internal::VerifyUTF8(str, "Protocol.CSLoginReq.account"));
+          CHK_(::PROTOBUF_NAMESPACE_ID::internal::VerifyUTF8(str, "Protocol.CSLoginReq.accountStr"));
           CHK_(ptr);
         } else goto handle_unusual;
         continue;
-      // string password = 2;
+      // string accountPass = 2;
       case 2:
         if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 18)) {
-          auto str = _internal_mutable_password();
+          auto str = _internal_mutable_accountpass();
           ptr = ::PROTOBUF_NAMESPACE_ID::internal::InlineGreedyStringParser(str, ptr, ctx);
-          CHK_(::PROTOBUF_NAMESPACE_ID::internal::VerifyUTF8(str, "Protocol.CSLoginReq.password"));
+          CHK_(::PROTOBUF_NAMESPACE_ID::internal::VerifyUTF8(str, "Protocol.CSLoginReq.accountPass"));
           CHK_(ptr);
         } else goto handle_unusual;
         continue;
@@ -1144,24 +1252,24 @@ failure:
   ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
   (void) cached_has_bits;
 
-  // string account = 1;
-  if (!this->_internal_account().empty()) {
+  // string accountStr = 1;
+  if (!this->_internal_accountstr().empty()) {
     ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
-      this->_internal_account().data(), static_cast<int>(this->_internal_account().length()),
+      this->_internal_accountstr().data(), static_cast<int>(this->_internal_accountstr().length()),
       ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
-      "Protocol.CSLoginReq.account");
+      "Protocol.CSLoginReq.accountStr");
     target = stream->WriteStringMaybeAliased(
-        1, this->_internal_account(), target);
+        1, this->_internal_accountstr(), target);
   }
 
-  // string password = 2;
-  if (!this->_internal_password().empty()) {
+  // string accountPass = 2;
+  if (!this->_internal_accountpass().empty()) {
     ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
-      this->_internal_password().data(), static_cast<int>(this->_internal_password().length()),
+      this->_internal_accountpass().data(), static_cast<int>(this->_internal_accountpass().length()),
       ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
-      "Protocol.CSLoginReq.password");
+      "Protocol.CSLoginReq.accountPass");
     target = stream->WriteStringMaybeAliased(
-        2, this->_internal_password(), target);
+        2, this->_internal_accountpass(), target);
   }
 
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
@@ -1180,18 +1288,18 @@ size_t CSLoginReq::ByteSizeLong() const {
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
 
-  // string account = 1;
-  if (!this->_internal_account().empty()) {
+  // string accountStr = 1;
+  if (!this->_internal_accountstr().empty()) {
     total_size += 1 +
       ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
-        this->_internal_account());
+        this->_internal_accountstr());
   }
 
-  // string password = 2;
-  if (!this->_internal_password().empty()) {
+  // string accountPass = 2;
+  if (!this->_internal_accountpass().empty()) {
     total_size += 1 +
       ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
-        this->_internal_password());
+        this->_internal_accountpass());
   }
 
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
@@ -1222,11 +1330,11 @@ void CSLoginReq::MergeFrom(const CSLoginReq& from) {
   ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
   (void) cached_has_bits;
 
-  if (!from._internal_account().empty()) {
-    _internal_set_account(from._internal_account());
+  if (!from._internal_accountstr().empty()) {
+    _internal_set_accountstr(from._internal_accountstr());
   }
-  if (!from._internal_password().empty()) {
-    _internal_set_password(from._internal_password());
+  if (!from._internal_accountpass().empty()) {
+    _internal_set_accountpass(from._internal_accountpass());
   }
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
 }
@@ -1247,13 +1355,13 @@ void CSLoginReq::InternalSwap(CSLoginReq* other) {
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
       &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
-      &account_, GetArenaForAllocation(),
-      &other->account_, other->GetArenaForAllocation()
+      &accountstr_, GetArenaForAllocation(),
+      &other->accountstr_, other->GetArenaForAllocation()
   );
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
       &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
-      &password_, GetArenaForAllocation(),
-      &other->password_, other->GetArenaForAllocation()
+      &accountpass_, GetArenaForAllocation(),
+      &other->accountpass_, other->GetArenaForAllocation()
   );
 }
 
@@ -1267,22 +1375,26 @@ void CSLoginReq::InternalSwap(CSLoginReq* other) {
 
 class SCLoginAck::_Internal {
  public:
-  static const ::Protocol::PlayerInfo& playerinfo(const SCLoginAck* msg);
+  static const ::Protocol::AccountInfo& accountinfo(const SCLoginAck* msg);
 };
 
-const ::Protocol::PlayerInfo&
-SCLoginAck::_Internal::playerinfo(const SCLoginAck* msg) {
-  return *msg->playerinfo_;
+const ::Protocol::AccountInfo&
+SCLoginAck::_Internal::accountinfo(const SCLoginAck* msg) {
+  return *msg->accountinfo_;
 }
-void SCLoginAck::clear_playerinfo() {
-  if (GetArenaForAllocation() == nullptr && playerinfo_ != nullptr) {
-    delete playerinfo_;
+void SCLoginAck::clear_accountinfo() {
+  if (GetArenaForAllocation() == nullptr && accountinfo_ != nullptr) {
+    delete accountinfo_;
   }
-  playerinfo_ = nullptr;
+  accountinfo_ = nullptr;
+}
+void SCLoginAck::clear_champlist() {
+  champlist_.Clear();
 }
 SCLoginAck::SCLoginAck(::PROTOBUF_NAMESPACE_ID::Arena* arena,
                          bool is_message_owned)
-  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned),
+  champlist_(arena) {
   SharedCtor();
   if (!is_message_owned) {
     RegisterArenaDtor(arena);
@@ -1290,17 +1402,18 @@ SCLoginAck::SCLoginAck(::PROTOBUF_NAMESPACE_ID::Arena* arena,
   // @@protoc_insertion_point(arena_constructor:Protocol.SCLoginAck)
 }
 SCLoginAck::SCLoginAck(const SCLoginAck& from)
-  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  : ::PROTOBUF_NAMESPACE_ID::Message(),
+      champlist_(from.champlist_) {
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
   message_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
   if (!from._internal_message().empty()) {
     message_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, from._internal_message(), 
       GetArenaForAllocation());
   }
-  if (from._internal_has_playerinfo()) {
-    playerinfo_ = new ::Protocol::PlayerInfo(*from.playerinfo_);
+  if (from._internal_has_accountinfo()) {
+    accountinfo_ = new ::Protocol::AccountInfo(*from.accountinfo_);
   } else {
-    playerinfo_ = nullptr;
+    accountinfo_ = nullptr;
   }
   issuccess_ = from.issuccess_;
   // @@protoc_insertion_point(copy_constructor:Protocol.SCLoginAck)
@@ -1309,9 +1422,9 @@ SCLoginAck::SCLoginAck(const SCLoginAck& from)
 inline void SCLoginAck::SharedCtor() {
 message_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
 ::memset(reinterpret_cast<char*>(this) + static_cast<size_t>(
-    reinterpret_cast<char*>(&playerinfo_) - reinterpret_cast<char*>(this)),
+    reinterpret_cast<char*>(&accountinfo_) - reinterpret_cast<char*>(this)),
     0, static_cast<size_t>(reinterpret_cast<char*>(&issuccess_) -
-    reinterpret_cast<char*>(&playerinfo_)) + sizeof(issuccess_));
+    reinterpret_cast<char*>(&accountinfo_)) + sizeof(issuccess_));
 }
 
 SCLoginAck::~SCLoginAck() {
@@ -1324,7 +1437,7 @@ SCLoginAck::~SCLoginAck() {
 inline void SCLoginAck::SharedDtor() {
   GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
   message_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
-  if (this != internal_default_instance()) delete playerinfo_;
+  if (this != internal_default_instance()) delete accountinfo_;
 }
 
 void SCLoginAck::ArenaDtor(void* object) {
@@ -1343,11 +1456,12 @@ void SCLoginAck::Clear() {
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
 
+  champlist_.Clear();
   message_.ClearToEmpty();
-  if (GetArenaForAllocation() == nullptr && playerinfo_ != nullptr) {
-    delete playerinfo_;
+  if (GetArenaForAllocation() == nullptr && accountinfo_ != nullptr) {
+    delete accountinfo_;
   }
-  playerinfo_ = nullptr;
+  accountinfo_ = nullptr;
   issuccess_ = false;
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
@@ -1374,11 +1488,23 @@ const char* SCLoginAck::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID:
           CHK_(ptr);
         } else goto handle_unusual;
         continue;
-      // .Protocol.PlayerInfo playerInfo = 3;
+      // .Protocol.AccountInfo accountInfo = 3;
       case 3:
         if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 26)) {
-          ptr = ctx->ParseMessage(_internal_mutable_playerinfo(), ptr);
+          ptr = ctx->ParseMessage(_internal_mutable_accountinfo(), ptr);
           CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // repeated .Protocol.ChampionInfo champList = 4;
+      case 4:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 34)) {
+          ptr -= 1;
+          do {
+            ptr += 1;
+            ptr = ctx->ParseMessage(_internal_add_champlist(), ptr);
+            CHK_(ptr);
+            if (!ctx->DataAvailable(ptr)) break;
+          } while (::PROTOBUF_NAMESPACE_ID::internal::ExpectTag<34>(ptr));
         } else goto handle_unusual;
         continue;
       default: {
@@ -1426,12 +1552,20 @@ failure:
         2, this->_internal_message(), target);
   }
 
-  // .Protocol.PlayerInfo playerInfo = 3;
-  if (this->_internal_has_playerinfo()) {
+  // .Protocol.AccountInfo accountInfo = 3;
+  if (this->_internal_has_accountinfo()) {
     target = stream->EnsureSpace(target);
     target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
       InternalWriteMessage(
-        3, _Internal::playerinfo(this), target, stream);
+        3, _Internal::accountinfo(this), target, stream);
+  }
+
+  // repeated .Protocol.ChampionInfo champList = 4;
+  for (unsigned int i = 0,
+      n = static_cast<unsigned int>(this->_internal_champlist_size()); i < n; i++) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(4, this->_internal_champlist(i), target, stream);
   }
 
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
@@ -1450,6 +1584,13 @@ size_t SCLoginAck::ByteSizeLong() const {
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
 
+  // repeated .Protocol.ChampionInfo champList = 4;
+  total_size += 1UL * this->_internal_champlist_size();
+  for (const auto& msg : this->champlist_) {
+    total_size +=
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(msg);
+  }
+
   // string message = 2;
   if (!this->_internal_message().empty()) {
     total_size += 1 +
@@ -1457,11 +1598,11 @@ size_t SCLoginAck::ByteSizeLong() const {
         this->_internal_message());
   }
 
-  // .Protocol.PlayerInfo playerInfo = 3;
-  if (this->_internal_has_playerinfo()) {
+  // .Protocol.AccountInfo accountInfo = 3;
+  if (this->_internal_has_accountinfo()) {
     total_size += 1 +
       ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
-        *playerinfo_);
+        *accountinfo_);
   }
 
   // bool isSuccess = 1;
@@ -1497,11 +1638,12 @@ void SCLoginAck::MergeFrom(const SCLoginAck& from) {
   ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
   (void) cached_has_bits;
 
+  champlist_.MergeFrom(from.champlist_);
   if (!from._internal_message().empty()) {
     _internal_set_message(from._internal_message());
   }
-  if (from._internal_has_playerinfo()) {
-    _internal_mutable_playerinfo()->::Protocol::PlayerInfo::MergeFrom(from._internal_playerinfo());
+  if (from._internal_has_accountinfo()) {
+    _internal_mutable_accountinfo()->::Protocol::AccountInfo::MergeFrom(from._internal_accountinfo());
   }
   if (from._internal_issuccess() != 0) {
     _internal_set_issuccess(from._internal_issuccess());
@@ -1523,6 +1665,7 @@ bool SCLoginAck::IsInitialized() const {
 void SCLoginAck::InternalSwap(SCLoginAck* other) {
   using std::swap;
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  champlist_.InternalSwap(&other->champlist_);
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
       &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
       &message_, GetArenaForAllocation(),
@@ -1531,9 +1674,9 @@ void SCLoginAck::InternalSwap(SCLoginAck* other) {
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
       PROTOBUF_FIELD_OFFSET(SCLoginAck, issuccess_)
       + sizeof(SCLoginAck::issuccess_)
-      - PROTOBUF_FIELD_OFFSET(SCLoginAck, playerinfo_)>(
-          reinterpret_cast<char*>(&playerinfo_),
-          reinterpret_cast<char*>(&other->playerinfo_));
+      - PROTOBUF_FIELD_OFFSET(SCLoginAck, accountinfo_)>(
+          reinterpret_cast<char*>(&accountinfo_),
+          reinterpret_cast<char*>(&other->accountinfo_));
 }
 
 ::PROTOBUF_NAMESPACE_ID::Metadata SCLoginAck::GetMetadata() const {
@@ -1560,12 +1703,12 @@ CSEnterGameReq::CSEnterGameReq(::PROTOBUF_NAMESPACE_ID::Arena* arena,
 CSEnterGameReq::CSEnterGameReq(const CSEnterGameReq& from)
   : ::PROTOBUF_NAMESPACE_ID::Message() {
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
-  playerid_ = from.playerid_;
+  champseq_ = from.champseq_;
   // @@protoc_insertion_point(copy_constructor:Protocol.CSEnterGameReq)
 }
 
 inline void CSEnterGameReq::SharedCtor() {
-playerid_ = uint64_t{0u};
+champseq_ = uint64_t{0u};
 }
 
 CSEnterGameReq::~CSEnterGameReq() {
@@ -1595,7 +1738,7 @@ void CSEnterGameReq::Clear() {
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
 
-  playerid_ = uint64_t{0u};
+  champseq_ = uint64_t{0u};
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
 
@@ -1605,10 +1748,10 @@ const char* CSEnterGameReq::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE
     ::PROTOBUF_NAMESPACE_ID::uint32 tag;
     ptr = ::PROTOBUF_NAMESPACE_ID::internal::ReadTag(ptr, &tag);
     switch (tag >> 3) {
-      // uint64 playerId = 1;
+      // uint64 champSeq = 1;
       case 1:
         if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 8)) {
-          playerid_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          champseq_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
           CHK_(ptr);
         } else goto handle_unusual;
         continue;
@@ -1641,10 +1784,10 @@ failure:
   ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
   (void) cached_has_bits;
 
-  // uint64 playerId = 1;
-  if (this->_internal_playerid() != 0) {
+  // uint64 champSeq = 1;
+  if (this->_internal_champseq() != 0) {
     target = stream->EnsureSpace(target);
-    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteUInt64ToArray(1, this->_internal_playerid(), target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteUInt64ToArray(1, this->_internal_champseq(), target);
   }
 
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
@@ -1663,11 +1806,11 @@ size_t CSEnterGameReq::ByteSizeLong() const {
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
 
-  // uint64 playerId = 1;
-  if (this->_internal_playerid() != 0) {
+  // uint64 champSeq = 1;
+  if (this->_internal_champseq() != 0) {
     total_size += 1 +
       ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::UInt64Size(
-        this->_internal_playerid());
+        this->_internal_champseq());
   }
 
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
@@ -1698,8 +1841,8 @@ void CSEnterGameReq::MergeFrom(const CSEnterGameReq& from) {
   ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
   (void) cached_has_bits;
 
-  if (from._internal_playerid() != 0) {
-    _internal_set_playerid(from._internal_playerid());
+  if (from._internal_champseq() != 0) {
+    _internal_set_champseq(from._internal_champseq());
   }
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
 }
@@ -1718,7 +1861,7 @@ bool CSEnterGameReq::IsInitialized() const {
 void CSEnterGameReq::InternalSwap(CSEnterGameReq* other) {
   using std::swap;
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
-  swap(playerid_, other->playerid_);
+  swap(champseq_, other->champseq_);
 }
 
 ::PROTOBUF_NAMESPACE_ID::Metadata CSEnterGameReq::GetMetadata() const {
@@ -1731,18 +1874,18 @@ void CSEnterGameReq::InternalSwap(CSEnterGameReq* other) {
 
 class SCEnterGameAck::_Internal {
  public:
-  static const ::Protocol::PlayerInfo& playerinfo(const SCEnterGameAck* msg);
+  static const ::Protocol::ChampionInfo& champinfo(const SCEnterGameAck* msg);
 };
 
-const ::Protocol::PlayerInfo&
-SCEnterGameAck::_Internal::playerinfo(const SCEnterGameAck* msg) {
-  return *msg->playerinfo_;
+const ::Protocol::ChampionInfo&
+SCEnterGameAck::_Internal::champinfo(const SCEnterGameAck* msg) {
+  return *msg->champinfo_;
 }
-void SCEnterGameAck::clear_playerinfo() {
-  if (GetArenaForAllocation() == nullptr && playerinfo_ != nullptr) {
-    delete playerinfo_;
+void SCEnterGameAck::clear_champinfo() {
+  if (GetArenaForAllocation() == nullptr && champinfo_ != nullptr) {
+    delete champinfo_;
   }
-  playerinfo_ = nullptr;
+  champinfo_ = nullptr;
 }
 SCEnterGameAck::SCEnterGameAck(::PROTOBUF_NAMESPACE_ID::Arena* arena,
                          bool is_message_owned)
@@ -1756,26 +1899,20 @@ SCEnterGameAck::SCEnterGameAck(::PROTOBUF_NAMESPACE_ID::Arena* arena,
 SCEnterGameAck::SCEnterGameAck(const SCEnterGameAck& from)
   : ::PROTOBUF_NAMESPACE_ID::Message() {
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
-  message_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
-  if (!from._internal_message().empty()) {
-    message_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, from._internal_message(), 
-      GetArenaForAllocation());
-  }
-  if (from._internal_has_playerinfo()) {
-    playerinfo_ = new ::Protocol::PlayerInfo(*from.playerinfo_);
+  if (from._internal_has_champinfo()) {
+    champinfo_ = new ::Protocol::ChampionInfo(*from.champinfo_);
   } else {
-    playerinfo_ = nullptr;
+    champinfo_ = nullptr;
   }
   issuccess_ = from.issuccess_;
   // @@protoc_insertion_point(copy_constructor:Protocol.SCEnterGameAck)
 }
 
 inline void SCEnterGameAck::SharedCtor() {
-message_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
 ::memset(reinterpret_cast<char*>(this) + static_cast<size_t>(
-    reinterpret_cast<char*>(&playerinfo_) - reinterpret_cast<char*>(this)),
+    reinterpret_cast<char*>(&champinfo_) - reinterpret_cast<char*>(this)),
     0, static_cast<size_t>(reinterpret_cast<char*>(&issuccess_) -
-    reinterpret_cast<char*>(&playerinfo_)) + sizeof(issuccess_));
+    reinterpret_cast<char*>(&champinfo_)) + sizeof(issuccess_));
 }
 
 SCEnterGameAck::~SCEnterGameAck() {
@@ -1787,8 +1924,7 @@ SCEnterGameAck::~SCEnterGameAck() {
 
 inline void SCEnterGameAck::SharedDtor() {
   GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
-  message_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
-  if (this != internal_default_instance()) delete playerinfo_;
+  if (this != internal_default_instance()) delete champinfo_;
 }
 
 void SCEnterGameAck::ArenaDtor(void* object) {
@@ -1807,11 +1943,10 @@ void SCEnterGameAck::Clear() {
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
 
-  message_.ClearToEmpty();
-  if (GetArenaForAllocation() == nullptr && playerinfo_ != nullptr) {
-    delete playerinfo_;
+  if (GetArenaForAllocation() == nullptr && champinfo_ != nullptr) {
+    delete champinfo_;
   }
-  playerinfo_ = nullptr;
+  champinfo_ = nullptr;
   issuccess_ = false;
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
@@ -1829,19 +1964,10 @@ const char* SCEnterGameAck::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE
           CHK_(ptr);
         } else goto handle_unusual;
         continue;
-      // string message = 2;
+      // .Protocol.ChampionInfo champInfo = 2;
       case 2:
         if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 18)) {
-          auto str = _internal_mutable_message();
-          ptr = ::PROTOBUF_NAMESPACE_ID::internal::InlineGreedyStringParser(str, ptr, ctx);
-          CHK_(::PROTOBUF_NAMESPACE_ID::internal::VerifyUTF8(str, "Protocol.SCEnterGameAck.message"));
-          CHK_(ptr);
-        } else goto handle_unusual;
-        continue;
-      // .Protocol.PlayerInfo playerInfo = 3;
-      case 3:
-        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 26)) {
-          ptr = ctx->ParseMessage(_internal_mutable_playerinfo(), ptr);
+          ptr = ctx->ParseMessage(_internal_mutable_champinfo(), ptr);
           CHK_(ptr);
         } else goto handle_unusual;
         continue;
@@ -1880,22 +2006,12 @@ failure:
     target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteBoolToArray(1, this->_internal_issuccess(), target);
   }
 
-  // string message = 2;
-  if (!this->_internal_message().empty()) {
-    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
-      this->_internal_message().data(), static_cast<int>(this->_internal_message().length()),
-      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
-      "Protocol.SCEnterGameAck.message");
-    target = stream->WriteStringMaybeAliased(
-        2, this->_internal_message(), target);
-  }
-
-  // .Protocol.PlayerInfo playerInfo = 3;
-  if (this->_internal_has_playerinfo()) {
+  // .Protocol.ChampionInfo champInfo = 2;
+  if (this->_internal_has_champinfo()) {
     target = stream->EnsureSpace(target);
     target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
       InternalWriteMessage(
-        3, _Internal::playerinfo(this), target, stream);
+        2, _Internal::champinfo(this), target, stream);
   }
 
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
@@ -1914,18 +2030,11 @@ size_t SCEnterGameAck::ByteSizeLong() const {
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
 
-  // string message = 2;
-  if (!this->_internal_message().empty()) {
-    total_size += 1 +
-      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
-        this->_internal_message());
-  }
-
-  // .Protocol.PlayerInfo playerInfo = 3;
-  if (this->_internal_has_playerinfo()) {
+  // .Protocol.ChampionInfo champInfo = 2;
+  if (this->_internal_has_champinfo()) {
     total_size += 1 +
       ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
-        *playerinfo_);
+        *champinfo_);
   }
 
   // bool isSuccess = 1;
@@ -1961,11 +2070,8 @@ void SCEnterGameAck::MergeFrom(const SCEnterGameAck& from) {
   ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
   (void) cached_has_bits;
 
-  if (!from._internal_message().empty()) {
-    _internal_set_message(from._internal_message());
-  }
-  if (from._internal_has_playerinfo()) {
-    _internal_mutable_playerinfo()->::Protocol::PlayerInfo::MergeFrom(from._internal_playerinfo());
+  if (from._internal_has_champinfo()) {
+    _internal_mutable_champinfo()->::Protocol::ChampionInfo::MergeFrom(from._internal_champinfo());
   }
   if (from._internal_issuccess() != 0) {
     _internal_set_issuccess(from._internal_issuccess());
@@ -1987,23 +2093,1082 @@ bool SCEnterGameAck::IsInitialized() const {
 void SCEnterGameAck::InternalSwap(SCEnterGameAck* other) {
   using std::swap;
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
-  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
-      &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
-      &message_, GetArenaForAllocation(),
-      &other->message_, other->GetArenaForAllocation()
-  );
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
       PROTOBUF_FIELD_OFFSET(SCEnterGameAck, issuccess_)
       + sizeof(SCEnterGameAck::issuccess_)
-      - PROTOBUF_FIELD_OFFSET(SCEnterGameAck, playerinfo_)>(
-          reinterpret_cast<char*>(&playerinfo_),
-          reinterpret_cast<char*>(&other->playerinfo_));
+      - PROTOBUF_FIELD_OFFSET(SCEnterGameAck, champinfo_)>(
+          reinterpret_cast<char*>(&champinfo_),
+          reinterpret_cast<char*>(&other->champinfo_));
 }
 
 ::PROTOBUF_NAMESPACE_ID::Metadata SCEnterGameAck::GetMetadata() const {
   return ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
       file_level_metadata_Protocol_2eproto[7]);
+}
+
+// ===================================================================
+
+class CSMoveReq::_Internal {
+ public:
+  static const ::Protocol::ChampionFieldInfo& champfieldinfo(const CSMoveReq* msg);
+};
+
+const ::Protocol::ChampionFieldInfo&
+CSMoveReq::_Internal::champfieldinfo(const CSMoveReq* msg) {
+  return *msg->champfieldinfo_;
+}
+void CSMoveReq::clear_champfieldinfo() {
+  if (GetArenaForAllocation() == nullptr && champfieldinfo_ != nullptr) {
+    delete champfieldinfo_;
+  }
+  champfieldinfo_ = nullptr;
+}
+CSMoveReq::CSMoveReq(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor();
+  if (!is_message_owned) {
+    RegisterArenaDtor(arena);
+  }
+  // @@protoc_insertion_point(arena_constructor:Protocol.CSMoveReq)
+}
+CSMoveReq::CSMoveReq(const CSMoveReq& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  if (from._internal_has_champfieldinfo()) {
+    champfieldinfo_ = new ::Protocol::ChampionFieldInfo(*from.champfieldinfo_);
+  } else {
+    champfieldinfo_ = nullptr;
+  }
+  ::memcpy(&champid_, &from.champid_,
+    static_cast<size_t>(reinterpret_cast<char*>(&clienttick_) -
+    reinterpret_cast<char*>(&champid_)) + sizeof(clienttick_));
+  // @@protoc_insertion_point(copy_constructor:Protocol.CSMoveReq)
+}
+
+inline void CSMoveReq::SharedCtor() {
+::memset(reinterpret_cast<char*>(this) + static_cast<size_t>(
+    reinterpret_cast<char*>(&champfieldinfo_) - reinterpret_cast<char*>(this)),
+    0, static_cast<size_t>(reinterpret_cast<char*>(&clienttick_) -
+    reinterpret_cast<char*>(&champfieldinfo_)) + sizeof(clienttick_));
+}
+
+CSMoveReq::~CSMoveReq() {
+  // @@protoc_insertion_point(destructor:Protocol.CSMoveReq)
+  if (GetArenaForAllocation() != nullptr) return;
+  SharedDtor();
+  _internal_metadata_.Delete<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+inline void CSMoveReq::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+  if (this != internal_default_instance()) delete champfieldinfo_;
+}
+
+void CSMoveReq::ArenaDtor(void* object) {
+  CSMoveReq* _this = reinterpret_cast< CSMoveReq* >(object);
+  (void)_this;
+}
+void CSMoveReq::RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena*) {
+}
+void CSMoveReq::SetCachedSize(int size) const {
+  _cached_size_.Set(size);
+}
+
+void CSMoveReq::Clear() {
+// @@protoc_insertion_point(message_clear_start:Protocol.CSMoveReq)
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  if (GetArenaForAllocation() == nullptr && champfieldinfo_ != nullptr) {
+    delete champfieldinfo_;
+  }
+  champfieldinfo_ = nullptr;
+  ::memset(&champid_, 0, static_cast<size_t>(
+      reinterpret_cast<char*>(&clienttick_) -
+      reinterpret_cast<char*>(&champid_)) + sizeof(clienttick_));
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* CSMoveReq::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  while (!ctx->Done(&ptr)) {
+    ::PROTOBUF_NAMESPACE_ID::uint32 tag;
+    ptr = ::PROTOBUF_NAMESPACE_ID::internal::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // uint64 champID = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 8)) {
+          champid_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // uint64 clientTick = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 16)) {
+          clienttick_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // .Protocol.ChampionFieldInfo champFieldInfo = 3;
+      case 3:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 26)) {
+          ptr = ctx->ParseMessage(_internal_mutable_champfieldinfo(), ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      default: {
+      handle_unusual:
+        if ((tag == 0) || ((tag & 7) == 4)) {
+          CHK_(ptr);
+          ctx->SetLastTag(tag);
+          goto success;
+        }
+        ptr = UnknownFieldParse(tag,
+            _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+            ptr, ctx);
+        CHK_(ptr != nullptr);
+        continue;
+      }
+    }  // switch
+  }  // while
+success:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto success;
+#undef CHK_
+}
+
+::PROTOBUF_NAMESPACE_ID::uint8* CSMoveReq::_InternalSerialize(
+    ::PROTOBUF_NAMESPACE_ID::uint8* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:Protocol.CSMoveReq)
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // uint64 champID = 1;
+  if (this->_internal_champid() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteUInt64ToArray(1, this->_internal_champid(), target);
+  }
+
+  // uint64 clientTick = 2;
+  if (this->_internal_clienttick() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteUInt64ToArray(2, this->_internal_clienttick(), target);
+  }
+
+  // .Protocol.ChampionFieldInfo champFieldInfo = 3;
+  if (this->_internal_has_champfieldinfo()) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(
+        3, _Internal::champfieldinfo(this), target, stream);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:Protocol.CSMoveReq)
+  return target;
+}
+
+size_t CSMoveReq::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:Protocol.CSMoveReq)
+  size_t total_size = 0;
+
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // .Protocol.ChampionFieldInfo champFieldInfo = 3;
+  if (this->_internal_has_champfieldinfo()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+        *champfieldinfo_);
+  }
+
+  // uint64 champID = 1;
+  if (this->_internal_champid() != 0) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::UInt64Size(
+        this->_internal_champid());
+  }
+
+  // uint64 clientTick = 2;
+  if (this->_internal_clienttick() != 0) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::UInt64Size(
+        this->_internal_clienttick());
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    return ::PROTOBUF_NAMESPACE_ID::internal::ComputeUnknownFieldsSize(
+        _internal_metadata_, total_size, &_cached_size_);
+  }
+  int cached_size = ::PROTOBUF_NAMESPACE_ID::internal::ToCachedSize(total_size);
+  SetCachedSize(cached_size);
+  return total_size;
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData CSMoveReq::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSizeCheck,
+    CSMoveReq::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*CSMoveReq::GetClassData() const { return &_class_data_; }
+
+void CSMoveReq::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message*to,
+                      const ::PROTOBUF_NAMESPACE_ID::Message&from) {
+  static_cast<CSMoveReq *>(to)->MergeFrom(
+      static_cast<const CSMoveReq &>(from));
+}
+
+
+void CSMoveReq::MergeFrom(const CSMoveReq& from) {
+// @@protoc_insertion_point(class_specific_merge_from_start:Protocol.CSMoveReq)
+  GOOGLE_DCHECK_NE(&from, this);
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  if (from._internal_has_champfieldinfo()) {
+    _internal_mutable_champfieldinfo()->::Protocol::ChampionFieldInfo::MergeFrom(from._internal_champfieldinfo());
+  }
+  if (from._internal_champid() != 0) {
+    _internal_set_champid(from._internal_champid());
+  }
+  if (from._internal_clienttick() != 0) {
+    _internal_set_clienttick(from._internal_clienttick());
+  }
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void CSMoveReq::CopyFrom(const CSMoveReq& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:Protocol.CSMoveReq)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool CSMoveReq::IsInitialized() const {
+  return true;
+}
+
+void CSMoveReq::InternalSwap(CSMoveReq* other) {
+  using std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  ::PROTOBUF_NAMESPACE_ID::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(CSMoveReq, clienttick_)
+      + sizeof(CSMoveReq::clienttick_)
+      - PROTOBUF_FIELD_OFFSET(CSMoveReq, champfieldinfo_)>(
+          reinterpret_cast<char*>(&champfieldinfo_),
+          reinterpret_cast<char*>(&other->champfieldinfo_));
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata CSMoveReq::GetMetadata() const {
+  return ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(
+      &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
+      file_level_metadata_Protocol_2eproto[8]);
+}
+
+// ===================================================================
+
+class SCMoveNtf::_Internal {
+ public:
+  static const ::Protocol::ChampionFieldInfo& champfieldinfo(const SCMoveNtf* msg);
+};
+
+const ::Protocol::ChampionFieldInfo&
+SCMoveNtf::_Internal::champfieldinfo(const SCMoveNtf* msg) {
+  return *msg->champfieldinfo_;
+}
+void SCMoveNtf::clear_champfieldinfo() {
+  if (GetArenaForAllocation() == nullptr && champfieldinfo_ != nullptr) {
+    delete champfieldinfo_;
+  }
+  champfieldinfo_ = nullptr;
+}
+SCMoveNtf::SCMoveNtf(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor();
+  if (!is_message_owned) {
+    RegisterArenaDtor(arena);
+  }
+  // @@protoc_insertion_point(arena_constructor:Protocol.SCMoveNtf)
+}
+SCMoveNtf::SCMoveNtf(const SCMoveNtf& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  if (from._internal_has_champfieldinfo()) {
+    champfieldinfo_ = new ::Protocol::ChampionFieldInfo(*from.champfieldinfo_);
+  } else {
+    champfieldinfo_ = nullptr;
+  }
+  ::memcpy(&champid_, &from.champid_,
+    static_cast<size_t>(reinterpret_cast<char*>(&clienttick_) -
+    reinterpret_cast<char*>(&champid_)) + sizeof(clienttick_));
+  // @@protoc_insertion_point(copy_constructor:Protocol.SCMoveNtf)
+}
+
+inline void SCMoveNtf::SharedCtor() {
+::memset(reinterpret_cast<char*>(this) + static_cast<size_t>(
+    reinterpret_cast<char*>(&champfieldinfo_) - reinterpret_cast<char*>(this)),
+    0, static_cast<size_t>(reinterpret_cast<char*>(&clienttick_) -
+    reinterpret_cast<char*>(&champfieldinfo_)) + sizeof(clienttick_));
+}
+
+SCMoveNtf::~SCMoveNtf() {
+  // @@protoc_insertion_point(destructor:Protocol.SCMoveNtf)
+  if (GetArenaForAllocation() != nullptr) return;
+  SharedDtor();
+  _internal_metadata_.Delete<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+inline void SCMoveNtf::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+  if (this != internal_default_instance()) delete champfieldinfo_;
+}
+
+void SCMoveNtf::ArenaDtor(void* object) {
+  SCMoveNtf* _this = reinterpret_cast< SCMoveNtf* >(object);
+  (void)_this;
+}
+void SCMoveNtf::RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena*) {
+}
+void SCMoveNtf::SetCachedSize(int size) const {
+  _cached_size_.Set(size);
+}
+
+void SCMoveNtf::Clear() {
+// @@protoc_insertion_point(message_clear_start:Protocol.SCMoveNtf)
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  if (GetArenaForAllocation() == nullptr && champfieldinfo_ != nullptr) {
+    delete champfieldinfo_;
+  }
+  champfieldinfo_ = nullptr;
+  ::memset(&champid_, 0, static_cast<size_t>(
+      reinterpret_cast<char*>(&clienttick_) -
+      reinterpret_cast<char*>(&champid_)) + sizeof(clienttick_));
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* SCMoveNtf::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  while (!ctx->Done(&ptr)) {
+    ::PROTOBUF_NAMESPACE_ID::uint32 tag;
+    ptr = ::PROTOBUF_NAMESPACE_ID::internal::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // uint64 champID = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 8)) {
+          champid_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // uint64 clientTick = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 16)) {
+          clienttick_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // .Protocol.ChampionFieldInfo champFieldInfo = 3;
+      case 3:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 26)) {
+          ptr = ctx->ParseMessage(_internal_mutable_champfieldinfo(), ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      default: {
+      handle_unusual:
+        if ((tag == 0) || ((tag & 7) == 4)) {
+          CHK_(ptr);
+          ctx->SetLastTag(tag);
+          goto success;
+        }
+        ptr = UnknownFieldParse(tag,
+            _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+            ptr, ctx);
+        CHK_(ptr != nullptr);
+        continue;
+      }
+    }  // switch
+  }  // while
+success:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto success;
+#undef CHK_
+}
+
+::PROTOBUF_NAMESPACE_ID::uint8* SCMoveNtf::_InternalSerialize(
+    ::PROTOBUF_NAMESPACE_ID::uint8* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:Protocol.SCMoveNtf)
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // uint64 champID = 1;
+  if (this->_internal_champid() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteUInt64ToArray(1, this->_internal_champid(), target);
+  }
+
+  // uint64 clientTick = 2;
+  if (this->_internal_clienttick() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteUInt64ToArray(2, this->_internal_clienttick(), target);
+  }
+
+  // .Protocol.ChampionFieldInfo champFieldInfo = 3;
+  if (this->_internal_has_champfieldinfo()) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(
+        3, _Internal::champfieldinfo(this), target, stream);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:Protocol.SCMoveNtf)
+  return target;
+}
+
+size_t SCMoveNtf::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:Protocol.SCMoveNtf)
+  size_t total_size = 0;
+
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // .Protocol.ChampionFieldInfo champFieldInfo = 3;
+  if (this->_internal_has_champfieldinfo()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+        *champfieldinfo_);
+  }
+
+  // uint64 champID = 1;
+  if (this->_internal_champid() != 0) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::UInt64Size(
+        this->_internal_champid());
+  }
+
+  // uint64 clientTick = 2;
+  if (this->_internal_clienttick() != 0) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::UInt64Size(
+        this->_internal_clienttick());
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    return ::PROTOBUF_NAMESPACE_ID::internal::ComputeUnknownFieldsSize(
+        _internal_metadata_, total_size, &_cached_size_);
+  }
+  int cached_size = ::PROTOBUF_NAMESPACE_ID::internal::ToCachedSize(total_size);
+  SetCachedSize(cached_size);
+  return total_size;
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData SCMoveNtf::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSizeCheck,
+    SCMoveNtf::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*SCMoveNtf::GetClassData() const { return &_class_data_; }
+
+void SCMoveNtf::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message*to,
+                      const ::PROTOBUF_NAMESPACE_ID::Message&from) {
+  static_cast<SCMoveNtf *>(to)->MergeFrom(
+      static_cast<const SCMoveNtf &>(from));
+}
+
+
+void SCMoveNtf::MergeFrom(const SCMoveNtf& from) {
+// @@protoc_insertion_point(class_specific_merge_from_start:Protocol.SCMoveNtf)
+  GOOGLE_DCHECK_NE(&from, this);
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  if (from._internal_has_champfieldinfo()) {
+    _internal_mutable_champfieldinfo()->::Protocol::ChampionFieldInfo::MergeFrom(from._internal_champfieldinfo());
+  }
+  if (from._internal_champid() != 0) {
+    _internal_set_champid(from._internal_champid());
+  }
+  if (from._internal_clienttick() != 0) {
+    _internal_set_clienttick(from._internal_clienttick());
+  }
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void SCMoveNtf::CopyFrom(const SCMoveNtf& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:Protocol.SCMoveNtf)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool SCMoveNtf::IsInitialized() const {
+  return true;
+}
+
+void SCMoveNtf::InternalSwap(SCMoveNtf* other) {
+  using std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  ::PROTOBUF_NAMESPACE_ID::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(SCMoveNtf, clienttick_)
+      + sizeof(SCMoveNtf::clienttick_)
+      - PROTOBUF_FIELD_OFFSET(SCMoveNtf, champfieldinfo_)>(
+          reinterpret_cast<char*>(&champfieldinfo_),
+          reinterpret_cast<char*>(&other->champfieldinfo_));
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata SCMoveNtf::GetMetadata() const {
+  return ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(
+      &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
+      file_level_metadata_Protocol_2eproto[9]);
+}
+
+// ===================================================================
+
+class SCSpawnNtf::_Internal {
+ public:
+  static const ::Protocol::ChampionFieldInfo& champfieldinfo(const SCSpawnNtf* msg);
+};
+
+const ::Protocol::ChampionFieldInfo&
+SCSpawnNtf::_Internal::champfieldinfo(const SCSpawnNtf* msg) {
+  return *msg->champfieldinfo_;
+}
+void SCSpawnNtf::clear_champfieldinfo() {
+  if (GetArenaForAllocation() == nullptr && champfieldinfo_ != nullptr) {
+    delete champfieldinfo_;
+  }
+  champfieldinfo_ = nullptr;
+}
+SCSpawnNtf::SCSpawnNtf(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor();
+  if (!is_message_owned) {
+    RegisterArenaDtor(arena);
+  }
+  // @@protoc_insertion_point(arena_constructor:Protocol.SCSpawnNtf)
+}
+SCSpawnNtf::SCSpawnNtf(const SCSpawnNtf& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  if (from._internal_has_champfieldinfo()) {
+    champfieldinfo_ = new ::Protocol::ChampionFieldInfo(*from.champfieldinfo_);
+  } else {
+    champfieldinfo_ = nullptr;
+  }
+  ::memcpy(&champid_, &from.champid_,
+    static_cast<size_t>(reinterpret_cast<char*>(&clienttick_) -
+    reinterpret_cast<char*>(&champid_)) + sizeof(clienttick_));
+  // @@protoc_insertion_point(copy_constructor:Protocol.SCSpawnNtf)
+}
+
+inline void SCSpawnNtf::SharedCtor() {
+::memset(reinterpret_cast<char*>(this) + static_cast<size_t>(
+    reinterpret_cast<char*>(&champfieldinfo_) - reinterpret_cast<char*>(this)),
+    0, static_cast<size_t>(reinterpret_cast<char*>(&clienttick_) -
+    reinterpret_cast<char*>(&champfieldinfo_)) + sizeof(clienttick_));
+}
+
+SCSpawnNtf::~SCSpawnNtf() {
+  // @@protoc_insertion_point(destructor:Protocol.SCSpawnNtf)
+  if (GetArenaForAllocation() != nullptr) return;
+  SharedDtor();
+  _internal_metadata_.Delete<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+inline void SCSpawnNtf::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+  if (this != internal_default_instance()) delete champfieldinfo_;
+}
+
+void SCSpawnNtf::ArenaDtor(void* object) {
+  SCSpawnNtf* _this = reinterpret_cast< SCSpawnNtf* >(object);
+  (void)_this;
+}
+void SCSpawnNtf::RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena*) {
+}
+void SCSpawnNtf::SetCachedSize(int size) const {
+  _cached_size_.Set(size);
+}
+
+void SCSpawnNtf::Clear() {
+// @@protoc_insertion_point(message_clear_start:Protocol.SCSpawnNtf)
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  if (GetArenaForAllocation() == nullptr && champfieldinfo_ != nullptr) {
+    delete champfieldinfo_;
+  }
+  champfieldinfo_ = nullptr;
+  ::memset(&champid_, 0, static_cast<size_t>(
+      reinterpret_cast<char*>(&clienttick_) -
+      reinterpret_cast<char*>(&champid_)) + sizeof(clienttick_));
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* SCSpawnNtf::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  while (!ctx->Done(&ptr)) {
+    ::PROTOBUF_NAMESPACE_ID::uint32 tag;
+    ptr = ::PROTOBUF_NAMESPACE_ID::internal::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // uint64 champID = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 8)) {
+          champid_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // uint64 clientTick = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 16)) {
+          clienttick_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // .Protocol.ChampionFieldInfo champFieldInfo = 3;
+      case 3:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 26)) {
+          ptr = ctx->ParseMessage(_internal_mutable_champfieldinfo(), ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      default: {
+      handle_unusual:
+        if ((tag == 0) || ((tag & 7) == 4)) {
+          CHK_(ptr);
+          ctx->SetLastTag(tag);
+          goto success;
+        }
+        ptr = UnknownFieldParse(tag,
+            _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+            ptr, ctx);
+        CHK_(ptr != nullptr);
+        continue;
+      }
+    }  // switch
+  }  // while
+success:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto success;
+#undef CHK_
+}
+
+::PROTOBUF_NAMESPACE_ID::uint8* SCSpawnNtf::_InternalSerialize(
+    ::PROTOBUF_NAMESPACE_ID::uint8* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:Protocol.SCSpawnNtf)
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // uint64 champID = 1;
+  if (this->_internal_champid() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteUInt64ToArray(1, this->_internal_champid(), target);
+  }
+
+  // uint64 clientTick = 2;
+  if (this->_internal_clienttick() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteUInt64ToArray(2, this->_internal_clienttick(), target);
+  }
+
+  // .Protocol.ChampionFieldInfo champFieldInfo = 3;
+  if (this->_internal_has_champfieldinfo()) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(
+        3, _Internal::champfieldinfo(this), target, stream);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:Protocol.SCSpawnNtf)
+  return target;
+}
+
+size_t SCSpawnNtf::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:Protocol.SCSpawnNtf)
+  size_t total_size = 0;
+
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // .Protocol.ChampionFieldInfo champFieldInfo = 3;
+  if (this->_internal_has_champfieldinfo()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+        *champfieldinfo_);
+  }
+
+  // uint64 champID = 1;
+  if (this->_internal_champid() != 0) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::UInt64Size(
+        this->_internal_champid());
+  }
+
+  // uint64 clientTick = 2;
+  if (this->_internal_clienttick() != 0) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::UInt64Size(
+        this->_internal_clienttick());
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    return ::PROTOBUF_NAMESPACE_ID::internal::ComputeUnknownFieldsSize(
+        _internal_metadata_, total_size, &_cached_size_);
+  }
+  int cached_size = ::PROTOBUF_NAMESPACE_ID::internal::ToCachedSize(total_size);
+  SetCachedSize(cached_size);
+  return total_size;
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData SCSpawnNtf::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSizeCheck,
+    SCSpawnNtf::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*SCSpawnNtf::GetClassData() const { return &_class_data_; }
+
+void SCSpawnNtf::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message*to,
+                      const ::PROTOBUF_NAMESPACE_ID::Message&from) {
+  static_cast<SCSpawnNtf *>(to)->MergeFrom(
+      static_cast<const SCSpawnNtf &>(from));
+}
+
+
+void SCSpawnNtf::MergeFrom(const SCSpawnNtf& from) {
+// @@protoc_insertion_point(class_specific_merge_from_start:Protocol.SCSpawnNtf)
+  GOOGLE_DCHECK_NE(&from, this);
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  if (from._internal_has_champfieldinfo()) {
+    _internal_mutable_champfieldinfo()->::Protocol::ChampionFieldInfo::MergeFrom(from._internal_champfieldinfo());
+  }
+  if (from._internal_champid() != 0) {
+    _internal_set_champid(from._internal_champid());
+  }
+  if (from._internal_clienttick() != 0) {
+    _internal_set_clienttick(from._internal_clienttick());
+  }
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void SCSpawnNtf::CopyFrom(const SCSpawnNtf& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:Protocol.SCSpawnNtf)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool SCSpawnNtf::IsInitialized() const {
+  return true;
+}
+
+void SCSpawnNtf::InternalSwap(SCSpawnNtf* other) {
+  using std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  ::PROTOBUF_NAMESPACE_ID::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(SCSpawnNtf, clienttick_)
+      + sizeof(SCSpawnNtf::clienttick_)
+      - PROTOBUF_FIELD_OFFSET(SCSpawnNtf, champfieldinfo_)>(
+          reinterpret_cast<char*>(&champfieldinfo_),
+          reinterpret_cast<char*>(&other->champfieldinfo_));
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata SCSpawnNtf::GetMetadata() const {
+  return ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(
+      &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
+      file_level_metadata_Protocol_2eproto[10]);
+}
+
+// ===================================================================
+
+class SCDespawnNtf::_Internal {
+ public:
+  static const ::Protocol::ChampionFieldInfo& champfieldinfo(const SCDespawnNtf* msg);
+};
+
+const ::Protocol::ChampionFieldInfo&
+SCDespawnNtf::_Internal::champfieldinfo(const SCDespawnNtf* msg) {
+  return *msg->champfieldinfo_;
+}
+void SCDespawnNtf::clear_champfieldinfo() {
+  if (GetArenaForAllocation() == nullptr && champfieldinfo_ != nullptr) {
+    delete champfieldinfo_;
+  }
+  champfieldinfo_ = nullptr;
+}
+SCDespawnNtf::SCDespawnNtf(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor();
+  if (!is_message_owned) {
+    RegisterArenaDtor(arena);
+  }
+  // @@protoc_insertion_point(arena_constructor:Protocol.SCDespawnNtf)
+}
+SCDespawnNtf::SCDespawnNtf(const SCDespawnNtf& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  if (from._internal_has_champfieldinfo()) {
+    champfieldinfo_ = new ::Protocol::ChampionFieldInfo(*from.champfieldinfo_);
+  } else {
+    champfieldinfo_ = nullptr;
+  }
+  ::memcpy(&champid_, &from.champid_,
+    static_cast<size_t>(reinterpret_cast<char*>(&clienttick_) -
+    reinterpret_cast<char*>(&champid_)) + sizeof(clienttick_));
+  // @@protoc_insertion_point(copy_constructor:Protocol.SCDespawnNtf)
+}
+
+inline void SCDespawnNtf::SharedCtor() {
+::memset(reinterpret_cast<char*>(this) + static_cast<size_t>(
+    reinterpret_cast<char*>(&champfieldinfo_) - reinterpret_cast<char*>(this)),
+    0, static_cast<size_t>(reinterpret_cast<char*>(&clienttick_) -
+    reinterpret_cast<char*>(&champfieldinfo_)) + sizeof(clienttick_));
+}
+
+SCDespawnNtf::~SCDespawnNtf() {
+  // @@protoc_insertion_point(destructor:Protocol.SCDespawnNtf)
+  if (GetArenaForAllocation() != nullptr) return;
+  SharedDtor();
+  _internal_metadata_.Delete<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+inline void SCDespawnNtf::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+  if (this != internal_default_instance()) delete champfieldinfo_;
+}
+
+void SCDespawnNtf::ArenaDtor(void* object) {
+  SCDespawnNtf* _this = reinterpret_cast< SCDespawnNtf* >(object);
+  (void)_this;
+}
+void SCDespawnNtf::RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena*) {
+}
+void SCDespawnNtf::SetCachedSize(int size) const {
+  _cached_size_.Set(size);
+}
+
+void SCDespawnNtf::Clear() {
+// @@protoc_insertion_point(message_clear_start:Protocol.SCDespawnNtf)
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  if (GetArenaForAllocation() == nullptr && champfieldinfo_ != nullptr) {
+    delete champfieldinfo_;
+  }
+  champfieldinfo_ = nullptr;
+  ::memset(&champid_, 0, static_cast<size_t>(
+      reinterpret_cast<char*>(&clienttick_) -
+      reinterpret_cast<char*>(&champid_)) + sizeof(clienttick_));
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* SCDespawnNtf::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  while (!ctx->Done(&ptr)) {
+    ::PROTOBUF_NAMESPACE_ID::uint32 tag;
+    ptr = ::PROTOBUF_NAMESPACE_ID::internal::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // uint64 champID = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 8)) {
+          champid_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // uint64 clientTick = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 16)) {
+          clienttick_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // .Protocol.ChampionFieldInfo champFieldInfo = 3;
+      case 3:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 26)) {
+          ptr = ctx->ParseMessage(_internal_mutable_champfieldinfo(), ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      default: {
+      handle_unusual:
+        if ((tag == 0) || ((tag & 7) == 4)) {
+          CHK_(ptr);
+          ctx->SetLastTag(tag);
+          goto success;
+        }
+        ptr = UnknownFieldParse(tag,
+            _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+            ptr, ctx);
+        CHK_(ptr != nullptr);
+        continue;
+      }
+    }  // switch
+  }  // while
+success:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto success;
+#undef CHK_
+}
+
+::PROTOBUF_NAMESPACE_ID::uint8* SCDespawnNtf::_InternalSerialize(
+    ::PROTOBUF_NAMESPACE_ID::uint8* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:Protocol.SCDespawnNtf)
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // uint64 champID = 1;
+  if (this->_internal_champid() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteUInt64ToArray(1, this->_internal_champid(), target);
+  }
+
+  // uint64 clientTick = 2;
+  if (this->_internal_clienttick() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteUInt64ToArray(2, this->_internal_clienttick(), target);
+  }
+
+  // .Protocol.ChampionFieldInfo champFieldInfo = 3;
+  if (this->_internal_has_champfieldinfo()) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(
+        3, _Internal::champfieldinfo(this), target, stream);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:Protocol.SCDespawnNtf)
+  return target;
+}
+
+size_t SCDespawnNtf::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:Protocol.SCDespawnNtf)
+  size_t total_size = 0;
+
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // .Protocol.ChampionFieldInfo champFieldInfo = 3;
+  if (this->_internal_has_champfieldinfo()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+        *champfieldinfo_);
+  }
+
+  // uint64 champID = 1;
+  if (this->_internal_champid() != 0) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::UInt64Size(
+        this->_internal_champid());
+  }
+
+  // uint64 clientTick = 2;
+  if (this->_internal_clienttick() != 0) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::UInt64Size(
+        this->_internal_clienttick());
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    return ::PROTOBUF_NAMESPACE_ID::internal::ComputeUnknownFieldsSize(
+        _internal_metadata_, total_size, &_cached_size_);
+  }
+  int cached_size = ::PROTOBUF_NAMESPACE_ID::internal::ToCachedSize(total_size);
+  SetCachedSize(cached_size);
+  return total_size;
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData SCDespawnNtf::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSizeCheck,
+    SCDespawnNtf::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*SCDespawnNtf::GetClassData() const { return &_class_data_; }
+
+void SCDespawnNtf::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message*to,
+                      const ::PROTOBUF_NAMESPACE_ID::Message&from) {
+  static_cast<SCDespawnNtf *>(to)->MergeFrom(
+      static_cast<const SCDespawnNtf &>(from));
+}
+
+
+void SCDespawnNtf::MergeFrom(const SCDespawnNtf& from) {
+// @@protoc_insertion_point(class_specific_merge_from_start:Protocol.SCDespawnNtf)
+  GOOGLE_DCHECK_NE(&from, this);
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  if (from._internal_has_champfieldinfo()) {
+    _internal_mutable_champfieldinfo()->::Protocol::ChampionFieldInfo::MergeFrom(from._internal_champfieldinfo());
+  }
+  if (from._internal_champid() != 0) {
+    _internal_set_champid(from._internal_champid());
+  }
+  if (from._internal_clienttick() != 0) {
+    _internal_set_clienttick(from._internal_clienttick());
+  }
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void SCDespawnNtf::CopyFrom(const SCDespawnNtf& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:Protocol.SCDespawnNtf)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool SCDespawnNtf::IsInitialized() const {
+  return true;
+}
+
+void SCDespawnNtf::InternalSwap(SCDespawnNtf* other) {
+  using std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  ::PROTOBUF_NAMESPACE_ID::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(SCDespawnNtf, clienttick_)
+      + sizeof(SCDespawnNtf::clienttick_)
+      - PROTOBUF_FIELD_OFFSET(SCDespawnNtf, champfieldinfo_)>(
+          reinterpret_cast<char*>(&champfieldinfo_),
+          reinterpret_cast<char*>(&other->champfieldinfo_));
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata SCDespawnNtf::GetMetadata() const {
+  return ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(
+      &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
+      file_level_metadata_Protocol_2eproto[11]);
 }
 
 // ===================================================================
@@ -2265,25 +3430,25 @@ void CSChatReq::InternalSwap(CSChatReq* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CSChatReq::GetMetadata() const {
   return ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[8]);
+      file_level_metadata_Protocol_2eproto[12]);
 }
 
 // ===================================================================
 
 class SCChatAck::_Internal {
  public:
-  static const ::Protocol::PlayerInfo& playerinfo(const SCChatAck* msg);
+  static const ::Protocol::ChampionFieldInfo& champinfo(const SCChatAck* msg);
 };
 
-const ::Protocol::PlayerInfo&
-SCChatAck::_Internal::playerinfo(const SCChatAck* msg) {
-  return *msg->playerinfo_;
+const ::Protocol::ChampionFieldInfo&
+SCChatAck::_Internal::champinfo(const SCChatAck* msg) {
+  return *msg->champinfo_;
 }
-void SCChatAck::clear_playerinfo() {
-  if (GetArenaForAllocation() == nullptr && playerinfo_ != nullptr) {
-    delete playerinfo_;
+void SCChatAck::clear_champinfo() {
+  if (GetArenaForAllocation() == nullptr && champinfo_ != nullptr) {
+    delete champinfo_;
   }
-  playerinfo_ = nullptr;
+  champinfo_ = nullptr;
 }
 SCChatAck::SCChatAck(::PROTOBUF_NAMESPACE_ID::Arena* arena,
                          bool is_message_owned)
@@ -2302,10 +3467,10 @@ SCChatAck::SCChatAck(const SCChatAck& from)
     message_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, from._internal_message(), 
       GetArenaForAllocation());
   }
-  if (from._internal_has_playerinfo()) {
-    playerinfo_ = new ::Protocol::PlayerInfo(*from.playerinfo_);
+  if (from._internal_has_champinfo()) {
+    champinfo_ = new ::Protocol::ChampionFieldInfo(*from.champinfo_);
   } else {
-    playerinfo_ = nullptr;
+    champinfo_ = nullptr;
   }
   clienttick_ = from.clienttick_;
   // @@protoc_insertion_point(copy_constructor:Protocol.SCChatAck)
@@ -2314,9 +3479,9 @@ SCChatAck::SCChatAck(const SCChatAck& from)
 inline void SCChatAck::SharedCtor() {
 message_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
 ::memset(reinterpret_cast<char*>(this) + static_cast<size_t>(
-    reinterpret_cast<char*>(&playerinfo_) - reinterpret_cast<char*>(this)),
+    reinterpret_cast<char*>(&champinfo_) - reinterpret_cast<char*>(this)),
     0, static_cast<size_t>(reinterpret_cast<char*>(&clienttick_) -
-    reinterpret_cast<char*>(&playerinfo_)) + sizeof(clienttick_));
+    reinterpret_cast<char*>(&champinfo_)) + sizeof(clienttick_));
 }
 
 SCChatAck::~SCChatAck() {
@@ -2329,7 +3494,7 @@ SCChatAck::~SCChatAck() {
 inline void SCChatAck::SharedDtor() {
   GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
   message_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
-  if (this != internal_default_instance()) delete playerinfo_;
+  if (this != internal_default_instance()) delete champinfo_;
 }
 
 void SCChatAck::ArenaDtor(void* object) {
@@ -2349,10 +3514,10 @@ void SCChatAck::Clear() {
   (void) cached_has_bits;
 
   message_.ClearToEmpty();
-  if (GetArenaForAllocation() == nullptr && playerinfo_ != nullptr) {
-    delete playerinfo_;
+  if (GetArenaForAllocation() == nullptr && champinfo_ != nullptr) {
+    delete champinfo_;
   }
-  playerinfo_ = nullptr;
+  champinfo_ = nullptr;
   clienttick_ = uint64_t{0u};
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
@@ -2372,10 +3537,10 @@ const char* SCChatAck::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::
           CHK_(ptr);
         } else goto handle_unusual;
         continue;
-      // .Protocol.PlayerInfo playerInfo = 2;
+      // .Protocol.ChampionFieldInfo champInfo = 2;
       case 2:
         if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 18)) {
-          ptr = ctx->ParseMessage(_internal_mutable_playerinfo(), ptr);
+          ptr = ctx->ParseMessage(_internal_mutable_champinfo(), ptr);
           CHK_(ptr);
         } else goto handle_unusual;
         continue;
@@ -2425,12 +3590,12 @@ failure:
         1, this->_internal_message(), target);
   }
 
-  // .Protocol.PlayerInfo playerInfo = 2;
-  if (this->_internal_has_playerinfo()) {
+  // .Protocol.ChampionFieldInfo champInfo = 2;
+  if (this->_internal_has_champinfo()) {
     target = stream->EnsureSpace(target);
     target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
       InternalWriteMessage(
-        2, _Internal::playerinfo(this), target, stream);
+        2, _Internal::champinfo(this), target, stream);
   }
 
   // uint64 clientTick = 3;
@@ -2462,11 +3627,11 @@ size_t SCChatAck::ByteSizeLong() const {
         this->_internal_message());
   }
 
-  // .Protocol.PlayerInfo playerInfo = 2;
-  if (this->_internal_has_playerinfo()) {
+  // .Protocol.ChampionFieldInfo champInfo = 2;
+  if (this->_internal_has_champinfo()) {
     total_size += 1 +
       ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
-        *playerinfo_);
+        *champinfo_);
   }
 
   // uint64 clientTick = 3;
@@ -2507,8 +3672,8 @@ void SCChatAck::MergeFrom(const SCChatAck& from) {
   if (!from._internal_message().empty()) {
     _internal_set_message(from._internal_message());
   }
-  if (from._internal_has_playerinfo()) {
-    _internal_mutable_playerinfo()->::Protocol::PlayerInfo::MergeFrom(from._internal_playerinfo());
+  if (from._internal_has_champinfo()) {
+    _internal_mutable_champinfo()->::Protocol::ChampionFieldInfo::MergeFrom(from._internal_champinfo());
   }
   if (from._internal_clienttick() != 0) {
     _internal_set_clienttick(from._internal_clienttick());
@@ -2538,15 +3703,15 @@ void SCChatAck::InternalSwap(SCChatAck* other) {
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
       PROTOBUF_FIELD_OFFSET(SCChatAck, clienttick_)
       + sizeof(SCChatAck::clienttick_)
-      - PROTOBUF_FIELD_OFFSET(SCChatAck, playerinfo_)>(
-          reinterpret_cast<char*>(&playerinfo_),
-          reinterpret_cast<char*>(&other->playerinfo_));
+      - PROTOBUF_FIELD_OFFSET(SCChatAck, champinfo_)>(
+          reinterpret_cast<char*>(&champinfo_),
+          reinterpret_cast<char*>(&other->champinfo_));
 }
 
 ::PROTOBUF_NAMESPACE_ID::Metadata SCChatAck::GetMetadata() const {
   return ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[9]);
+      file_level_metadata_Protocol_2eproto[13]);
 }
 
 // @@protoc_insertion_point(namespace_scope)
@@ -2575,6 +3740,18 @@ template<> PROTOBUF_NOINLINE ::Protocol::CSEnterGameReq* Arena::CreateMaybeMessa
 }
 template<> PROTOBUF_NOINLINE ::Protocol::SCEnterGameAck* Arena::CreateMaybeMessage< ::Protocol::SCEnterGameAck >(Arena* arena) {
   return Arena::CreateMessageInternal< ::Protocol::SCEnterGameAck >(arena);
+}
+template<> PROTOBUF_NOINLINE ::Protocol::CSMoveReq* Arena::CreateMaybeMessage< ::Protocol::CSMoveReq >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::Protocol::CSMoveReq >(arena);
+}
+template<> PROTOBUF_NOINLINE ::Protocol::SCMoveNtf* Arena::CreateMaybeMessage< ::Protocol::SCMoveNtf >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::Protocol::SCMoveNtf >(arena);
+}
+template<> PROTOBUF_NOINLINE ::Protocol::SCSpawnNtf* Arena::CreateMaybeMessage< ::Protocol::SCSpawnNtf >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::Protocol::SCSpawnNtf >(arena);
+}
+template<> PROTOBUF_NOINLINE ::Protocol::SCDespawnNtf* Arena::CreateMaybeMessage< ::Protocol::SCDespawnNtf >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::Protocol::SCDespawnNtf >(arena);
 }
 template<> PROTOBUF_NOINLINE ::Protocol::CSChatReq* Arena::CreateMaybeMessage< ::Protocol::CSChatReq >(Arena* arena) {
   return Arena::CreateMessageInternal< ::Protocol::CSChatReq >(arena);

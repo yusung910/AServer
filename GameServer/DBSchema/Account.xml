@@ -2,7 +2,8 @@
 <Account>
     <Table name="Account" desc="계정 테이블">
         <Column name="AccountSeq" type="int" notnull="true" identity="1,1" />
-        <Column name="AccountID" type="varchar(255)" notnull="false" />
+        <Column name="AccountStr" type="varchar(40)" notnull="false" />
+        <Column name="AccountPass" type="varchar(255)" notnull="false" />
         <Column name="AccountStatus" type="int" notnull="false" />
         <Column name="AccountType" type="int" notnull="false" />
         <Column name="LoginPlatformType" type="int" notnull="false" />
@@ -20,7 +21,8 @@
     </Table>
 
     <Procedure name="spInsertAccount">
-        <Param name="@AccountID" type="varchar(255)"/>
+        <Param name="@AccountStr" type="varchar(40)"/>
+        <Param name="@AccountPass" type="varchar(255)"/>
         <Param name="@AccountStatus" type="int"/>
         <Param name="@AccountType" type="int"/>
         <Param name="@LoginPlatformType" type="int"/>
@@ -34,19 +36,19 @@
                 SET NOCOUNT ON;
 
                 -- 같은 AccountID가 이미 있으면 1 반환 (결과셋 없음)
-                IF EXISTS (SELECT 1 FROM dbo.Account WITH (UPDLOCK, HOLDLOCK) WHERE AccountID = @AccountID)
+                IF EXISTS (SELECT 1 FROM dbo.Account WITH (UPDLOCK, HOLDLOCK) WHERE AccountStr = @AccountStr)
                     RETURN 1;
 
                 BEGIN TRY
                     INSERT INTO dbo.Account
                     (
-                        AccountID, AccountStatus, AccountType, LoginPlatformType, ClientType,
+                        AccountStr, AccountPass, AccountStatus, AccountType, LoginPlatformType, ClientType,
                         AppVersion, BuildType, ConnectServerID, IPAddress,
                         CreateDate, UpdateDate
                     )
                     VALUES
                     (
-                        @AccountID, @AccountStatus, @AccountType, @LoginPlatformType, @ClientType,
+                        @AccountStr, @AccountPass, @AccountStatus, @AccountType, @LoginPlatformType, @ClientType,
                         @AppVersion, @BuildType, @ConnectServerID, @IPAddress,
                         GETDATE(), GETDATE()
                     );
@@ -65,11 +67,12 @@
     </Procedure>
 
     <Procedure name="spGetAccount">
-        <Param name="@AccountID" type="varchar(255)"/>
+        <Param name="@AccountStr" type="varchar(255)"/>
+        <Param name="@AccountPass" type="varchar(255)"/>
         <Body>
             <![CDATA[
             SELECT [AccountSeq]
-                  ,[AccountID]
+                  ,[AccountStr]
                   ,[AccountStatus]
                   ,[AccountType]
                   ,[LoginPlatformType]
@@ -81,7 +84,8 @@
                   ,[CreateDate]
                   ,[UpdateDate]
               FROM [Account].[dbo].[Account]
-             WHERE AccountID = @AccountID
+             WHERE AccountStr = @AccountStr
+               AND AccountPass = @AccountPass
 			]]>
         </Body>
     </Procedure>

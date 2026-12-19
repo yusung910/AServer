@@ -87,13 +87,13 @@ public:
     template<int32 N>
     void BindCol(int32 iIdx, WCHAR(&szValue)[N])
     {
-        m_cDBConnection.BindCol(iIdx + 1, szValue, N - 1, &m_iColumnIdx[iIdx]);
+        m_cDBConnection.BindCol(iIdx + 1, szValue, static_cast<int32>(sizeof(WCHAR) * N), &m_iColumnIdx[iIdx]);
         m_iColumnFlag++;
     }
 
     void BindCol(int32 iIdx, WCHAR* szValue, int32 iLen)
     {
-        m_cDBConnection.BindCol(iIdx + 1, szValue, iLen - 1, &m_iColumnIdx[iIdx]);
+        m_cDBConnection.BindCol(iIdx + 1, szValue, static_cast<int32>(sizeof(WCHAR) * iLen), &m_iColumnIdx[iIdx]);
         m_iColumnFlag++;
     }
 

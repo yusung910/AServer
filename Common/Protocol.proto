@@ -69,27 +69,55 @@ message SCHostHelloAck
 
 message CSLoginReq
 {
-	string account = 1;
-	string password = 2;
+	string accountStr = 1;
+	string accountPass = 2;
 }
 
 message SCLoginAck
 {
 	bool isSuccess = 1;
 	string message = 2;
-	PlayerInfo playerInfo = 3;
+	AccountInfo accountInfo = 3;
+	repeated ChampionInfo champList = 4;
 }
 
 message CSEnterGameReq
 {
-	uint64 playerId = 1;
+	uint64 champSeq = 1;
 }
 
 message SCEnterGameAck
 {
 	bool isSuccess = 1;
-	string message = 2;
-	PlayerInfo playerInfo = 3;
+	ChampionInfo champInfo = 2;
+}
+
+message CSMoveReq
+{
+	uint64 champID = 1;
+	uint64 clientTick = 2;
+	ChampionFieldInfo champFieldInfo = 3;
+}
+
+message SCMoveNtf
+{
+	uint64 champID = 1;
+	uint64 clientTick = 2;
+	ChampionFieldInfo champFieldInfo = 3;
+}
+
+message SCSpawnNtf
+{
+	uint64 champID = 1;
+	uint64 clientTick = 2;
+	ChampionFieldInfo champFieldInfo = 3;
+}
+
+message SCDespawnNtf
+{
+	uint64 champID = 1;
+	uint64 clientTick = 2;
+	ChampionFieldInfo champFieldInfo = 3;
 }
 
 message CSChatReq
@@ -102,6 +130,6 @@ message CSChatReq
 message SCChatAck
 {
 	string message = 1;
-	PlayerInfo playerInfo = 2;
+	ChampionFieldInfo champInfo = 2;
 	uint64 clientTick = 3;
 }

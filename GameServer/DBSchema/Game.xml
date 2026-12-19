@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Game>
+    <Table name="Champion" desc="캐릭터 테이블">
+        <Column name="ChampionSeq" type="int" notnull="true" identity="1,1" />
+        <Column name="AccountSeq" type="int" notnull="true" />
+        <Column name="ChampionName" type="varchar(40)" notnull="false" />
+        <Column name="ChampionType" type="int" notnull="false" />
+        <Column name="Strength" type="int" notnull="false" />
+        <Column name="Dexterity" type="int" notnull="false" />
+        <Column name="Intelligence" type="int" notnull="false" />
+        <Column name="Vitality" type="int" notnull="false" />
+        <Column name="CreateDate" type="datetime" notnull="true" />
+        <Column name="UpdateDate" type="datetime" notnull="true" />
+        <Index type="clustered">
+            <PrimaryKey/>
+            <Column name="ChampionSeq" />
+        </Index>
+    </Table>
+
+    <Procedure name="spInsertChampion">
+        <Param name="@AccountSeq" type="int"/>
+        <Param name="@ChampionName" type="varchar(40)"/>
+        <Param name="@ChampionType" type="int"/>
+
+        <Body>
+        <![CDATA[
+            SET NOCOUNT ON;
+
+            BEGIN TRY
+            -- 같은 AccountID가 이미 있으면 1 반환 (결과셋 없음)
+            IF EXISTS (SELECT 1 FROM dbo.Champion WITH (UPDLOCK, HOLDLOCK) WHERE ChampionName = @ChampionName)
+                RETURN 11;
+
+                INSERT INTO dbo.Champion
+                (
+                    AccountSeq, ChampionName, ChampionType, 
+                    Strength, Dexterity, Intelligence, Vitality,
+                    CreateDate, UpdateDate
+                )
+                VALUES
+                (
+                    @AccountSeq, @ChampionName, @ChampionType, 
+                    5, 5, 5, 5,
+                    GETDATE(), GETDATE()
+                );
+            END TRY
+
+            BEGIN CATCH
+                IF ERROR_NUMBER() IN (2601, 2627)   -- 유니크 키 중복
+                    RETURN 1;
+                RETURN -1;                           -- 기타 에러
+            END CATCH
+        ]]>
+        </Body>
+    </Procedure>
+
+    <Procedure name="spGetChampions">
+        <Param name="@AccountSeq" type="int"/>
+        <Param name="@ChampionName" type="varchar(40)"/>
+        <Body>
+            <![CDATA[
+            SELECT [ChampionSeq]
+                  ,[ChampionName]
+                  ,[ChampionType]
+                  ,[Strength]
+                  ,[Dexterity]
+                  ,[Intelligence]
+                  ,[Vitality]
+                  ,[CreateDate]
+                  ,[UpdateDate]
+              FROM [Game].[dbo].[Champion]
+             WHERE AccountSeq = @AccountSeq)
+            ]]>
+        </Body>
+    </Procedure>
+</Game>

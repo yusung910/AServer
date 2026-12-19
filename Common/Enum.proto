@@ -1,10 +1,10 @@
 syntax = "proto3";
 package Protocol;
 
-enum PlayerType
+enum AccountType
 {
-	NONE= 0;
-	PLAYER= 1;
+	NONE = 0;
+	USER = 1;
 	DUMMY = 2;
 	GM = 3;
 }

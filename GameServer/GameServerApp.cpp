@@ -16,6 +16,7 @@
 #include "CSVWriter.h"
 #include "Login.h"
 #include "Lobby.h"
+#include "Zone.h"
 
 enum
 {
@@ -63,6 +64,7 @@ void GameServerApp::Shutdown()
     g_pLobby = nullptr;
     g_pLogin = nullptr;
     g_pSessionManager = nullptr;
+    g_pZone = nullptr;
 }
 
 void GameServerApp::InitConsole()
@@ -102,6 +104,7 @@ void GameServerApp::InitContents()
     ClientPacketHandler::Init();
     g_pLogin = MakeShared<Login>();
     g_pLobby = MakeShared<Lobby>();
+    g_pZone = MakeShared<Zone>();
     g_pSessionManager = MakeShared<PlayerSessionManager>();
 }
 

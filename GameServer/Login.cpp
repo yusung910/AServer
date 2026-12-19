@@ -7,15 +7,25 @@
 
 LoginRef g_pLogin = nullptr;
 
-void Login::OnCSLoginReq(uint64 i64SessionID, String strAccountID)
+void Login::OnCSLoginReq(uint64 i64SessionID, Protocol::CSLoginReq cPkt)
 {
     if (m_setLoggingIn.insert(i64SessionID).second == false)
         return;
 
     DBRow<SP::GetAccount> cRow;
-    cRow.SetAccountID(strAccountID);
+    cRow.SetAccountStr(StringUtils::ToUtf8(cPkt.accountstr()));
+    cRow.SetAccountPass(StringUtils::ToUtf8(cPkt.accountpass()));
 
     RequestDB<SP::GetAccount>(DBType::Account, i64SessionID, cRow, &Login::OnGetAccountResult, i64SessionID);
+}
+
+void Login::RemoveSession(uint64 i64SessionID)
+{
+    auto iterSession = m_setLoggingIn.find(i64SessionID);
+    if (iterSession != m_setLoggingIn.end())
+    {
+        m_setLoggingIn.erase(i64SessionID);
+    }
 }
 
 void Login::OnGetAccountResult(bool bIsSuccess, DBRow<SP::GetAccount>& cRow, uint64 i64SessionID)
@@ -23,8 +33,8 @@ void Login::OnGetAccountResult(bool bIsSuccess, DBRow<SP::GetAccount>& cRow, uin
     if (bIsSuccess == false)
     {
         DBRow<SP::InsertAccount> cInsertRow;
-        cInsertRow.SetAccountID(cRow.GetAccountID());
-
+        cInsertRow.SetAccountStr(cRow.GetAccountStr());
+        cInsertRow.SetAccountPass(cRow.GetAccountPass());
         if (RequestDB<SP::InsertAccount>(DBType::Account, i64SessionID, std::move(cInsertRow), &Login::OnInsertAccountResult, i64SessionID) == false)
         {
             SendLoginAck(i64SessionID, false, 0, nullptr);
@@ -32,40 +42,55 @@ void Login::OnGetAccountResult(bool bIsSuccess, DBRow<SP::GetAccount>& cRow, uin
         return;
     }
 
-    SendLoginAck(i64SessionID, true, cRow.m_iAccountSeq, cRow.GetAccountID());
+    SendLoginAck(i64SessionID, true, cRow.m_iAccountSeq, cRow.GetAccountStr());
 }
 
 void Login::OnInsertAccountResult(bool bIsSuccess, DBRow<SP::InsertAccount>& cRow, uint64 i64SessionID)
 {
-    SendLoginAck(i64SessionID, bIsSuccess, cRow.m_i64Identity, cRow.GetAccountID());
+    SendLoginAck(i64SessionID, bIsSuccess, cRow.m_i64Identity, cRow.GetAccountStr());
 }
 
 void Login::SendLoginAck(uint64 i64SessionID, bool bIsSuccess, int64 i64AccountSeq, const WCHAR* szAccountName)
 {
-    Protocol::SCLoginAck cPkt;
-    cPkt.set_issuccess(bIsSuccess);
-
     if (bIsSuccess)
     {
-        auto strAccountName = StringUtils::ToUtf8(szAccountName);
-        auto pPlayerInfo = cPkt.mutable_playerinfo();
-        pPlayerInfo->set_id(i64AccountSeq);
-        pPlayerInfo->set_name(strAccountName); // szAccountID
-        pPlayerInfo->set_type(Protocol::PlayerType::DUMMY);
-
-
-        PCRef pcPlayer = MakeShared<PC>();
-        pcPlayer->m_ePlayerType = Protocol::PlayerType::DUMMY;
-        pcPlayer->m_iAccountId = i64AccountSeq;
-        pcPlayer->m_iSessionID = i64SessionID;
-        pcPlayer->m_pSession = g_pSessionManager->Find(i64SessionID);
-        pcPlayer->m_strCharacterName = strAccountName;
-
-        g_pLobby->DoAsync([pcPlayer]() {g_pLobby->Enter(pcPlayer); });
+        //로그인이 됐으면 생성된 캐릭터가 있으면 반환한다.
+        DBRow<SP::GetChampions> cChampions;
+        cChampions.m_iAccountSeq = i64AccountSeq;
+        if (RequestDB<SP::GetChampions>(DBType::Game, i64SessionID, std::move(cChampions), &Login::SendChampionList, i64SessionID))
+            return;
     }
 
+    Protocol::SCLoginAck cPkt;
+    cPkt.set_issuccess(bIsSuccess);
     auto pSendBuffer = ClientPacketHandler::MakeSendBuffer(cPkt);
     g_pSessionManager->Send(i64SessionID, pSendBuffer);
 
-    m_setLoggingIn.erase(i64SessionID);
+    RemoveSession(i64SessionID);
+}
+
+void Login::SendChampionList(bool bIsSuccess, Vector<DBRow<SP::GetChampions>>& cRows, uint64 i64SessionID)
+{
+    if (bIsSuccess)
+    {
+        Protocol::SCLoginAck cPkt;
+        cPkt.set_issuccess(bIsSuccess);
+
+        for (DBRow<SP::GetChampions>& cRow : cRows)
+        {
+            Protocol::ChampionInfo* pChamp = cPkt.add_champlist();
+            pChamp->set_champseq(cRow.m_iChampionSeq);
+            pChamp->set_champname(StringUtils::ToUtf8(std::wstring_view(cRow.GetChampionName())));
+            
+            Protocol::ChampionStat* pStat = pChamp->mutable_champstat();
+            pStat->set_strength(cRow.m_iStrength);
+            pStat->set_dexterity(cRow.m_iDexterity);
+            pStat->set_intelligence(cRow.m_iIntelligence);
+            pStat->set_vitality(cRow.m_iVitality);
+
+        }
+        cPkt.set_issuccess(bIsSuccess);
+        auto pSendBuffer = ClientPacketHandler::MakeSendBuffer(cPkt);
+        g_pSessionManager->Send(i64SessionID, pSendBuffer);
+    }
 }

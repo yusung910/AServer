@@ -3,9 +3,38 @@ package Protocol;
 
 import "Enum.proto";
 
-message PlayerInfo
+message AccountInfo
 {
-	uint64 id = 1;
-	string name = 2;
-	PlayerType type = 3;
+	uint64 accountSeq = 1;
+	AccountType accountType = 2;
+}
+
+message ChampionStat
+{
+	uint32	Strength = 1;
+	uint32	Dexterity = 2;
+	uint32	Intelligence = 3;
+	uint32	Vitality = 4;
+}
+
+message ChampionInfo
+{
+	//Todo Stat ...
+	uint64 champSeq = 1;
+	string champName = 2;
+	ChampionStat champStat = 3;	
+}
+
+message PosInfo
+{
+	float x = 1;
+	float y = 2;
+	float z = 3;
+	float yaw = 4;
+}
+
+message ChampionFieldInfo
+{
+	AccountInfo accountInfo = 1;
+	PosInfo champPosInfo = 2;
 }
