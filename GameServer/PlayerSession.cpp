@@ -3,6 +3,7 @@
 #include "PlayerSessionManager.h"
 #include "ClientPacketHandler.h"
 #include "Lobby.h"
+#include "Login.h"
 
 void PlayerSession::OnConnected()
 {
@@ -16,6 +17,12 @@ void PlayerSession::OnDisconnected()
     {
         const uint64 i64SessionID = GetSessionID();
         pLobby->DoAsync([pLobby, i64SessionID]() { pLobby->Leave(i64SessionID); });
+    }
+
+    if (LoginRef pLogin = g_pLogin)
+    {
+        const uint64 i64SessionID = GetSessionID();
+        pLogin->DoAsync([pLogin, i64SessionID]() { pLogin->RemoveSession(i64SessionID); });
     }
 }
 
