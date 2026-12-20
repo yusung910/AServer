@@ -76,11 +76,14 @@ void Login::SendChampionList(bool bIsSuccess, Vector<DBRow<SP::GetChampions>>& c
 {
     Protocol::SCLoginAck cPkt;
     cPkt.set_issuccess(bIsSuccess);
+    auto pcAccountInfo = cPkt.mutable_accountinfo();
     if (bIsSuccess)
     {
-
         for (DBRow<SP::GetChampions>& cRow : cRows)
         {
+            if (pcAccountInfo->accountseq() <= 0)
+                pcAccountInfo->set_accountseq(cRow.m_iAccountSeq);
+
             Protocol::ChampionInfo* pChamp = cPkt.add_champlist();
             pChamp->set_champseq(cRow.m_iChampionSeq);
             pChamp->set_champname(StringUtils::ToUtf8(std::wstring_view(cRow.GetChampionName())));
@@ -93,6 +96,11 @@ void Login::SendChampionList(bool bIsSuccess, Vector<DBRow<SP::GetChampions>>& c
 
         }
     }
+
+    if (bIsSuccess == false)
+        RemoveSession(i64SessionID);
+
+
     cPkt.set_issuccess(bIsSuccess);
     auto pSendBuffer = ClientPacketHandler::MakeSendBuffer(cPkt);
     g_pSessionManager->Send(i64SessionID, pSendBuffer);
