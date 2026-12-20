@@ -15,6 +15,10 @@
             <PrimaryKey/>
             <Column name="ChampionSeq" />
         </Index>
+        <Index type="nonclustered">
+            <UniqueKey/>
+            <Column name="ChampionName" />
+        </Index>
     </Table>
 
     <Procedure name="spInsertChampion">

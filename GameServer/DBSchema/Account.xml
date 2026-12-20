@@ -14,6 +14,10 @@
         <Column name="IPAddress" type="varchar(45)" notnull="true" default ="''"/>
         <Column name="CreateDate" type="datetime" notnull="true" />
         <Column name="UpdateDate" type="datetime" notnull="true" />
+        <Index type="clustered">
+            <PrimaryKey/>
+            <Column name="AccountSeq" />
+        </Index>
         <Index type="nonclustered">
             <UniqueKey/>
             <Column name="AccountStr" />
