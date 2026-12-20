@@ -3,7 +3,7 @@
     <Table name="Champion" desc="캐릭터 테이블">
         <Column name="ChampionSeq" type="int" notnull="true" identity="1,1" />
         <Column name="AccountSeq" type="int" notnull="true" />
-        <Column name="ChampionName" type="varchar(40)" notnull="false" />
+        <Column name="ChampionName" type="varchar(40)" notnull="true" />
         <Column name="ChampionType" type="int" notnull="false" />
         <Column name="Strength" type="int" notnull="false" />
         <Column name="Dexterity" type="int" notnull="false" />

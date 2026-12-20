@@ -2,7 +2,7 @@
 <Account>
     <Table name="Account" desc="계정 테이블">
         <Column name="AccountSeq" type="int" notnull="true" identity="1,1" />
-        <Column name="AccountStr" type="varchar(40)" notnull="false" />
+        <Column name="AccountStr" type="varchar(40)" notnull="true" />
         <Column name="AccountPass" type="varchar(255)" notnull="false" />
         <Column name="AccountStatus" type="int" notnull="false" />
         <Column name="AccountType" type="int" notnull="false" />
@@ -14,9 +14,9 @@
         <Column name="IPAddress" type="varchar(45)" notnull="true" default ="''"/>
         <Column name="CreateDate" type="datetime" notnull="true" />
         <Column name="UpdateDate" type="datetime" notnull="true" />
-        <Index type="clustered">
-            <PrimaryKey/>
-            <Column name="AccountSeq" />
+        <Index type="nonclustered">
+            <UniqueKey/>
+            <Column name="AccountStr" />
         </Index>
     </Table>
 

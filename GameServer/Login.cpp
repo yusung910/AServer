@@ -59,6 +59,8 @@ void Login::SendLoginAck(uint64 i64SessionID, bool bIsSuccess, int64 i64AccountS
         cChampions.m_iAccountSeq = i64AccountSeq;
         if (RequestDB<SP::GetChampions>(DBType::Game, i64SessionID, std::move(cChampions), &Login::SendChampionList, i64SessionID, i64AccountSeq))
             return;
+
+        bIsSuccess = false;
     }
 
     Protocol::SCLoginAck cPkt;
