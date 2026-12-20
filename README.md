@@ -312,6 +312,9 @@ Tools\ProcedureGenerator\GenerateProcedure.bat
 
 #### Chat 브로드캐스트
 
+> 아래 측정에 사용한 코드: [portfolio-v1.0.0](https://github.com/yusung910/AServer/tree/portfolio-v1.0.0)
+> 현재 `main`은 채팅을 Zone 구조로 옮기는 작업을 진행 중입니다.
+
 **개선 전: Lobby 액터 단일 스레드 브로드캐스트** (IOCP 워커 5)
 
 | 동시 접속 | 송신 주기 | 필요 전달 수<br>(초당) | 실제 수신<br>(초당, 15 ~ 60초 평균) | 평균 지연<br>(10초 → 60초) | 서버 CPU<br>평균 | 서버 PC<br>전체 CPU | 서버 메모리 |
