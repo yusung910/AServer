@@ -27,7 +27,7 @@ ServerCore 라이브러리 · GameServer · 부하 테스트용 DummyClient
 | **안정성** | 크래시 덤프, CPU / 메모리 모니터링, 단계별 종료 처리 |
 | **검증** | 자체 부하 테스트 도구 (RTT p50 / p99 측정) |
 | **성능** | Release 기준 5,000명 동시 접속 Ping p99 2.5 ms, 서버 CPU 3.7 %<br>Chat 브로드캐스트 병렬화로 3,000명 처리량 8.7배 |
-| **트러블슈팅** | 덤프 분석 기반 메모리 할당기 버그 2건, 고부하 네트워크 중단 원인 추적 → [상세](#트러블슈팅) |
+| **트러블슈팅** | 장애 6건 추적: 덤프 분석 기반 메모리 할당기 버그 2건, 고부하 네트워크 중단 등 → [상세](#트러블슈팅) |
 
 <br>
 
@@ -175,8 +175,7 @@ AServer
 ├─ ServerCore/        네트워크, 메모리, 락, Task, DB, 덤프 / 모니터링 (static lib)
 ├─ Common/            Protobuf 정의 (.proto) 및 생성 코드 (static lib)
 ├─ GameServer/        게임 서버 (Login, Lobby, PlayerSession ...)
-│   ├─ Config/        DBConfig.example.xml
-│   └─ DBSchema/      Account.xml, Game.xml (DB 스키마)
+│   └─ Config/        DBConfig.example.xml, Account.xml (DB 스키마)
 ├─ DummyClient/       부하 테스트 클라이언트 (DummyConfig.xml, DummyStats)
 ├─ Tools/
 │   ├─ PacketGenerator/
@@ -217,7 +216,7 @@ AServer
 ### DB 설정
 
 1. `GameServer/Config/DBConfig.example.xml` → `DBConfig.xml` 복사
-2. 접속 정보 (Driver, DBName, UID, PWD, IP, PORT), 스키마 파일 (`DBSchemaFile`, 예: `DBSchema/Account.xml`) 입력
+2. 접속 정보 (Driver, DBName, UID, PWD, IP, PORT), 스키마 파일 (`DBSchemaFile`) 입력
 3. 서버 시작 시 스키마 파일 (예: `Account.xml`) 기준 테이블 / 인덱스 / 프로시저 자동 동기화
 
 > [!IMPORTANT]
@@ -364,13 +363,17 @@ Tools\ProcedureGenerator\GenerateProcedure.bat
 | 1,000 | 처리율 (실제 / 필요) | 63 % | **100 %** | 병목 해소 |
 | 1,000 | 60초 시점 평균 지연 | 23.5 초 | **42 ms** | 지연 누적 제거 |
 | 3,000 | 실제 수신 (초당) | 21.3만 | **185.4만** | **8.7배** |
-| 3,000 | 서버 CPU | 30.6 % (1코어) | 85.7 % (4코어) | 멀티코어 활용 |
+| 3,000 | 60초 시점 평균 지연 | 51.7 초 | 19.6 초 | 감소, 지연 누적은 남음 |
+| 3,000 | 서버 CPU | 30.6 % (1.2코어) | 85.7 % (3.4코어) | 멀티코어 활용 |
+
+- 동일 장비, 동일 부하 조건에서 비교 (IOCP 워커 수는 5 → 4로 변경)
+- 5,000명은 과부하로 비교에서 제외 (아래 "과부하 시 확인된 문제" 참고)
 
 **분석**
 
 - 1,000명: 필요량 전량 처리, 60초 동안 지연 약 40 ms 유지
 - 1,000명 서버 CPU 동일 수준 (32.1 → 31.4 %), 단일 코어 대기열 해소로 처리량 1.6배
-- 3,000명: 처리량 8.7배, 서버 PC 전체 CPU 98 % → 병목이 서버 코드에서 장비 CPU로 이동
+- 3,000명: 처리량 8.7배, 서버 PC 전체 CPU 98 % → 병목이 서버 코드에서 장비 CPU · 네트워크로 이동
 - 3,000명 전송량: 초당 185만 건 × 약 54바이트 ≈ 800 Mbps → 1 GbE 실사용 한계 (약 940 Mbps) 근접
 - 추가 처리량 확보 수단: CPU / NIC 사양 상향 또는 전달 범위 축소 (채널 / AOI)
 
@@ -399,7 +402,8 @@ Tools\ProcedureGenerator\GenerateProcedure.bat
 | 2 | 1번 수정 후 세션 정리 시 크래시 | Stomp Allocator 해제 주소 오류 |
 | 3 | 프로세스 종료 시 크래시 | `thread_local`과 전역 객체 소멸 순서 |
 | 4 | 원격 배포 직후 크래시 | 설정 파일 누락, 작업 디렉터리 차이 |
-| 5 | 부하 테스트 중 전원 수신 중단 | 에러 처리 경로 문자열 버그, 서버 NIC 리셋 |
+| 5 | 부하 테스트 중 전원 수신 중단 | 서버 NIC 리셋 (조사 중 에러 처리 경로 문자열 버그 별도 발견) |
+| 6 | Release 빌드 전용 시작 크래시 | 전역 객체 정적 초기화 순서 |
 
 <br>
 
@@ -514,9 +518,13 @@ Tools\ProcedureGenerator\GenerateProcedure.bat
    - NIC 리셋 5회 = 수신 중단 5회
 5. 송신 에러 처리 경로 `Session::HandleError`의 문자열 버그 발견
 
-**원인**
+**직접 원인**
 
 - 서버 NIC 무응답 및 드라이버 리셋 → 네트워크 단절 → TCP 재전송 한도 초과로 전체 연결 종료
+- NIC가 무응답이 된 근본 원인은 미확인
+
+**함께 발견한 코드 버그**
+
 - `HandleError`의 문자열 결합 대신 **포인터 덧셈**
 
 ```cpp
@@ -526,9 +534,10 @@ Disconnect((L"HandleError : " + std::to_wstring(iErrorCode)).c_str());     // �
 
 - 송신 에러 (예: 10055) 발생 시 문자열 범위 밖 메모리 참조
 
-**해결**
+**조치 및 결과**
 
-- `HandleError` 수정 후 동일 조건 (3,000명, 5,000명) 재현 없음
+- `HandleError` 문자열 결합 수정
+- 수정 후 3,000명, 5,000명 테스트에서 수신 중단 재현 없음 (문자열 버그와 NIC 리셋의 인과관계는 미확인)
 - NIC 점검 항목 유지: 절전 기능 (EEE / Green Ethernet), Large Send Offload 비활성화, 드라이버 교체
 
 **교훈**
@@ -537,6 +546,24 @@ Disconnect((L"HandleError : " + std::to_wstring(iErrorCode)).c_str());     // �
 - 서버 / 클라이언트 / OS 로그 시간축 정렬을 통한 프로그램 외부 원인 식별
 - 양측 동시, 일정 시간 후 연결 종료 시 TCP 재전송 타임아웃 의심
 - 에러 처리 경로의 잠복 버그는 고부하 상황에서만 발현
+
+<br>
+
+### 6. Release 빌드 전용 시작 크래시
+
+**문제**
+
+- Debug 빌드 정상, Release 빌드에서만 서버 시작 시 크래시
+
+**원인**
+
+- 전역 `SessionManager`의 map이 생성자에서 메모리 풀 할당 요청
+- 메모리 풀 생성 전에 호출되어 `nullptr` 접근 (전역 객체 정적 초기화 순서)
+- Debug 빌드는 해당 경로에서 풀 멤버에 접근하지 않아 문제가 드러나지 않음
+
+**해결**
+
+- 전역 객체의 정적 생성 제거, `main` 진입 후 명시적 생성으로 변경
 
 <br>
 
