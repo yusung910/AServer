@@ -57,7 +57,7 @@ void Login::SendLoginAck(uint64 i64SessionID, bool bIsSuccess, int64 i64AccountS
         //로그인이 됐으면 생성된 캐릭터가 있으면 반환한다.
         DBRow<SP::GetChampions> cChampions;
         cChampions.m_iAccountSeq = i64AccountSeq;
-        if (RequestDB<SP::GetChampions>(DBType::Game, i64SessionID, std::move(cChampions), &Login::SendChampionList, i64SessionID))
+        if (RequestDB<SP::GetChampions>(DBType::Game, i64SessionID, std::move(cChampions), &Login::SendChampionList, i64SessionID, i64AccountSeq))
             return;
     }
 
@@ -72,18 +72,16 @@ void Login::SendLoginAck(uint64 i64SessionID, bool bIsSuccess, int64 i64AccountS
     RemoveSession(i64SessionID);
 }
 
-void Login::SendChampionList(bool bIsSuccess, Vector<DBRow<SP::GetChampions>>& cRows, uint64 i64SessionID)
+void Login::SendChampionList(bool bIsSuccess, Vector<DBRow<SP::GetChampions>>& cRows, uint64 i64SessionID, uint64 i64AccountSeq)
 {
     Protocol::SCLoginAck cPkt;
     cPkt.set_issuccess(bIsSuccess);
     auto pcAccountInfo = cPkt.mutable_accountinfo();
+    pcAccountInfo->set_accountseq(i64AccountSeq);
     if (bIsSuccess)
     {
         for (DBRow<SP::GetChampions>& cRow : cRows)
         {
-            if (pcAccountInfo->accountseq() <= 0)
-                pcAccountInfo->set_accountseq(cRow.m_iAccountSeq);
-
             Protocol::ChampionInfo* pChamp = cPkt.add_champlist();
             pChamp->set_champseq(cRow.m_iChampionSeq);
             pChamp->set_champname(StringUtils::ToUtf8(std::wstring_view(cRow.GetChampionName())));
