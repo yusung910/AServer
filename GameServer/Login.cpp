@@ -63,6 +63,9 @@ void Login::SendLoginAck(uint64 i64SessionID, bool bIsSuccess, int64 i64AccountS
 
     Protocol::SCLoginAck cPkt;
     cPkt.set_issuccess(bIsSuccess);
+    auto pcAccountInfo = cPkt.mutable_accountinfo();
+    pcAccountInfo->set_accountseq(i64AccountSeq);
+
     auto pSendBuffer = ClientPacketHandler::MakeSendBuffer(cPkt);
     g_pSessionManager->Send(i64SessionID, pSendBuffer);
 
@@ -71,10 +74,10 @@ void Login::SendLoginAck(uint64 i64SessionID, bool bIsSuccess, int64 i64AccountS
 
 void Login::SendChampionList(bool bIsSuccess, Vector<DBRow<SP::GetChampions>>& cRows, uint64 i64SessionID)
 {
+    Protocol::SCLoginAck cPkt;
+    cPkt.set_issuccess(bIsSuccess);
     if (bIsSuccess)
     {
-        Protocol::SCLoginAck cPkt;
-        cPkt.set_issuccess(bIsSuccess);
 
         for (DBRow<SP::GetChampions>& cRow : cRows)
         {
@@ -89,8 +92,8 @@ void Login::SendChampionList(bool bIsSuccess, Vector<DBRow<SP::GetChampions>>& c
             pStat->set_vitality(cRow.m_iVitality);
 
         }
-        cPkt.set_issuccess(bIsSuccess);
-        auto pSendBuffer = ClientPacketHandler::MakeSendBuffer(cPkt);
-        g_pSessionManager->Send(i64SessionID, pSendBuffer);
     }
+    cPkt.set_issuccess(bIsSuccess);
+    auto pSendBuffer = ClientPacketHandler::MakeSendBuffer(cPkt);
+    g_pSessionManager->Send(i64SessionID, pSendBuffer);
 }

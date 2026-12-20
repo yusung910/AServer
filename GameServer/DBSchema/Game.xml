@@ -69,7 +69,7 @@
                   ,[CreateDate]
                   ,[UpdateDate]
               FROM [Game].[dbo].[Champion]
-             WHERE AccountSeq = @AccountSeq)
+             WHERE AccountSeq = @AccountSeq
             ]]>
         </Body>
     </Procedure>
