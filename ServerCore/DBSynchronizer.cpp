@@ -457,7 +457,11 @@ void DBSynchronizer::ExecuteUpdateQueries()
 		for (String& strQuery : m_arrUpdateQueries[iStep])
 		{
 			m_cDBConnection.Unbind();
-			ASSERT_CRASH(m_cDBConnection.Execute(strQuery.c_str()));
+            if (m_cDBConnection.Execute(strQuery.c_str()) == false)
+            {
+                g_pConsoleLog->WriteStdOut(Color::RED, L"DB Sync Failed : %s\n", strQuery.c_str());
+                CRASH("DB_SYNC_FAILED");
+            }
 		}
 	}
 }
