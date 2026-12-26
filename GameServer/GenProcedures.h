@@ -152,9 +152,13 @@ struct FInsertChampion
     }
     const WCHAR* GetChampionName() const { return m_szChampionName; }
     int64 m_i64AccountSeq = 0;
-    WCHAR m_szChampionName[41] = {};
-    int32 m_iChampionType = 0;
-    OUT int64 m_i64Identity = 0;
+    OUT int32 m_iChampionSeq = 0;
+    OUT WCHAR m_szChampionName[41] = {};
+    OUT int32 m_iChampionType = 0;
+    OUT int32 m_iStrength = 0;
+    OUT int32 m_iDexterity = 0;
+    OUT int32 m_iIntelligence = 0;
+    OUT int32 m_iVitality = 0;
 };
 
 struct FGetChampions
@@ -346,7 +350,7 @@ namespace SP
     private:
     };
 
-    class InsertChampion : public DBBind<3,1>
+    class InsertChampion : public DBBind<3,7>
     {
     public:
     using RowType = FInsertChampion;
@@ -359,7 +363,13 @@ namespace SP
     	void In_ChampionName(const WCHAR* v, int32 count) { BindParam(1, v, count); };
     	void In_ChampionType(int32& v) { BindParam(2, v); };
     	void In_ChampionType(int32&& v) { _championType = std::move(v); BindParam(2, _championType); };
-    	void Out_Identity(OUT int64& v) { BindCol(0, v); };
+    	void Out_ChampionSeq(OUT int32& v) { BindCol(0, v); };
+    	template<int32 N> void Out_ChampionName(OUT WCHAR(&v)[N]) { BindCol(1, v); };
+    	void Out_ChampionType(OUT int32& v) { BindCol(2, v); };
+    	void Out_Strength(OUT int32& v) { BindCol(3, v); };
+    	void Out_Dexterity(OUT int32& v) { BindCol(4, v); };
+    	void Out_Intelligence(OUT int32& v) { BindCol(5, v); };
+    	void Out_Vitality(OUT int32& v) { BindCol(6, v); };
 
     	// bind every param from struct (struct must stay alive until Execute)
     	void In_Row(FInsertChampion& row)
@@ -372,7 +382,13 @@ namespace SP
     	// bind every result column to struct (filled on Fetch)
     	void Out_Row(OUT FInsertChampion& row)
     	{
-    		BindCol(0, row.m_i64Identity);
+    		BindCol(0, row.m_iChampionSeq);
+    		BindCol(1, row.m_szChampionName);
+    		BindCol(2, row.m_iChampionType);
+    		BindCol(3, row.m_iStrength);
+    		BindCol(4, row.m_iDexterity);
+    		BindCol(5, row.m_iIntelligence);
+    		BindCol(6, row.m_iVitality);
     	}
 
     private:

@@ -76,6 +76,7 @@ bool Handle_CSCreateChampionReq(PacketSessionRef& pSession, Protocol::CSCreateCh
     if (pSession == nullptr)
         return false;
 
-    //g_pLobby->
+    const uint64 i64SessionID = pSession->GetSessionID();
+    g_pLobby->DoAsync([i64SessionID, cPkt]() { g_pLobby->RequestChampionCreate(i64SessionID, cPkt); });
     return true;
 }

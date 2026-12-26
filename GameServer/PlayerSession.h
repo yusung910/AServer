@@ -13,15 +13,24 @@ public:
     virtual void OnRecvPacket(BYTE* pBuffer, int32 iLen) override;
     virtual void OnSend(int32 iLen) override;
 
+    uint64 GetDBKey()
+    {
+        const uint64 ui64Seq = m_i64AccountSeq.load();
+        if (ui64Seq > 0)
+            return ui64Seq;
+
+        return GetSessionID();
+    }
+
 public:
     bool TryBeginLogin();
-    void CompleteLogin(int64 i64Seq);
+    void CompleteLogin(uint64 i64Seq);
     void FailLogin();
 
     ESessionState GetState() { return m_eState.load(); }
-    int64 GetAccountSeq() { return m_i64AccountSeq.load(); }
+    uint64 GetAccountSeq() { return m_i64AccountSeq.load(); }
 
 private:
     Atomic<ESessionState> m_eState = ESessionState::Connected;
-    Atomic<int64> m_i64AccountSeq = 0;
+    Atomic<uint64> m_i64AccountSeq = 0;
 };

@@ -88,9 +88,9 @@ message CSCreateChampionReq
 
 message SCCreateChampionAck
 {
-	ChampionInfo champInfo = 1;
+	bool isSuccess = 1;
+	ChampionInfo champInfo = 2;
 }
-
 
 message CSEnterGameReq
 {

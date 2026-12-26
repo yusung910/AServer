@@ -21,7 +21,7 @@ void Login::OnCSLoginReq(const PlayerSessionRef& pPlayerSession, Protocol::CSLog
 
     if (pPlayerSession->TryBeginLogin())
     {
-        if (RequestDB<SP::GetAccount>(DBType::Account, pPlayerSession->GetSessionID(), cRow, &Login::OnGetAccountResult, ui64SessionID) == false)
+        if (RequestDB<SP::GetAccount>(DBType::Account, pPlayerSession, cRow, &Login::OnGetAccountResult, ui64SessionID) == false)
             SendLoginAck(ui64SessionID, false, 0, nullptr);
     }
 
@@ -29,12 +29,16 @@ void Login::OnCSLoginReq(const PlayerSessionRef& pPlayerSession, Protocol::CSLog
 
 void Login::OnGetAccountResult(bool bIsSuccess, DBRow<SP::GetAccount>& cRow, uint64 i64SessionID)
 {
+    auto pPlayerSession = g_pSessionManager->Find(i64SessionID);
+    if (pPlayerSession == nullptr)
+        return;
+
     if (bIsSuccess == false)
     {
         DBRow<SP::InsertAccount> cInsertRow;
         cInsertRow.SetAccountStr(cRow.GetAccountStr());
         cInsertRow.SetAccountPass(cRow.GetAccountPass());
-        if (RequestDB<SP::InsertAccount>(DBType::Account, i64SessionID, std::move(cInsertRow), &Login::OnInsertAccountResult, i64SessionID) == false)
+        if (RequestDB<SP::InsertAccount>(DBType::Account, pPlayerSession, std::move(cInsertRow), &Login::OnInsertAccountResult, i64SessionID) == false)
         {
             SendLoginAck(i64SessionID, false, 0, nullptr);
         }

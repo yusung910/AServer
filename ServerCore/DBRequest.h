@@ -4,8 +4,8 @@
 #include "DBTask.h"
 
 template<typename SPType, typename OwnerType, typename... FnArgs, typename... CallArgs>
-bool TaskQueue::RequestDB(DBType eType, uint64 i64Key, DBRow<SPType> cRow,
-    void (OwnerType::* fnCallback)(bool, DBRow<SPType>&, FnArgs...), CallArgs&&... args)
+bool TaskQueue::RequestDB(DBType eType, const SessionRef& pSession, DBRow<SPType> cRow,
+    void (OwnerType::* fnCallback)(bool, DBRow<SPType>&, uint64, FnArgs...), CallArgs&&... args)
 {
     auto pRow = MakeShared<DBRow<SPType>>(std::move(cRow));
     auto funcDBWork = [pRow](DBConnection* pcDBConn) -> bool
@@ -27,17 +27,19 @@ bool TaskQueue::RequestDB(DBType eType, uint64 i64Key, DBRow<SPType> cRow,
         };
 
     TaskQueueRef pOwner = shared_from_this();
-    auto funcCallback = [pOwner, pRow, fnCallback, ...captured = std::forward<CallArgs>(args)](bool bIsSuccess) mutable
+    const uint64 i64SessionID = pSession->GetSessionID();   //
+    auto funcCallback = [pOwner, pRow, fnCallback, i64SessionID, ...captured = std::forward<CallArgs>(args)](bool bIsSuccess) mutable
         {
             OwnerType* pcOwner = static_cast<OwnerType*>(pOwner.get());
-            (pcOwner->*fnCallback)(bIsSuccess, *pRow, captured...);
+            (pcOwner->*fnCallback)(bIsSuccess, *pRow, i64SessionID, captured...);
         };
 
-    return PushDBTask(eType, i64Key, MakeShared<DBTask>(pOwner, funcDBWork, funcCallback));
+    return PushDBTask(eType, i64SessionID, MakeShared<DBTask>(pOwner, funcDBWork, funcCallback));
 }
 
 template<typename SPType, typename OwnerType, typename ...FnArgs, typename ...CallArgs>
-bool TaskQueue::RequestDB(DBType eType, uint64 i64Key, DBRow<SPType> cParam, void(OwnerType::* fnCallback)(bool, Vector<DBRow<SPType>>&, FnArgs...), CallArgs && ...args)
+bool TaskQueue::RequestDB(DBType eType, const SessionRef& pSession, DBRow<SPType> cParam
+    , void(OwnerType::* fnCallback)(bool, Vector<DBRow<SPType>>&, uint64, FnArgs...), CallArgs && ...args)
 {
     auto pRows = MakeShared<Vector<DBRow<SPType>>>();
     auto funcDBWork = [cParam, pRows](DBConnection* pcDBConn) -> bool
@@ -60,10 +62,11 @@ bool TaskQueue::RequestDB(DBType eType, uint64 i64Key, DBRow<SPType> cParam, voi
         };
 
     TaskQueueRef pOwner = shared_from_this();
-    auto funcCallback = [pOwner, pRows, fnCallback, ...captured = std::forward<CallArgs>(args)](bool bIsSuccess) mutable
+    const uint64 i64SessionID = pSession->GetSessionID();   //
+    auto funcCallback = [pOwner, pRows, fnCallback, i64SessionID, ...captured = std::forward<CallArgs>(args)](bool bIsSuccess) mutable
         {
             OwnerType* pcOwner = static_cast<OwnerType*>(pOwner.get());
-            (pcOwner->*fnCallback)(bIsSuccess, *pRows, captured...);
+            (pcOwner->*fnCallback)(bIsSuccess, *pRows, i64SessionID, captured...);
         };
     return PushDBTask(eType, i64Key, MakeShared<DBTask>(pOwner, funcDBWork, funcCallback));
 }

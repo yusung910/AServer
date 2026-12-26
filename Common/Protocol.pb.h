@@ -1301,9 +1301,10 @@ class SCCreateChampionAck final :
   // accessors -------------------------------------------------------
 
   enum : int {
-    kChampInfoFieldNumber = 1,
+    kChampInfoFieldNumber = 2,
+    kIsSuccessFieldNumber = 1,
   };
-  // .Protocol.ChampionInfo champInfo = 1;
+  // .Protocol.ChampionInfo champInfo = 2;
   bool has_champinfo() const;
   private:
   bool _internal_has_champinfo() const;
@@ -1321,6 +1322,15 @@ class SCCreateChampionAck final :
       ::Protocol::ChampionInfo* champinfo);
   ::Protocol::ChampionInfo* unsafe_arena_release_champinfo();
 
+  // bool isSuccess = 1;
+  void clear_issuccess();
+  bool issuccess() const;
+  void set_issuccess(bool value);
+  private:
+  bool _internal_issuccess() const;
+  void _internal_set_issuccess(bool value);
+  public:
+
   // @@protoc_insertion_point(class_scope:Protocol.SCCreateChampionAck)
  private:
   class _Internal;
@@ -1329,6 +1339,7 @@ class SCCreateChampionAck final :
   typedef void InternalArenaConstructable_;
   typedef void DestructorSkippable_;
   ::Protocol::ChampionInfo* champinfo_;
+  bool issuccess_;
   mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   friend struct ::TableStruct_Protocol_2eproto;
 };
@@ -3137,7 +3148,27 @@ inline void CSCreateChampionReq::set_allocated_champinfo(::Protocol::ChampionInf
 
 // SCCreateChampionAck
 
-// .Protocol.ChampionInfo champInfo = 1;
+// bool isSuccess = 1;
+inline void SCCreateChampionAck::clear_issuccess() {
+  issuccess_ = false;
+}
+inline bool SCCreateChampionAck::_internal_issuccess() const {
+  return issuccess_;
+}
+inline bool SCCreateChampionAck::issuccess() const {
+  // @@protoc_insertion_point(field_get:Protocol.SCCreateChampionAck.isSuccess)
+  return _internal_issuccess();
+}
+inline void SCCreateChampionAck::_internal_set_issuccess(bool value) {
+  
+  issuccess_ = value;
+}
+inline void SCCreateChampionAck::set_issuccess(bool value) {
+  _internal_set_issuccess(value);
+  // @@protoc_insertion_point(field_set:Protocol.SCCreateChampionAck.isSuccess)
+}
+
+// .Protocol.ChampionInfo champInfo = 2;
 inline bool SCCreateChampionAck::_internal_has_champinfo() const {
   return this != internal_default_instance() && champinfo_ != nullptr;
 }

@@ -48,8 +48,16 @@
                     GETDATE(), GETDATE()
                 );
 
-                -- 생성된 ChampionSeq를 결과셋으로 반환 (C++: Out_Identity)
-                SELECT SCOPE_IDENTITY();
+                -- 생성된 캐릭터 정보를 결과셋으로 반환
+                SELECT [ChampionSeq]
+                      ,[ChampionName]
+                      ,[ChampionType]
+                      ,[Strength]
+                      ,[Dexterity]
+                      ,[Intelligence]
+                      ,[Vitality]
+                  FROM dbo.Champion
+                 WHERE ChampionSeq = SCOPE_IDENTITY();
                 RETURN 0;
             END TRY
 
