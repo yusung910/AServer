@@ -520,8 +520,9 @@ class ChampionInfo final :
 
   enum : int {
     kChampNameFieldNumber = 2,
-    kChampStatFieldNumber = 3,
+    kChampStatFieldNumber = 4,
     kChampSeqFieldNumber = 1,
+    kChampTypeFieldNumber = 3,
   };
   // string champName = 2;
   void clear_champname();
@@ -537,7 +538,7 @@ class ChampionInfo final :
   std::string* _internal_mutable_champname();
   public:
 
-  // .Protocol.ChampionStat champStat = 3;
+  // .Protocol.ChampionStat champStat = 4;
   bool has_champstat() const;
   private:
   bool _internal_has_champstat() const;
@@ -564,6 +565,15 @@ class ChampionInfo final :
   void _internal_set_champseq(::PROTOBUF_NAMESPACE_ID::uint64 value);
   public:
 
+  // uint32 champType = 3;
+  void clear_champtype();
+  ::PROTOBUF_NAMESPACE_ID::uint32 champtype() const;
+  void set_champtype(::PROTOBUF_NAMESPACE_ID::uint32 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::uint32 _internal_champtype() const;
+  void _internal_set_champtype(::PROTOBUF_NAMESPACE_ID::uint32 value);
+  public:
+
   // @@protoc_insertion_point(class_scope:Protocol.ChampionInfo)
  private:
   class _Internal;
@@ -574,6 +584,7 @@ class ChampionInfo final :
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr champname_;
   ::Protocol::ChampionStat* champstat_;
   ::PROTOBUF_NAMESPACE_ID::uint64 champseq_;
+  ::PROTOBUF_NAMESPACE_ID::uint32 champtype_;
   mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   friend struct ::TableStruct_Struct_2eproto;
 };
@@ -1122,7 +1133,27 @@ inline void ChampionInfo::set_allocated_champname(std::string* champname) {
   // @@protoc_insertion_point(field_set_allocated:Protocol.ChampionInfo.champName)
 }
 
-// .Protocol.ChampionStat champStat = 3;
+// uint32 champType = 3;
+inline void ChampionInfo::clear_champtype() {
+  champtype_ = 0u;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint32 ChampionInfo::_internal_champtype() const {
+  return champtype_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint32 ChampionInfo::champtype() const {
+  // @@protoc_insertion_point(field_get:Protocol.ChampionInfo.champType)
+  return _internal_champtype();
+}
+inline void ChampionInfo::_internal_set_champtype(::PROTOBUF_NAMESPACE_ID::uint32 value) {
+  
+  champtype_ = value;
+}
+inline void ChampionInfo::set_champtype(::PROTOBUF_NAMESPACE_ID::uint32 value) {
+  _internal_set_champtype(value);
+  // @@protoc_insertion_point(field_set:Protocol.ChampionInfo.champType)
+}
+
+// .Protocol.ChampionStat champStat = 4;
 inline bool ChampionInfo::_internal_has_champstat() const {
   return this != internal_default_instance() && champstat_ != nullptr;
 }

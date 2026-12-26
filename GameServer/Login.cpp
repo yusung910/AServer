@@ -4,28 +4,27 @@
 #include "Lobby.h"
 #include "PlayerSessionManager.h"
 #include "ClientPacketHandler.h"
+#include "PlayerSession.h"
 
 LoginRef g_pLogin = nullptr;
 
-void Login::OnCSLoginReq(uint64 i64SessionID, Protocol::CSLoginReq cPkt)
+void Login::OnCSLoginReq(const PlayerSessionRef& pPlayerSession, Protocol::CSLoginReq cPkt)
 {
-    if (m_setLoggingIn.insert(i64SessionID).second == false)
+    if (pPlayerSession == nullptr)
         return;
 
     DBRow<SP::GetAccount> cRow;
     cRow.SetAccountStr(StringUtils::ToUtf8(cPkt.accountstr()));
     cRow.SetAccountPass(StringUtils::ToUtf8(cPkt.accountpass()));
 
-    RequestDB<SP::GetAccount>(DBType::Account, i64SessionID, cRow, &Login::OnGetAccountResult, i64SessionID);
-}
+    uint64 ui64SessionID = pPlayerSession->GetSessionID();
 
-void Login::RemoveSession(uint64 i64SessionID)
-{
-    auto iterSession = m_setLoggingIn.find(i64SessionID);
-    if (iterSession != m_setLoggingIn.end())
+    if (pPlayerSession->TryBeginLogin())
     {
-        m_setLoggingIn.erase(i64SessionID);
+        if (RequestDB<SP::GetAccount>(DBType::Account, pPlayerSession->GetSessionID(), cRow, &Login::OnGetAccountResult, ui64SessionID) == false)
+            SendLoginAck(ui64SessionID, false, 0, nullptr);
     }
+
 }
 
 void Login::OnGetAccountResult(bool bIsSuccess, DBRow<SP::GetAccount>& cRow, uint64 i64SessionID)
@@ -42,7 +41,7 @@ void Login::OnGetAccountResult(bool bIsSuccess, DBRow<SP::GetAccount>& cRow, uin
         return;
     }
 
-    SendLoginAck(i64SessionID, true, cRow.m_iAccountSeq, cRow.GetAccountStr());
+    SendLoginAck(i64SessionID, true, cRow.m_i64AccountSeq, cRow.GetAccountStr());
 }
 
 void Login::OnInsertAccountResult(bool bIsSuccess, DBRow<SP::InsertAccount>& cRow, uint64 i64SessionID)
@@ -52,17 +51,19 @@ void Login::OnInsertAccountResult(bool bIsSuccess, DBRow<SP::InsertAccount>& cRo
 
 void Login::SendLoginAck(uint64 i64SessionID, bool bIsSuccess, int64 i64AccountSeq, const WCHAR* szAccountName)
 {
+    auto pcSession = g_pSessionManager->Find(i64SessionID);
+    if (pcSession == nullptr)
+        return;
+
     if (bIsSuccess)
     {
         //로그인이 됐으면 생성된 캐릭터가 있으면 반환한다.
-        DBRow<SP::GetChampions> cChampions;
-        cChampions.m_iAccountSeq = i64AccountSeq;
-        if (RequestDB<SP::GetChampions>(DBType::Game, i64SessionID, std::move(cChampions), &Login::SendChampionList, i64SessionID, i64AccountSeq))
-            return;
-
-        bIsSuccess = false;
+        pcSession->CompleteLogin(i64AccountSeq);
+        g_pLobby->DoAsync([i64SessionID]() {g_pLobby->RequestChampionList(i64SessionID); });
+        return;
     }
 
+    //로그인 실패할 때
     Protocol::SCLoginAck cPkt;
     cPkt.set_issuccess(bIsSuccess);
     auto pcAccountInfo = cPkt.mutable_accountinfo();
@@ -71,37 +72,5 @@ void Login::SendLoginAck(uint64 i64SessionID, bool bIsSuccess, int64 i64AccountS
     auto pSendBuffer = ClientPacketHandler::MakeSendBuffer(cPkt);
     g_pSessionManager->Send(i64SessionID, pSendBuffer);
 
-    RemoveSession(i64SessionID);
-}
-
-void Login::SendChampionList(bool bIsSuccess, Vector<DBRow<SP::GetChampions>>& cRows, uint64 i64SessionID, uint64 i64AccountSeq)
-{
-    Protocol::SCLoginAck cPkt;
-    cPkt.set_issuccess(bIsSuccess);
-    auto pcAccountInfo = cPkt.mutable_accountinfo();
-    pcAccountInfo->set_accountseq(i64AccountSeq);
-    if (bIsSuccess)
-    {
-        for (DBRow<SP::GetChampions>& cRow : cRows)
-        {
-            Protocol::ChampionInfo* pChamp = cPkt.add_champlist();
-            pChamp->set_champseq(cRow.m_iChampionSeq);
-            pChamp->set_champname(StringUtils::ToUtf8(std::wstring_view(cRow.GetChampionName())));
-            
-            Protocol::ChampionStat* pStat = pChamp->mutable_champstat();
-            pStat->set_strength(cRow.m_iStrength);
-            pStat->set_dexterity(cRow.m_iDexterity);
-            pStat->set_intelligence(cRow.m_iIntelligence);
-            pStat->set_vitality(cRow.m_iVitality);
-
-        }
-    }
-
-    if (bIsSuccess == false)
-        RemoveSession(i64SessionID);
-
-
-    cPkt.set_issuccess(bIsSuccess);
-    auto pSendBuffer = ClientPacketHandler::MakeSendBuffer(cPkt);
-    g_pSessionManager->Send(i64SessionID, pSendBuffer);
+    pcSession->FailLogin();
 }

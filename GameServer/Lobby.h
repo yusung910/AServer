@@ -5,15 +5,11 @@ class Lobby : public TaskQueue
 {
 public:
     Lobby();
-    void Enter(PCRef pcPlayer);
-    void Leave(uint64 i64SessionID);
+    void RequestChampionList(uint64 i64SessionID);
+    void RequestChampionCreate(Protocol::CSCreateChampionReq cPkt);
 
 private:
-    void BroadCast(SendBufferRef pcSendBuffer);
-    PCRef Find(uint64 i64SessionID);
-
-private:
-    std::map<uint64, PCRef> m_mapPlayers;
+    void SendChampionList(bool bIsSuccess, Vector<DBRow<SP::GetChampions>>& cRows, uint64 i64SessionID, uint64 i64AccountSeq);
 
 };
 

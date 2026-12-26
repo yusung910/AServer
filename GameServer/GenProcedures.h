@@ -127,7 +127,7 @@ struct FGetAccount
         st.wMilliseconds = static_cast<WORD>(m_cUpdateDate.fraction / 1000000);
     }
     WCHAR m_szAccountPass[256] = {};
-    OUT int32 m_iAccountSeq = 0;
+    OUT int64 m_i64AccountSeq = 0;
     OUT WCHAR m_szAccountStr[41] = {};
     OUT int32 m_iAccountStatus = 0;
     OUT int32 m_iAccountType = 0;
@@ -151,9 +151,10 @@ struct FInsertChampion
         m_szChampionName[len] = L'\0';
     }
     const WCHAR* GetChampionName() const { return m_szChampionName; }
-    int32 m_iAccountSeq = 0;
+    int64 m_i64AccountSeq = 0;
     WCHAR m_szChampionName[41] = {};
     int32 m_iChampionType = 0;
+    OUT int64 m_i64Identity = 0;
 };
 
 struct FGetChampions
@@ -212,7 +213,7 @@ struct FGetChampions
         st.wSecond = m_cUpdateDate.second;
         st.wMilliseconds = static_cast<WORD>(m_cUpdateDate.fraction / 1000000);
     }
-    int32 m_iAccountSeq = 0;
+    int64 m_i64AccountSeq = 0;
     OUT int32 m_iChampionSeq = 0;
     OUT WCHAR m_szChampionName[41] = {};
     OUT int32 m_iChampionType = 0;
@@ -305,7 +306,7 @@ namespace SP
     	template<int32 N> void In_AccountPass(const WCHAR(&v)[N]) { BindParam(1, v); };
     	void In_AccountPass(WCHAR* v, int32 count) { BindParam(1, v, count); };
     	void In_AccountPass(const WCHAR* v, int32 count) { BindParam(1, v, count); };
-    	void Out_AccountSeq(OUT int32& v) { BindCol(0, v); };
+    	void Out_AccountSeq(OUT int64& v) { BindCol(0, v); };
     	template<int32 N> void Out_AccountStr(OUT WCHAR(&v)[N]) { BindCol(1, v); };
     	void Out_AccountStatus(OUT int32& v) { BindCol(2, v); };
     	void Out_AccountType(OUT int32& v) { BindCol(3, v); };
@@ -328,7 +329,7 @@ namespace SP
     	// bind every result column to struct (filled on Fetch)
     	void Out_Row(OUT FGetAccount& row)
     	{
-    		BindCol(0, row.m_iAccountSeq);
+    		BindCol(0, row.m_i64AccountSeq);
     		BindCol(1, row.m_szAccountStr);
     		BindCol(2, row.m_iAccountStatus);
     		BindCol(3, row.m_iAccountType);
@@ -345,30 +346,37 @@ namespace SP
     private:
     };
 
-    class InsertChampion : public DBBind<3,0>
+    class InsertChampion : public DBBind<3,1>
     {
     public:
     using RowType = FInsertChampion;
     	InsertChampion(DBConnection& conn) : DBBind(conn, L"{CALL dbo.spInsertChampion(?,?,?)}") { }
-    	void In_AccountSeq(int32& v) { BindParam(0, v); };
-    	void In_AccountSeq(int32&& v) { _accountSeq = std::move(v); BindParam(0, _accountSeq); };
+    	void In_AccountSeq(int64& v) { BindParam(0, v); };
+    	void In_AccountSeq(int64&& v) { _accountSeq = std::move(v); BindParam(0, _accountSeq); };
     	template<int32 N> void In_ChampionName(WCHAR(&v)[N]) { BindParam(1, v); };
     	template<int32 N> void In_ChampionName(const WCHAR(&v)[N]) { BindParam(1, v); };
     	void In_ChampionName(WCHAR* v, int32 count) { BindParam(1, v, count); };
     	void In_ChampionName(const WCHAR* v, int32 count) { BindParam(1, v, count); };
     	void In_ChampionType(int32& v) { BindParam(2, v); };
     	void In_ChampionType(int32&& v) { _championType = std::move(v); BindParam(2, _championType); };
+    	void Out_Identity(OUT int64& v) { BindCol(0, v); };
 
     	// bind every param from struct (struct must stay alive until Execute)
     	void In_Row(FInsertChampion& row)
     	{
-    		BindParam(0, row.m_iAccountSeq);
+    		BindParam(0, row.m_i64AccountSeq);
     		BindParam(1, row.m_szChampionName);
     		BindParam(2, row.m_iChampionType);
     	}
 
+    	// bind every result column to struct (filled on Fetch)
+    	void Out_Row(OUT FInsertChampion& row)
+    	{
+    		BindCol(0, row.m_i64Identity);
+    	}
+
     private:
-    	int32 _accountSeq = {};
+    	int64 _accountSeq = {};
     	int32 _championType = {};
     };
 
@@ -377,8 +385,8 @@ namespace SP
     public:
     using RowType = FGetChampions;
     	GetChampions(DBConnection& conn) : DBBind(conn, L"{CALL dbo.spGetChampions(?,?)}") { }
-    	void In_AccountSeq(int32& v) { BindParam(0, v); };
-    	void In_AccountSeq(int32&& v) { _accountSeq = std::move(v); BindParam(0, _accountSeq); };
+    	void In_AccountSeq(int64& v) { BindParam(0, v); };
+    	void In_AccountSeq(int64&& v) { _accountSeq = std::move(v); BindParam(0, _accountSeq); };
     	template<int32 N> void In_ChampionName(WCHAR(&v)[N]) { BindParam(1, v); };
     	template<int32 N> void In_ChampionName(const WCHAR(&v)[N]) { BindParam(1, v); };
     	void In_ChampionName(WCHAR* v, int32 count) { BindParam(1, v, count); };
@@ -396,7 +404,7 @@ namespace SP
     	// bind every param from struct (struct must stay alive until Execute)
     	void In_Row(FGetChampions& row)
     	{
-    		BindParam(0, row.m_iAccountSeq);
+    		BindParam(0, row.m_i64AccountSeq);
     		BindParam(1, row.m_szChampionName);
     	}
 
@@ -415,7 +423,7 @@ namespace SP
     	}
 
     private:
-    	int32 _accountSeq = {};
+    	int64 _accountSeq = {};
     };
 
 

@@ -12,18 +12,6 @@ void PlayerSession::OnConnected()
 void PlayerSession::OnDisconnected()
 {
     g_pSessionManager->Remove(std::static_pointer_cast<PlayerSession>(shared_from_this()));
-    // PlayerSession::OnDisconnected
-    if (LobbyRef pLobby = g_pLobby)
-    {
-        const uint64 i64SessionID = GetSessionID();
-        pLobby->DoAsync([pLobby, i64SessionID]() { pLobby->Leave(i64SessionID); });
-    }
-
-    if (LoginRef pLogin = g_pLogin)
-    {
-        const uint64 i64SessionID = GetSessionID();
-        pLogin->DoAsync([pLogin, i64SessionID]() { pLogin->RemoveSession(i64SessionID); });
-    }
 }
 
 void PlayerSession::OnRecvPacket(BYTE* pBuffer, int32 iLen)
@@ -37,4 +25,21 @@ void PlayerSession::OnRecvPacket(BYTE* pBuffer, int32 iLen)
 void PlayerSession::OnSend(int32 iLen)
 {
     
+}
+
+bool PlayerSession::TryBeginLogin()
+{
+    ESessionState m_eExpected = ESessionState::Connected;
+    return m_eState.compare_exchange_strong(m_eExpected, ESessionState::LoggingIn);
+}
+
+void PlayerSession::CompleteLogin(int64 i64Seq)
+{
+    m_i64AccountSeq.store(i64Seq);
+    m_eState.store(ESessionState::Authenticated);
+}
+
+void PlayerSession::FailLogin()
+{
+    m_eState.store(ESessionState::Connected);
 }

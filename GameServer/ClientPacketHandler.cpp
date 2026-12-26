@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "ClientPacketHandler.h"
 #include "PlayerSession.h"
+#include "PlayerSessionManager.h"
 #include "PC.h"
 #include "DBManager.h"
 #include "Login.h"
@@ -26,8 +27,12 @@ bool Handle_CSLoginReq(PacketSessionRef& pSession, Protocol::CSLoginReq& cPkt)
 {
     if (pSession == nullptr)
         return false;
-    
-    g_pLogin->DoAsync([pSession, cPkt]() { g_pLogin->OnCSLoginReq(pSession->GetSessionID(), cPkt); });
+
+    auto pcPlayerSession = g_pSessionManager->Find(pSession->GetSessionID());
+    if (pcPlayerSession == nullptr)
+        return false;
+
+    g_pLogin->DoAsync([pcPlayerSession, cPkt]() { g_pLogin->OnCSLoginReq(pcPlayerSession, cPkt); });
 
     return true;
 }
@@ -61,6 +66,16 @@ bool Handle_CSPingReq(PacketSessionRef& pSession, Protocol::CSPingReq& cPkt)
 bool Handle_CSMoveReq(PacketSessionRef& pSession, Protocol::CSMoveReq& cPkt)
 {
     // TODO
-    //g_pZone->Move()
+
+    return true;
+}
+
+bool Handle_CSCreateChampionReq(PacketSessionRef& pSession, Protocol::CSCreateChampionReq& cPkt)
+{
+    // TODO
+    if (pSession == nullptr)
+        return false;
+
+    //g_pLobby->
     return true;
 }

@@ -16,6 +16,7 @@
 #include "Enum.pb.h"
 #include "CorePCH.h"
 #include "GenProcedures.h"
+#include "Global.h"
 
 
 USING_SHARED_PTR(Login)

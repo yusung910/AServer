@@ -31,8 +31,6 @@ bool SocketUtils::BindWindowsFunction(SOCKET hSocket, GUID cGuid, LPVOID* pFn)
     DWORD iBytes = 0;
 
     //ConnectEX, DisconnectEx, AcceptEx의 포인터 주소를 반환하는 함수
-    //자
-
     return SOCKET_ERROR != ::WSAIoctl(hSocket, SIO_GET_EXTENSION_FUNCTION_POINTER, &cGuid, sizeof(cGuid), pFn, sizeof(*pFn), OUT & iBytes, NULL, NULL);
 }
 

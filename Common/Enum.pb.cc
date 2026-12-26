@@ -18,7 +18,7 @@
 PROTOBUF_PRAGMA_INIT_SEG
 namespace Protocol {
 }  // namespace Protocol
-static const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* file_level_enum_descriptors_Enum_2eproto[1];
+static const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* file_level_enum_descriptors_Enum_2eproto[2];
 static constexpr ::PROTOBUF_NAMESPACE_ID::ServiceDescriptor const** file_level_service_descriptors_Enum_2eproto = nullptr;
 const ::PROTOBUF_NAMESPACE_ID::uint32 TableStruct_Enum_2eproto::offsets[1] = {};
 static constexpr ::PROTOBUF_NAMESPACE_ID::internal::MigrationSchema* schemas = nullptr;
@@ -26,12 +26,13 @@ static constexpr ::PROTOBUF_NAMESPACE_ID::Message* const* file_default_instances
 
 const char descriptor_table_protodef_Enum_2eproto[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) =
   "\n\nEnum.proto\022\010Protocol*4\n\013AccountType\022\010\n"
-  "\004NONE\020\000\022\010\n\004USER\020\001\022\t\n\005DUMMY\020\002\022\006\n\002GM\020\003b\006pr"
-  "oto3"
+  "\004NONE\020\000\022\010\n\004USER\020\001\022\t\n\005DUMMY\020\002\022\006\n\002GM\020\003*;\n\014"
+  "ChampionType\022\010\n\004None\020\000\022\013\n\007Warrior\020\001\022\n\n\006A"
+  "rcher\020\002\022\010\n\004Mage\020\003b\006proto3"
   ;
 static ::PROTOBUF_NAMESPACE_ID::internal::once_flag descriptor_table_Enum_2eproto_once;
 const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable descriptor_table_Enum_2eproto = {
-  false, false, 84, descriptor_table_protodef_Enum_2eproto, "Enum.proto", 
+  false, false, 145, descriptor_table_protodef_Enum_2eproto, "Enum.proto", 
   &descriptor_table_Enum_2eproto_once, nullptr, 0, 0,
   schemas, file_default_instances, TableStruct_Enum_2eproto::offsets,
   nullptr, file_level_enum_descriptors_Enum_2eproto, file_level_service_descriptors_Enum_2eproto,
@@ -48,6 +49,22 @@ const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* AccountType_descriptor() {
   return file_level_enum_descriptors_Enum_2eproto[0];
 }
 bool AccountType_IsValid(int value) {
+  switch (value) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+      return true;
+    default:
+      return false;
+  }
+}
+
+const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* ChampionType_descriptor() {
+  ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&descriptor_table_Enum_2eproto);
+  return file_level_enum_descriptors_Enum_2eproto[1];
+}
+bool ChampionType_IsValid(int value) {
   switch (value) {
     case 0:
     case 1:

@@ -81,6 +81,17 @@ message SCLoginAck
 	repeated ChampionInfo champList = 4;
 }
 
+message CSCreateChampionReq
+{
+	ChampionInfo champInfo = 1;
+}
+
+message SCCreateChampionAck
+{
+	ChampionInfo champInfo = 1;
+}
+
+
 message CSEnterGameReq
 {
 	uint64 champSeq = 1;

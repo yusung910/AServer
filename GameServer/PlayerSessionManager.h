@@ -6,6 +6,7 @@ class PlayerSessionManager
 public:
     void Add(PlayerSessionRef pSession);
     void Remove(PlayerSessionRef pSession);
+    void Remove(uint64 i64SessionID);
     PlayerSessionRef Find(uint64 i64SessionID);
     void Broadcast(SendBufferRef pSendBuffer);
 

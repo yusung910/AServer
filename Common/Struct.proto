@@ -22,7 +22,8 @@ message ChampionInfo
 	//Todo Stat ...
 	uint64 champSeq = 1;
 	string champName = 2;
-	ChampionStat champStat = 3;	
+	uint32 champType = 3;
+	ChampionStat champStat = 4;
 }
 
 message PosInfo

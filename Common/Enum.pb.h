@@ -83,6 +83,33 @@ inline bool AccountType_Parse(
   return ::PROTOBUF_NAMESPACE_ID::internal::ParseNamedEnum<AccountType>(
     AccountType_descriptor(), name, value);
 }
+enum ChampionType : int {
+  None = 0,
+  Warrior = 1,
+  Archer = 2,
+  Mage = 3,
+  ChampionType_INT_MIN_SENTINEL_DO_NOT_USE_ = std::numeric_limits<::PROTOBUF_NAMESPACE_ID::int32>::min(),
+  ChampionType_INT_MAX_SENTINEL_DO_NOT_USE_ = std::numeric_limits<::PROTOBUF_NAMESPACE_ID::int32>::max()
+};
+bool ChampionType_IsValid(int value);
+constexpr ChampionType ChampionType_MIN = None;
+constexpr ChampionType ChampionType_MAX = Mage;
+constexpr int ChampionType_ARRAYSIZE = ChampionType_MAX + 1;
+
+const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* ChampionType_descriptor();
+template<typename T>
+inline const std::string& ChampionType_Name(T enum_t_value) {
+  static_assert(::std::is_same<T, ChampionType>::value ||
+    ::std::is_integral<T>::value,
+    "Incorrect type passed to function ChampionType_Name.");
+  return ::PROTOBUF_NAMESPACE_ID::internal::NameOfEnum(
+    ChampionType_descriptor(), enum_t_value);
+}
+inline bool ChampionType_Parse(
+    ::PROTOBUF_NAMESPACE_ID::ConstStringParam name, ChampionType* value) {
+  return ::PROTOBUF_NAMESPACE_ID::internal::ParseNamedEnum<ChampionType>(
+    ChampionType_descriptor(), name, value);
+}
 // ===================================================================
 
 
@@ -109,6 +136,11 @@ template <> struct is_proto_enum< ::Protocol::AccountType> : ::std::true_type {}
 template <>
 inline const EnumDescriptor* GetEnumDescriptor< ::Protocol::AccountType>() {
   return ::Protocol::AccountType_descriptor();
+}
+template <> struct is_proto_enum< ::Protocol::ChampionType> : ::std::true_type {};
+template <>
+inline const EnumDescriptor* GetEnumDescriptor< ::Protocol::ChampionType>() {
+  return ::Protocol::ChampionType_descriptor();
 }
 
 PROTOBUF_NAMESPACE_CLOSE

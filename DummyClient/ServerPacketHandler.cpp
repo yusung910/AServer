@@ -95,3 +95,9 @@ bool Handle_SCDespawnNtf(PacketSessionRef& pSession, Protocol::SCDespawnNtf& cPk
     // TODO
     return true;
 }
+
+bool Handle_SCCreateChampionAck(PacketSessionRef& pSession, Protocol::SCCreateChampionAck& cPkt)
+{
+    // TODO
+    return true;
+}

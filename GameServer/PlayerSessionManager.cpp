@@ -15,6 +15,14 @@ void PlayerSessionManager::Remove(PlayerSessionRef pSession)
     m_mapAccount.erase(pSession->GetSessionID());
 }
 
+void PlayerSessionManager::Remove(uint64 i64SessionID)
+{
+    WRITE_LOCK;
+    auto pcSession = Find(i64SessionID);
+    if (pcSession != nullptr)
+        Remove(pcSession);
+}
+
 PlayerSessionRef PlayerSessionManager::Find(uint64 i64SessionID)
 {
     READ_LOCK;

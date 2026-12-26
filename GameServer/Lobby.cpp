@@ -6,6 +6,8 @@
 #include "PlayerSession.h"
 #include "ClientPacketHandler.h"
 #include "ThreadManager.h"
+#include "PlayerSession.h"
+#include "PlayerSessionManager.h"
 
 LobbyRef g_pLobby = nullptr;
 
@@ -13,29 +15,56 @@ Lobby::Lobby()
 {
 }
 
-void Lobby::Enter(PCRef pcPlayer)
+void Lobby::RequestChampionList(uint64 i64SessionID)
 {
-    if (pcPlayer->m_pSession == nullptr || pcPlayer->m_pSession->IsConnected() == false)
+    auto pcSession = g_pSessionManager->Find(i64SessionID);
+    if (pcSession == nullptr)
         return;
 
-    m_mapPlayers[pcPlayer->m_iSessionID] = pcPlayer;
-    //to do 캐릭터 목록, 캐릭터 목록 조회
-}
-
-void Lobby::Leave(uint64 i64SessionID)
-{
-    auto pcPlayer = Find(i64SessionID);
-    if (nullptr == pcPlayer)
+    const int64 i64AccountSeq = pcSession->GetAccountSeq();
+    DBRow<SP::GetChampions> cRow;
+    cRow.m_i64AccountSeq = i64AccountSeq;
+    if (RequestDB<SP::GetChampions>(DBType::Game, i64SessionID, std::move(cRow), &Lobby::SendChampionList, i64SessionID, i64AccountSeq))
         return;
 
-    m_mapPlayers.erase(i64SessionID);
+    Vector<DBRow<SP::GetChampions>> cEmpty;
+    SendChampionList(false, cEmpty, i64SessionID, i64AccountSeq);
 }
 
-PCRef Lobby::Find(uint64 i64SessionID)
+void Lobby::RequestChampionCreate(Protocol::CSCreateChampionReq cPkt)
 {
-    auto pPCRef = m_mapPlayers.find(i64SessionID);
-    if (pPCRef != m_mapPlayers.end())
-        return pPCRef->second;
+
+}
+
+void Lobby::SendChampionList(bool bIsSuccess, Vector<DBRow<SP::GetChampions>>& cRows, uint64 i64SessionID, uint64 i64AccountSeq)
+{
+    auto pcSession = g_pSessionManager->Find(i64SessionID);
+    if (pcSession == nullptr)
+        return;
+
+    Protocol::SCLoginAck cPkt;
+    cPkt.set_issuccess(true);
+    auto pcAccountInfo = cPkt.mutable_accountinfo();
+    pcAccountInfo->set_accountseq(i64AccountSeq);
+    if (bIsSuccess)
+    {
+        for (DBRow<SP::GetChampions>& cRow : cRows)
+        {
+            Protocol::ChampionInfo* pChamp = cPkt.add_champlist();
+            pChamp->set_champseq(cRow.m_iChampionSeq);
+            pChamp->set_champname(StringUtils::ToUtf8(std::wstring_view(cRow.GetChampionName())));
+
+            Protocol::ChampionStat* pStat = pChamp->mutable_champstat();
+            pStat->set_strength(cRow.m_iStrength);
+            pStat->set_dexterity(cRow.m_iDexterity);
+            pStat->set_intelligence(cRow.m_iIntelligence);
+            pStat->set_vitality(cRow.m_iVitality);
+
+        }
+    }
+
     
-    return nullptr;
+
+    auto pSendBuffer = ClientPacketHandler::MakeSendBuffer(cPkt);
+    g_pSessionManager->Send(i64SessionID, pSendBuffer);
 }

@@ -2,7 +2,7 @@
 <Game>
     <Table name="Champion" desc="캐릭터 테이블">
         <Column name="ChampionSeq" type="int" notnull="true" identity="1,1" />
-        <Column name="AccountSeq" type="int" notnull="true" />
+        <Column name="AccountSeq" type="bigint" notnull="true" />
         <Column name="ChampionName" type="varchar(40)" notnull="true" />
         <Column name="ChampionType" type="int" notnull="false" />
         <Column name="Strength" type="int" notnull="false" />
@@ -22,7 +22,7 @@
     </Table>
 
     <Procedure name="spInsertChampion">
-        <Param name="@AccountSeq" type="int"/>
+        <Param name="@AccountSeq" type="bigint"/>
         <Param name="@ChampionName" type="varchar(40)"/>
         <Param name="@ChampionType" type="int"/>
 
@@ -33,7 +33,7 @@
             BEGIN TRY
             -- 같은 AccountID가 이미 있으면 1 반환 (결과셋 없음)
             IF EXISTS (SELECT 1 FROM dbo.Champion WITH (UPDLOCK, HOLDLOCK) WHERE ChampionName = @ChampionName)
-                RETURN 11;
+                RETURN 1;
 
                 INSERT INTO dbo.Champion
                 (
@@ -47,6 +47,10 @@
                     5, 5, 5, 5,
                     GETDATE(), GETDATE()
                 );
+
+                -- 생성된 ChampionSeq를 결과셋으로 반환 (C++: Out_Identity)
+                SELECT SCOPE_IDENTITY();
+                RETURN 0;
             END TRY
 
             BEGIN CATCH
@@ -59,7 +63,7 @@
     </Procedure>
 
     <Procedure name="spGetChampions">
-        <Param name="@AccountSeq" type="int"/>
+        <Param name="@AccountSeq" type="bigint"/>
         <Param name="@ChampionName" type="varchar(40)"/>
         <Body>
             <![CDATA[
