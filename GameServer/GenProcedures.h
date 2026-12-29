@@ -15,8 +15,18 @@
      - string / datetime members have Set<Column> / Get<Column>
      - datetime to string : ToString(row.GetCreateDate(), L"%Y-%m-%d") (DBBind.h)
 -------------------------------------------------------------*/
+namespace SP
+{
+    class InsertAccount;
+    class GetAccount;
+    class InsertChampion;
+    class GetChampionList;
+    class GetChampionInfo;
+}
+
 struct FInsertAccount
 {
+    using SPType = SP::InsertAccount;
     // truncated to fit the buffer, always null terminated
     void SetAccountStr(std::wstring_view sv)
     {
@@ -51,11 +61,12 @@ struct FInsertAccount
     int32 m_iBuildType = 0;
     int32 m_iConnectServerID = 0;
     WCHAR m_szIPAddress[46] = {};
-    OUT int64 m_i64Identity = 0;
+    OUT int64 m_i64AccountSeq = 0;
 };
 
 struct FGetAccount
 {
+    using SPType = SP::GetAccount;
     // truncated to fit the buffer, always null terminated
     void SetAccountPass(std::wstring_view sv)
     {
@@ -143,6 +154,7 @@ struct FGetAccount
 
 struct FInsertChampion
 {
+    using SPType = SP::InsertChampion;
     // truncated to fit the buffer, always null terminated
     void SetChampionName(std::wstring_view sv)
     {
@@ -152,17 +164,22 @@ struct FInsertChampion
     }
     const WCHAR* GetChampionName() const { return m_szChampionName; }
     int64 m_i64AccountSeq = 0;
-    OUT int32 m_iChampionSeq = 0;
+    OUT int64 m_i64ChampionSeq = 0;
     OUT WCHAR m_szChampionName[41] = {};
     OUT int32 m_iChampionType = 0;
     OUT int32 m_iStrength = 0;
     OUT int32 m_iDexterity = 0;
     OUT int32 m_iIntelligence = 0;
     OUT int32 m_iVitality = 0;
+    OUT float m_fPosX = 0;
+    OUT float m_fPosY = 0;
+    OUT float m_fPosZ = 0;
+    OUT float m_fPosYaw = 0;
 };
 
-struct FGetChampions
+struct FGetChampionList
 {
+    using SPType = SP::GetChampionList;
     // truncated to fit the buffer, always null terminated
     void SetChampionName(std::wstring_view sv)
     {
@@ -218,7 +235,80 @@ struct FGetChampions
         st.wMilliseconds = static_cast<WORD>(m_cUpdateDate.fraction / 1000000);
     }
     int64 m_i64AccountSeq = 0;
-    OUT int32 m_iChampionSeq = 0;
+    OUT int64 m_i64ChampionSeq = 0;
+    OUT WCHAR m_szChampionName[41] = {};
+    OUT int32 m_iChampionType = 0;
+    OUT int32 m_iStrength = 0;
+    OUT int32 m_iDexterity = 0;
+    OUT int32 m_iIntelligence = 0;
+    OUT int32 m_iVitality = 0;
+    OUT float m_fPosX = 0;
+    OUT float m_fPosY = 0;
+    OUT float m_fPosZ = 0;
+    OUT float m_fPosYaw = 0;
+    OUT TIMESTAMP_STRUCT m_cCreateDate = {};
+    OUT TIMESTAMP_STRUCT m_cUpdateDate = {};
+};
+
+struct FGetChampionInfo
+{
+    using SPType = SP::GetChampionInfo;
+    // truncated to fit the buffer, always null terminated
+    void SetChampionName(std::wstring_view sv)
+    {
+        const size_t len = (std::min)(sv.size(), _countof(m_szChampionName) - 1);
+        ::wmemcpy(m_szChampionName, sv.data(), len);
+        m_szChampionName[len] = L'\0';
+    }
+    const WCHAR* GetChampionName() const { return m_szChampionName; }
+    void SetCreateDate(const TIMESTAMP_STRUCT& v) { m_cCreateDate = v; }
+    void SetCreateDate(const SYSTEMTIME& st)
+    {
+        m_cCreateDate.year = static_cast<SQLSMALLINT>(st.wYear);
+        m_cCreateDate.month = st.wMonth;
+        m_cCreateDate.day = st.wDay;
+        m_cCreateDate.hour = st.wHour;
+        m_cCreateDate.minute = st.wMinute;
+        m_cCreateDate.second = st.wSecond;
+        m_cCreateDate.fraction = static_cast<SQLUINTEGER>(st.wMilliseconds) * 1000000;   // ns
+    }
+    const TIMESTAMP_STRUCT& GetCreateDate() const { return m_cCreateDate; }
+    void GetCreateDate(OUT SYSTEMTIME& st) const
+    {
+        st = {};
+        st.wYear = static_cast<WORD>(m_cCreateDate.year);
+        st.wMonth = m_cCreateDate.month;
+        st.wDay = m_cCreateDate.day;
+        st.wHour = m_cCreateDate.hour;
+        st.wMinute = m_cCreateDate.minute;
+        st.wSecond = m_cCreateDate.second;
+        st.wMilliseconds = static_cast<WORD>(m_cCreateDate.fraction / 1000000);
+    }
+    void SetUpdateDate(const TIMESTAMP_STRUCT& v) { m_cUpdateDate = v; }
+    void SetUpdateDate(const SYSTEMTIME& st)
+    {
+        m_cUpdateDate.year = static_cast<SQLSMALLINT>(st.wYear);
+        m_cUpdateDate.month = st.wMonth;
+        m_cUpdateDate.day = st.wDay;
+        m_cUpdateDate.hour = st.wHour;
+        m_cUpdateDate.minute = st.wMinute;
+        m_cUpdateDate.second = st.wSecond;
+        m_cUpdateDate.fraction = static_cast<SQLUINTEGER>(st.wMilliseconds) * 1000000;   // ns
+    }
+    const TIMESTAMP_STRUCT& GetUpdateDate() const { return m_cUpdateDate; }
+    void GetUpdateDate(OUT SYSTEMTIME& st) const
+    {
+        st = {};
+        st.wYear = static_cast<WORD>(m_cUpdateDate.year);
+        st.wMonth = m_cUpdateDate.month;
+        st.wDay = m_cUpdateDate.day;
+        st.wHour = m_cUpdateDate.hour;
+        st.wMinute = m_cUpdateDate.minute;
+        st.wSecond = m_cUpdateDate.second;
+        st.wMilliseconds = static_cast<WORD>(m_cUpdateDate.fraction / 1000000);
+    }
+    int64 m_i64AccountSeq = 0;
+    OUT int64 m_i64ChampionSeq = 0;
     OUT WCHAR m_szChampionName[41] = {};
     OUT int32 m_iChampionType = 0;
     OUT int32 m_iStrength = 0;
@@ -227,12 +317,17 @@ struct FGetChampions
     OUT int32 m_iVitality = 0;
     OUT TIMESTAMP_STRUCT m_cCreateDate = {};
     OUT TIMESTAMP_STRUCT m_cUpdateDate = {};
+    OUT float m_fPosX = 0;
+    OUT float m_fPosY = 0;
+    OUT float m_fPosZ = 0;
+    OUT float m_fPosYaw = 0;
 };
+
 
 
 namespace SP
 {
-	
+    
     class InsertAccount : public DBBind<10,1>
     {
     public:
@@ -264,7 +359,7 @@ namespace SP
     	template<int32 N> void In_IPAddress(const WCHAR(&v)[N]) { BindParam(9, v); };
     	void In_IPAddress(WCHAR* v, int32 count) { BindParam(9, v, count); };
     	void In_IPAddress(const WCHAR* v, int32 count) { BindParam(9, v, count); };
-    	void Out_Identity(OUT int64& v) { BindCol(0, v); };
+    	void Out_AccountSeq(OUT int64& v) { BindCol(0, v); };
 
     	// bind every param from struct (struct must stay alive until Execute)
     	void In_Row(FInsertAccount& row)
@@ -284,7 +379,7 @@ namespace SP
     	// bind every result column to struct (filled on Fetch)
     	void Out_Row(OUT FInsertAccount& row)
     	{
-    		BindCol(0, row.m_i64Identity);
+    		BindCol(0, row.m_i64AccountSeq);
     	}
 
     private:
@@ -350,7 +445,7 @@ namespace SP
     private:
     };
 
-    class InsertChampion : public DBBind<3,7>
+    class InsertChampion : public DBBind<3,11>
     {
     public:
     using RowType = FInsertChampion;
@@ -363,13 +458,17 @@ namespace SP
     	void In_ChampionName(const WCHAR* v, int32 count) { BindParam(1, v, count); };
     	void In_ChampionType(int32& v) { BindParam(2, v); };
     	void In_ChampionType(int32&& v) { _championType = std::move(v); BindParam(2, _championType); };
-    	void Out_ChampionSeq(OUT int32& v) { BindCol(0, v); };
+    	void Out_ChampionSeq(OUT int64& v) { BindCol(0, v); };
     	template<int32 N> void Out_ChampionName(OUT WCHAR(&v)[N]) { BindCol(1, v); };
     	void Out_ChampionType(OUT int32& v) { BindCol(2, v); };
     	void Out_Strength(OUT int32& v) { BindCol(3, v); };
     	void Out_Dexterity(OUT int32& v) { BindCol(4, v); };
     	void Out_Intelligence(OUT int32& v) { BindCol(5, v); };
     	void Out_Vitality(OUT int32& v) { BindCol(6, v); };
+    	void Out_PosX(OUT float& v) { BindCol(7, v); };
+    	void Out_PosY(OUT float& v) { BindCol(8, v); };
+    	void Out_PosZ(OUT float& v) { BindCol(9, v); };
+    	void Out_PosYaw(OUT float& v) { BindCol(10, v); };
 
     	// bind every param from struct (struct must stay alive until Execute)
     	void In_Row(FInsertChampion& row)
@@ -382,13 +481,17 @@ namespace SP
     	// bind every result column to struct (filled on Fetch)
     	void Out_Row(OUT FInsertChampion& row)
     	{
-    		BindCol(0, row.m_iChampionSeq);
+    		BindCol(0, row.m_i64ChampionSeq);
     		BindCol(1, row.m_szChampionName);
     		BindCol(2, row.m_iChampionType);
     		BindCol(3, row.m_iStrength);
     		BindCol(4, row.m_iDexterity);
     		BindCol(5, row.m_iIntelligence);
     		BindCol(6, row.m_iVitality);
+    		BindCol(7, row.m_fPosX);
+    		BindCol(8, row.m_fPosY);
+    		BindCol(9, row.m_fPosZ);
+    		BindCol(10, row.m_fPosYaw);
     	}
 
     private:
@@ -396,18 +499,65 @@ namespace SP
     	int32 _championType = {};
     };
 
-    class GetChampions : public DBBind<2,9>
+    class GetChampionList : public DBBind<1,13>
     {
     public:
-    using RowType = FGetChampions;
-    	GetChampions(DBConnection& conn) : DBBind(conn, L"{CALL dbo.spGetChampions(?,?)}") { }
+    using RowType = FGetChampionList;
+    	GetChampionList(DBConnection& conn) : DBBind(conn, L"{CALL dbo.spGetChampionList(?)}") { }
     	void In_AccountSeq(int64& v) { BindParam(0, v); };
     	void In_AccountSeq(int64&& v) { _accountSeq = std::move(v); BindParam(0, _accountSeq); };
-    	template<int32 N> void In_ChampionName(WCHAR(&v)[N]) { BindParam(1, v); };
-    	template<int32 N> void In_ChampionName(const WCHAR(&v)[N]) { BindParam(1, v); };
-    	void In_ChampionName(WCHAR* v, int32 count) { BindParam(1, v, count); };
-    	void In_ChampionName(const WCHAR* v, int32 count) { BindParam(1, v, count); };
-    	void Out_ChampionSeq(OUT int32& v) { BindCol(0, v); };
+    	void Out_ChampionSeq(OUT int64& v) { BindCol(0, v); };
+    	template<int32 N> void Out_ChampionName(OUT WCHAR(&v)[N]) { BindCol(1, v); };
+    	void Out_ChampionType(OUT int32& v) { BindCol(2, v); };
+    	void Out_Strength(OUT int32& v) { BindCol(3, v); };
+    	void Out_Dexterity(OUT int32& v) { BindCol(4, v); };
+    	void Out_Intelligence(OUT int32& v) { BindCol(5, v); };
+    	void Out_Vitality(OUT int32& v) { BindCol(6, v); };
+    	void Out_PosX(OUT float& v) { BindCol(7, v); };
+    	void Out_PosY(OUT float& v) { BindCol(8, v); };
+    	void Out_PosZ(OUT float& v) { BindCol(9, v); };
+    	void Out_PosYaw(OUT float& v) { BindCol(10, v); };
+    	void Out_CreateDate(OUT TIMESTAMP_STRUCT& v) { BindCol(11, v); };
+    	void Out_UpdateDate(OUT TIMESTAMP_STRUCT& v) { BindCol(12, v); };
+
+    	// bind every param from struct (struct must stay alive until Execute)
+    	void In_Row(FGetChampionList& row)
+    	{
+    		BindParam(0, row.m_i64AccountSeq);
+    	}
+
+    	// bind every result column to struct (filled on Fetch)
+    	void Out_Row(OUT FGetChampionList& row)
+    	{
+    		BindCol(0, row.m_i64ChampionSeq);
+    		BindCol(1, row.m_szChampionName);
+    		BindCol(2, row.m_iChampionType);
+    		BindCol(3, row.m_iStrength);
+    		BindCol(4, row.m_iDexterity);
+    		BindCol(5, row.m_iIntelligence);
+    		BindCol(6, row.m_iVitality);
+    		BindCol(7, row.m_fPosX);
+    		BindCol(8, row.m_fPosY);
+    		BindCol(9, row.m_fPosZ);
+    		BindCol(10, row.m_fPosYaw);
+    		BindCol(11, row.m_cCreateDate);
+    		BindCol(12, row.m_cUpdateDate);
+    	}
+
+    private:
+    	int64 _accountSeq = {};
+    };
+
+    class GetChampionInfo : public DBBind<2,13>
+    {
+    public:
+    using RowType = FGetChampionInfo;
+    	GetChampionInfo(DBConnection& conn) : DBBind(conn, L"{CALL dbo.spGetChampionInfo(?,?)}") { }
+    	void In_AccountSeq(int64& v) { BindParam(0, v); };
+    	void In_AccountSeq(int64&& v) { _accountSeq = std::move(v); BindParam(0, _accountSeq); };
+    	void In_ChampionSeq(int64& v) { BindParam(1, v); };
+    	void In_ChampionSeq(int64&& v) { _championSeq = std::move(v); BindParam(1, _championSeq); };
+    	void Out_ChampionSeq(OUT int64& v) { BindCol(0, v); };
     	template<int32 N> void Out_ChampionName(OUT WCHAR(&v)[N]) { BindCol(1, v); };
     	void Out_ChampionType(OUT int32& v) { BindCol(2, v); };
     	void Out_Strength(OUT int32& v) { BindCol(3, v); };
@@ -416,18 +566,22 @@ namespace SP
     	void Out_Vitality(OUT int32& v) { BindCol(6, v); };
     	void Out_CreateDate(OUT TIMESTAMP_STRUCT& v) { BindCol(7, v); };
     	void Out_UpdateDate(OUT TIMESTAMP_STRUCT& v) { BindCol(8, v); };
+    	void Out_PosX(OUT float& v) { BindCol(9, v); };
+    	void Out_PosY(OUT float& v) { BindCol(10, v); };
+    	void Out_PosZ(OUT float& v) { BindCol(11, v); };
+    	void Out_PosYaw(OUT float& v) { BindCol(12, v); };
 
     	// bind every param from struct (struct must stay alive until Execute)
-    	void In_Row(FGetChampions& row)
+    	void In_Row(FGetChampionInfo& row)
     	{
     		BindParam(0, row.m_i64AccountSeq);
-    		BindParam(1, row.m_szChampionName);
+    		BindParam(1, row.m_i64ChampionSeq);
     	}
 
     	// bind every result column to struct (filled on Fetch)
-    	void Out_Row(OUT FGetChampions& row)
+    	void Out_Row(OUT FGetChampionInfo& row)
     	{
-    		BindCol(0, row.m_iChampionSeq);
+    		BindCol(0, row.m_i64ChampionSeq);
     		BindCol(1, row.m_szChampionName);
     		BindCol(2, row.m_iChampionType);
     		BindCol(3, row.m_iStrength);
@@ -436,10 +590,15 @@ namespace SP
     		BindCol(6, row.m_iVitality);
     		BindCol(7, row.m_cCreateDate);
     		BindCol(8, row.m_cUpdateDate);
+    		BindCol(9, row.m_fPosX);
+    		BindCol(10, row.m_fPosY);
+    		BindCol(11, row.m_fPosZ);
+    		BindCol(12, row.m_fPosYaw);
     	}
 
     private:
     	int64 _accountSeq = {};
+    	int64 _championSeq = {};
     };
 
 

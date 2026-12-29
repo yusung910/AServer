@@ -24,6 +24,7 @@ message ChampionInfo
 	string champName = 2;
 	uint32 champType = 3;
 	ChampionStat champStat = 4;
+	PosInfo champPosInfo = 5;
 }
 
 message PosInfo
@@ -32,10 +33,4 @@ message PosInfo
 	float y = 2;
 	float z = 3;
 	float yaw = 4;
-}
-
-message ChampionFieldInfo
-{
-	AccountInfo accountInfo = 1;
-	PosInfo champPosInfo = 2;
 }

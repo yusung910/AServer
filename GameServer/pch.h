@@ -17,7 +17,7 @@
 #include "CorePCH.h"
 #include "GenProcedures.h"
 #include "Global.h"
-
+#include "CommonStruct.h"
 
 USING_SHARED_PTR(Login)
 USING_SHARED_PTR(Lobby)

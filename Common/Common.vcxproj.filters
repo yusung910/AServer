@@ -10,7 +10,7 @@
     <Filter Include="2_Proto">
       <UniqueIdentifier>{a428c275-0c1c-45c1-8255-0972fe72144c}</UniqueIdentifier>
     </Filter>
-    <Filter Include="3_ObjectStat">
+    <Filter Include="3_Struct">
       <UniqueIdentifier>{096cbd58-23a1-4646-a182-247eb702f04f}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
@@ -47,7 +47,10 @@
       <Filter>1_Generated</Filter>
     </ClInclude>
     <ClInclude Include="CommonStruct.h">
-      <Filter>3_ObjectStat</Filter>
+      <Filter>3_Struct</Filter>
+    </ClInclude>
+    <ClInclude Include="Position.h">
+      <Filter>3_Struct</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

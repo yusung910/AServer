@@ -42,6 +42,7 @@ public:
     bool IsConnected() { return m_bConnected; }
     SessionRef GetSessionRef() { return std::static_pointer_cast<Session>(shared_from_this()); }
     uint64 GetSessionID() const { return m_i64SessionID; }
+    uint64 GetDBKey() { return m_i64SessionID; }
 private:
     //interface
     virtual HANDLE GetHandle() override;
@@ -69,7 +70,6 @@ protected:
     virtual void OnSend(int32 iLen) {}
     virtual void OnConnectFailed(int32 iErrorCode) {}
     virtual void OnDisconnected() {}
-    virtual uint64 GetDBKey() { return m_i64SessionID; }
 private:
     //shared_ptr의 순환을 방지하기 위한 weak_ptr을 사용
     std::weak_ptr<Service> m_pService;

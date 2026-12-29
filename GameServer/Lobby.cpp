@@ -15,20 +15,20 @@ Lobby::Lobby()
 {
 }
 
-void Lobby::RequestChampionList(uint64 i64SessionID)
+void Lobby::RequestChampionList(const PlayerSessionRef& pSession)
 {
-    auto pcSession = g_pSessionManager->Find(i64SessionID);
-    if (pcSession == nullptr)
+    if (pSession == nullptr)
         return;
 
-    const int64 i64AccountSeq = pcSession->GetAccountSeq();
-    DBRow<SP::GetChampions> cRow;
-    cRow.m_i64AccountSeq = i64AccountSeq;
-    if (RequestDB<SP::GetChampions>(DBType::Game, pcSession, std::move(cRow), &Lobby::SendChampionList, i64SessionID, i64AccountSeq))
+    const int64 i64AccountSeq = pSession->GetAccountSeq();
+    FGetChampionList cParam;
+    cParam.m_i64AccountSeq = i64AccountSeq;
+
+    if (RequestDB<FGetChampionList>(DBType::Game, pSession, cParam, &Lobby::SendChampionList))
         return;
 
-    Vector<DBRow<SP::GetChampions>> cEmpty;
-    SendChampionList(false, cEmpty, i64SessionID, i64AccountSeq);
+    Vector<FGetChampionList> cRows;
+    SendChampionList(false, pSession, cParam, cRows);
 }
 
 void Lobby::RequestChampionCreate(uint64 i64SessionID, Protocol::CSCreateChampionReq cPkt)
@@ -37,9 +37,12 @@ void Lobby::RequestChampionCreate(uint64 i64SessionID, Protocol::CSCreateChampio
     if (pcSession == nullptr)
         return;
 
+    if (false == pcSession->IsLogin()) //추후 에러 코드 전송
+        return;
+
     const int64 i64AccountSeq = pcSession->GetAccountSeq();
     const auto& cChampInfo = cPkt.champinfo();
-    DBRow<SP::InsertChampion> cRow;
+    FInsertChampion cRow;
     cRow.m_i64AccountSeq = i64AccountSeq;
     cRow.m_iChampionType = cChampInfo.champtype();
     cRow.SetChampionName(StringUtils::ToUtf8(cChampInfo.champname()));
@@ -49,64 +52,115 @@ void Lobby::RequestChampionCreate(uint64 i64SessionID, Protocol::CSCreateChampio
         && Protocol::ChampionType_IsValid(cRow.m_iChampionType);
 
 
-    if (bIsValid && RequestDB<SP::InsertChampion>(DBType::Game, pcSession, std::move(cRow), &Lobby::SendCreatedChampionInfo, i64SessionID))
+    if (bIsValid && RequestDB<FInsertChampion>(DBType::Game, pcSession, cRow, &Lobby::SendCreatedChampionInfo))
         return;
 
-    SendCreatedChampionInfo(false, cRow, i64SessionID);
+    Vector<FInsertChampion> cRows;
+    SendCreatedChampionInfo(false, pcSession, cRow, nullptr);
 }
 
-void Lobby::SendChampionList(bool bIsSuccess, Vector<DBRow<SP::GetChampions>>& cRows, uint64 i64SessionID, uint64 i64AccountSeq)
+void Lobby::RequestEnterGame(const PlayerSessionRef& pPlayerSession, Protocol::CSEnterGameReq cPkt)
 {
-    auto pcSession = g_pSessionManager->Find(i64SessionID);
-    if (pcSession == nullptr)
+    if (pPlayerSession == nullptr)
+        return;
+    if (pPlayerSession->TryBeginEnterGame() == false)
         return;
 
+    FGetChampionInfo cParam;
+    cParam.m_i64AccountSeq = pPlayerSession->GetAccountSeq();
+    cParam.m_i64ChampionSeq = static_cast<uint64>(cPkt.champseq());
+
+    if (RequestDB<FGetChampionInfo>(DBType::Game, pPlayerSession, cParam, &Lobby::OnGetChampInfo) == false)
+        OnGetChampInfo(false, pPlayerSession, cParam, nullptr);
+
+}
+
+
+void Lobby::SendChampionList(bool bIsSuccess, const PlayerSessionRef& pSession, FGetChampionList& cParam, Vector<FGetChampionList>& cRows)
+{
     Protocol::SCLoginAck cPkt;
     cPkt.set_issuccess(true);
     auto pcAccountInfo = cPkt.mutable_accountinfo();
-    pcAccountInfo->set_accountseq(i64AccountSeq);
+    pcAccountInfo->set_accountseq(cParam.m_i64AccountSeq);
     if (bIsSuccess)
     {
-        for (DBRow<SP::GetChampions>& cRow : cRows)
+        for (FGetChampionList& cRow : cRows)
         {
             Protocol::ChampionInfo* pChamp = cPkt.add_champlist();
-            pChamp->set_champseq(cRow.m_iChampionSeq);
+            pChamp->set_champseq(cRow.m_i64ChampionSeq);
             pChamp->set_champname(StringUtils::ToUtf8(std::wstring_view(cRow.GetChampionName())));
+            pChamp->set_champtype(cRow.m_iChampionType);
 
             Protocol::ChampionStat* pStat = pChamp->mutable_champstat();
             pStat->set_strength(cRow.m_iStrength);
             pStat->set_dexterity(cRow.m_iDexterity);
             pStat->set_intelligence(cRow.m_iIntelligence);
             pStat->set_vitality(cRow.m_iVitality);
-
+            
         }
     }
 
     
 
     auto pSendBuffer = ClientPacketHandler::MakeSendBuffer(cPkt);
-    g_pSessionManager->Send(i64SessionID, pSendBuffer);
+    pSession->Send(pSendBuffer);
 }
 
-void Lobby::SendCreatedChampionInfo(bool bIsSuccess, DBRow<SP::InsertChampion>& cRows, uint64 i64SessionID)
+void Lobby::SendCreatedChampionInfo(bool bIsSuccess, const PlayerSessionRef& pSession, FInsertChampion& cParam, FInsertChampion* cRow)
 {
     Protocol::SCCreateChampionAck cAck;
-    cAck.set_issuccess(bIsSuccess);
+    cAck.set_issuccess(bIsSuccess && cRow != nullptr);
 
     if (bIsSuccess)
     {
-        auto champInfo = cAck.mutable_champinfo();
-        champInfo->set_champname(StringUtils::ToUtf8(std::wstring_view(cRows.GetChampionName())));
-        champInfo->set_champtype(cRows.m_iChampionType);
-        champInfo->set_champseq(cRows.m_iChampionSeq);
+        if (cRow != nullptr)
+        {
+            auto champInfo = cAck.mutable_champinfo();
+            champInfo->set_champname(StringUtils::ToUtf8(std::wstring_view(cRow->GetChampionName())));
+            champInfo->set_champtype(cRow->m_iChampionType);
+            champInfo->set_champseq(cRow->m_i64ChampionSeq);
         
-        auto chamStat = champInfo->mutable_champstat();
-        chamStat->set_dexterity(cRows.m_iDexterity);
-        chamStat->set_intelligence(cRows.m_iIntelligence);
-        chamStat->set_strength(cRows.m_iStrength);
-        chamStat->set_vitality(cRows.m_iVitality);
+            auto chamStat = champInfo->mutable_champstat();
+            chamStat->set_dexterity(cRow->m_iDexterity);
+            chamStat->set_intelligence(cRow->m_iIntelligence);
+            chamStat->set_strength(cRow->m_iStrength);
+            chamStat->set_vitality(cRow->m_iVitality);
+        }
 
     }
     auto pSendBuffer = ClientPacketHandler::MakeSendBuffer(cAck);
-    g_pSessionManager->Send(i64SessionID, pSendBuffer);
+    pSession->Send(pSendBuffer);
+}
+
+void Lobby::OnGetChampInfo(bool bIsSuccess, const PlayerSessionRef& pSession, FGetChampionInfo& cParam, FGetChampionInfo* cRow)
+{
+    if (bIsSuccess == false || cRow == nullptr)
+    {
+        pSession->FailEntergame();
+
+        Protocol::SCEnterGameAck cAck;
+        cAck.set_issuccess(false);
+        pSession->Send(ClientPacketHandler::MakeSendBuffer(cAck));
+        return;
+    }
+
+    PCRef pPC = MakeShared<PC>();
+    pPC->m_iSessionID = pSession->GetSessionID();
+    pPC->m_iAccountSeq = pSession->GetAccountSeq();
+    pPC->m_pSession = pSession;
+
+    auto& cData = pPC->m_cChampData;
+    cData.i64ChampSeq = cRow->m_i64ChampionSeq;
+    cData.strChampName = StringUtils::ToUtf8(std::wstring_view(cRow->GetChampionName()));
+    cData.eChampType = static_cast<Common::ChampionType>(cRow->m_iChampionType);
+    cData.cChampStat.iStrength = cRow->m_iStrength;
+    cData.cChampStat.iDexterity = cRow->m_iDexterity;
+    cData.cChampStat.iIntelligence = cRow->m_iIntelligence;
+    cData.cChampStat.iVitality = cRow->m_iVitality;
+    cData.cPos.x = cRow->m_fPosX;
+    cData.cPos.y = cRow->m_fPosY;
+    cData.cPos.z = cRow->m_fPosZ;
+    cData.cPos.yaw = cRow->m_fPosYaw;
+
+    g_pZone->DoAsync([pPC]() { g_pZone->OnEnterGame(pPC); });
 }

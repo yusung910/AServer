@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Game>
     <Table name="Champion" desc="캐릭터 테이블">
-        <Column name="ChampionSeq" type="int" notnull="true" identity="1,1" />
+        <Column name="ChampionSeq" type="bigint" notnull="true" identity="1,1" />
         <Column name="AccountSeq" type="bigint" notnull="true" />
         <Column name="ChampionName" type="varchar(40)" notnull="true" />
         <Column name="ChampionType" type="int" notnull="false" />
@@ -9,6 +9,10 @@
         <Column name="Dexterity" type="int" notnull="false" />
         <Column name="Intelligence" type="int" notnull="false" />
         <Column name="Vitality" type="int" notnull="false" />
+        <Column name="PosX" type="float" notnull="false"/>
+        <Column name="PosY" type="float" notnull="false"/>
+        <Column name="PosZ" type="float" notnull="false"/>
+        <Column name="PosYaw" type="float" notnull="false"/>
         <Column name="CreateDate" type="datetime" notnull="true" />
         <Column name="UpdateDate" type="datetime" notnull="true" />
         <Index type="clustered">
@@ -39,12 +43,14 @@
                 (
                     AccountSeq, ChampionName, ChampionType, 
                     Strength, Dexterity, Intelligence, Vitality,
+                    PosX, PosY, PosZ, PosYaw,
                     CreateDate, UpdateDate
                 )
                 VALUES
                 (
                     @AccountSeq, @ChampionName, @ChampionType, 
                     5, 5, 5, 5,
+                    0, 0, 0, 0,
                     GETDATE(), GETDATE()
                 );
 
@@ -56,6 +62,10 @@
                       ,[Dexterity]
                       ,[Intelligence]
                       ,[Vitality]
+                      ,[PosX]
+                      ,[PosY]
+                      ,[PosZ]
+                      ,[PosYaw]
                   FROM dbo.Champion
                  WHERE ChampionSeq = SCOPE_IDENTITY();
                 RETURN 0;
@@ -70,9 +80,32 @@
         </Body>
     </Procedure>
 
-    <Procedure name="spGetChampions">
+    <Procedure name="spGetChampionList">
         <Param name="@AccountSeq" type="bigint"/>
-        <Param name="@ChampionName" type="varchar(40)"/>
+        <Body>
+            <![CDATA[
+            SELECT [ChampionSeq]
+                  ,[ChampionName]
+                  ,[ChampionType]
+                  ,[Strength]
+                  ,[Dexterity]
+                  ,[Intelligence]
+                  ,[Vitality]
+                  ,[PosX]
+                  ,[PosY]
+                  ,[PosZ]
+                  ,[PosYaw]
+                  ,[CreateDate]
+                  ,[UpdateDate]
+              FROM [Game].[dbo].[Champion]
+             WHERE AccountSeq = @AccountSeq
+            ]]>
+        </Body>
+    </Procedure>
+
+    <Procedure name="spGetChampionInfo">
+        <Param name="@AccountSeq" type="bigint"/>
+        <Param name="@ChampionSeq" type="bigint"/>
         <Body>
             <![CDATA[
             SELECT [ChampionSeq]
@@ -84,8 +117,13 @@
                   ,[Vitality]
                   ,[CreateDate]
                   ,[UpdateDate]
+                  ,[PosX]
+                  ,[PosY]
+                  ,[PosZ]
+                  ,[PosYaw]
               FROM [Game].[dbo].[Champion]
              WHERE AccountSeq = @AccountSeq
+               AND ChampionSeq = @ChampionSeq
             ]]>
         </Body>
     </Procedure>

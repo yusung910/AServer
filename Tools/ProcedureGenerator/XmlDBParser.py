@@ -61,7 +61,7 @@ class Field:
             self.name = 'm_arr' + pascal
             self.decl = 'BYTE %s[%d] = {};' % (self.name, TypeLength(sql_type, BINARY_MAX_LEN))
         else:
-            prefix = { 'int32' : 'm_i', 'int64' : 'm_i64', 'bool' : 'm_b', 'TIMESTAMP_STRUCT' : 'm_c' }.get(self.type, 'm_')
+            prefix = { 'int32' : 'm_i', 'int64' : 'm_i64', 'bool' : 'm_b', "float" : "m_f", 'TIMESTAMP_STRUCT' : 'm_c' }.get(self.type, 'm_')
             self.name = prefix + pascal
             init = '{}' if self.type == 'TIMESTAMP_STRUCT' else ('false' if self.type == 'bool' else '0')
             self.decl = '%s %s = %s;' % (self.type, self.name, init)
@@ -210,10 +210,12 @@ def ParseColumns(node, tables, proc_name):
     if len(from_positions) == 0:
         word = rest.strip().split()[0] if rest.strip() else ''
         upper = word.upper()
+        alias_match = re.match(r'\s*(?:@@\w+|\w+\s*\(\s*\))\s+AS\s+(\[[^\]]+\]|\w+)', rest, re.I)
+        alias = StripName(alias_match.group(1)) if alias_match else None
         if upper.startswith('@@ROWCOUNT'):
-            columns.append(Column('RowCount', 'int64'))
+            columns.append(Column(alias or 'RowCount', 'int64'))
         elif upper.startswith('@@IDENTITY') or upper.startswith('SCOPE_IDENTITY'):
-            columns.append(Column('Identity', 'int64'))
+            columns.append(Column(alias or 'Identity', 'int64'))
         return columns, None
 
     from_idx = from_positions[0]

@@ -47,7 +47,7 @@ struct TableStruct_Struct_2eproto {
     PROTOBUF_SECTION_VARIABLE(protodesc_cold);
   static const ::PROTOBUF_NAMESPACE_ID::internal::AuxiliaryParseTableField aux[]
     PROTOBUF_SECTION_VARIABLE(protodesc_cold);
-  static const ::PROTOBUF_NAMESPACE_ID::internal::ParseTable schema[5]
+  static const ::PROTOBUF_NAMESPACE_ID::internal::ParseTable schema[4]
     PROTOBUF_SECTION_VARIABLE(protodesc_cold);
   static const ::PROTOBUF_NAMESPACE_ID::internal::FieldMetadata field_metadata[];
   static const ::PROTOBUF_NAMESPACE_ID::internal::SerializationTable serialization_table[];
@@ -58,9 +58,6 @@ namespace Protocol {
 class AccountInfo;
 struct AccountInfoDefaultTypeInternal;
 extern AccountInfoDefaultTypeInternal _AccountInfo_default_instance_;
-class ChampionFieldInfo;
-struct ChampionFieldInfoDefaultTypeInternal;
-extern ChampionFieldInfoDefaultTypeInternal _ChampionFieldInfo_default_instance_;
 class ChampionInfo;
 struct ChampionInfoDefaultTypeInternal;
 extern ChampionInfoDefaultTypeInternal _ChampionInfo_default_instance_;
@@ -73,7 +70,6 @@ extern PosInfoDefaultTypeInternal _PosInfo_default_instance_;
 }  // namespace Protocol
 PROTOBUF_NAMESPACE_OPEN
 template<> ::Protocol::AccountInfo* Arena::CreateMaybeMessage<::Protocol::AccountInfo>(Arena*);
-template<> ::Protocol::ChampionFieldInfo* Arena::CreateMaybeMessage<::Protocol::ChampionFieldInfo>(Arena*);
 template<> ::Protocol::ChampionInfo* Arena::CreateMaybeMessage<::Protocol::ChampionInfo>(Arena*);
 template<> ::Protocol::ChampionStat* Arena::CreateMaybeMessage<::Protocol::ChampionStat>(Arena*);
 template<> ::Protocol::PosInfo* Arena::CreateMaybeMessage<::Protocol::PosInfo>(Arena*);
@@ -521,6 +517,8 @@ class ChampionInfo final :
   enum : int {
     kChampNameFieldNumber = 2,
     kChampStatFieldNumber = 4,
+    kAccountInfoFieldNumber = 5,
+    kChampPosInfoFieldNumber = 6,
     kChampSeqFieldNumber = 1,
     kChampTypeFieldNumber = 3,
   };
@@ -556,6 +554,42 @@ class ChampionInfo final :
       ::Protocol::ChampionStat* champstat);
   ::Protocol::ChampionStat* unsafe_arena_release_champstat();
 
+  // .Protocol.AccountInfo accountInfo = 5;
+  bool has_accountinfo() const;
+  private:
+  bool _internal_has_accountinfo() const;
+  public:
+  void clear_accountinfo();
+  const ::Protocol::AccountInfo& accountinfo() const;
+  PROTOBUF_MUST_USE_RESULT ::Protocol::AccountInfo* release_accountinfo();
+  ::Protocol::AccountInfo* mutable_accountinfo();
+  void set_allocated_accountinfo(::Protocol::AccountInfo* accountinfo);
+  private:
+  const ::Protocol::AccountInfo& _internal_accountinfo() const;
+  ::Protocol::AccountInfo* _internal_mutable_accountinfo();
+  public:
+  void unsafe_arena_set_allocated_accountinfo(
+      ::Protocol::AccountInfo* accountinfo);
+  ::Protocol::AccountInfo* unsafe_arena_release_accountinfo();
+
+  // .Protocol.PosInfo champPosInfo = 6;
+  bool has_champposinfo() const;
+  private:
+  bool _internal_has_champposinfo() const;
+  public:
+  void clear_champposinfo();
+  const ::Protocol::PosInfo& champposinfo() const;
+  PROTOBUF_MUST_USE_RESULT ::Protocol::PosInfo* release_champposinfo();
+  ::Protocol::PosInfo* mutable_champposinfo();
+  void set_allocated_champposinfo(::Protocol::PosInfo* champposinfo);
+  private:
+  const ::Protocol::PosInfo& _internal_champposinfo() const;
+  ::Protocol::PosInfo* _internal_mutable_champposinfo();
+  public:
+  void unsafe_arena_set_allocated_champposinfo(
+      ::Protocol::PosInfo* champposinfo);
+  ::Protocol::PosInfo* unsafe_arena_release_champposinfo();
+
   // uint64 champSeq = 1;
   void clear_champseq();
   ::PROTOBUF_NAMESPACE_ID::uint64 champseq() const;
@@ -583,6 +617,8 @@ class ChampionInfo final :
   typedef void DestructorSkippable_;
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr champname_;
   ::Protocol::ChampionStat* champstat_;
+  ::Protocol::AccountInfo* accountinfo_;
+  ::Protocol::PosInfo* champposinfo_;
   ::PROTOBUF_NAMESPACE_ID::uint64 champseq_;
   ::PROTOBUF_NAMESPACE_ID::uint32 champtype_;
   mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
@@ -757,174 +793,6 @@ class PosInfo final :
   float y_;
   float z_;
   float yaw_;
-  mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
-  friend struct ::TableStruct_Struct_2eproto;
-};
-// -------------------------------------------------------------------
-
-class ChampionFieldInfo final :
-    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:Protocol.ChampionFieldInfo) */ {
- public:
-  inline ChampionFieldInfo() : ChampionFieldInfo(nullptr) {}
-  ~ChampionFieldInfo() override;
-  explicit constexpr ChampionFieldInfo(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
-
-  ChampionFieldInfo(const ChampionFieldInfo& from);
-  ChampionFieldInfo(ChampionFieldInfo&& from) noexcept
-    : ChampionFieldInfo() {
-    *this = ::std::move(from);
-  }
-
-  inline ChampionFieldInfo& operator=(const ChampionFieldInfo& from) {
-    CopyFrom(from);
-    return *this;
-  }
-  inline ChampionFieldInfo& operator=(ChampionFieldInfo&& from) noexcept {
-    if (this == &from) return *this;
-    if (GetOwningArena() == from.GetOwningArena()) {
-      InternalSwap(&from);
-    } else {
-      CopyFrom(from);
-    }
-    return *this;
-  }
-
-  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
-    return GetDescriptor();
-  }
-  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
-    return default_instance().GetMetadata().descriptor;
-  }
-  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
-    return default_instance().GetMetadata().reflection;
-  }
-  static const ChampionFieldInfo& default_instance() {
-    return *internal_default_instance();
-  }
-  static inline const ChampionFieldInfo* internal_default_instance() {
-    return reinterpret_cast<const ChampionFieldInfo*>(
-               &_ChampionFieldInfo_default_instance_);
-  }
-  static constexpr int kIndexInFileMessages =
-    4;
-
-  friend void swap(ChampionFieldInfo& a, ChampionFieldInfo& b) {
-    a.Swap(&b);
-  }
-  inline void Swap(ChampionFieldInfo* other) {
-    if (other == this) return;
-    if (GetOwningArena() == other->GetOwningArena()) {
-      InternalSwap(other);
-    } else {
-      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
-    }
-  }
-  void UnsafeArenaSwap(ChampionFieldInfo* other) {
-    if (other == this) return;
-    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
-    InternalSwap(other);
-  }
-
-  // implements Message ----------------------------------------------
-
-  inline ChampionFieldInfo* New() const final {
-    return new ChampionFieldInfo();
-  }
-
-  ChampionFieldInfo* New(::PROTOBUF_NAMESPACE_ID::Arena* arena) const final {
-    return CreateMaybeMessage<ChampionFieldInfo>(arena);
-  }
-  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
-  void CopyFrom(const ChampionFieldInfo& from);
-  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
-  void MergeFrom(const ChampionFieldInfo& from);
-  private:
-  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message*to, const ::PROTOBUF_NAMESPACE_ID::Message&from);
-  public:
-  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
-  bool IsInitialized() const final;
-
-  size_t ByteSizeLong() const final;
-  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
-  ::PROTOBUF_NAMESPACE_ID::uint8* _InternalSerialize(
-      ::PROTOBUF_NAMESPACE_ID::uint8* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
-  int GetCachedSize() const final { return _cached_size_.Get(); }
-
-  private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const final;
-  void InternalSwap(ChampionFieldInfo* other);
-  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
-  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
-    return "Protocol.ChampionFieldInfo";
-  }
-  protected:
-  explicit ChampionFieldInfo(::PROTOBUF_NAMESPACE_ID::Arena* arena,
-                       bool is_message_owned = false);
-  private:
-  static void ArenaDtor(void* object);
-  inline void RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena* arena);
-  public:
-
-  static const ClassData _class_data_;
-  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
-
-  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
-
-  // nested types ----------------------------------------------------
-
-  // accessors -------------------------------------------------------
-
-  enum : int {
-    kAccountInfoFieldNumber = 1,
-    kChampPosInfoFieldNumber = 2,
-  };
-  // .Protocol.AccountInfo accountInfo = 1;
-  bool has_accountinfo() const;
-  private:
-  bool _internal_has_accountinfo() const;
-  public:
-  void clear_accountinfo();
-  const ::Protocol::AccountInfo& accountinfo() const;
-  PROTOBUF_MUST_USE_RESULT ::Protocol::AccountInfo* release_accountinfo();
-  ::Protocol::AccountInfo* mutable_accountinfo();
-  void set_allocated_accountinfo(::Protocol::AccountInfo* accountinfo);
-  private:
-  const ::Protocol::AccountInfo& _internal_accountinfo() const;
-  ::Protocol::AccountInfo* _internal_mutable_accountinfo();
-  public:
-  void unsafe_arena_set_allocated_accountinfo(
-      ::Protocol::AccountInfo* accountinfo);
-  ::Protocol::AccountInfo* unsafe_arena_release_accountinfo();
-
-  // .Protocol.PosInfo champPosInfo = 2;
-  bool has_champposinfo() const;
-  private:
-  bool _internal_has_champposinfo() const;
-  public:
-  void clear_champposinfo();
-  const ::Protocol::PosInfo& champposinfo() const;
-  PROTOBUF_MUST_USE_RESULT ::Protocol::PosInfo* release_champposinfo();
-  ::Protocol::PosInfo* mutable_champposinfo();
-  void set_allocated_champposinfo(::Protocol::PosInfo* champposinfo);
-  private:
-  const ::Protocol::PosInfo& _internal_champposinfo() const;
-  ::Protocol::PosInfo* _internal_mutable_champposinfo();
-  public:
-  void unsafe_arena_set_allocated_champposinfo(
-      ::Protocol::PosInfo* champposinfo);
-  ::Protocol::PosInfo* unsafe_arena_release_champposinfo();
-
-  // @@protoc_insertion_point(class_scope:Protocol.ChampionFieldInfo)
- private:
-  class _Internal;
-
-  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
-  typedef void InternalArenaConstructable_;
-  typedef void DestructorSkippable_;
-  ::Protocol::AccountInfo* accountinfo_;
-  ::Protocol::PosInfo* champposinfo_;
   mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   friend struct ::TableStruct_Struct_2eproto;
 };
@@ -1243,6 +1111,186 @@ inline void ChampionInfo::set_allocated_champstat(::Protocol::ChampionStat* cham
   // @@protoc_insertion_point(field_set_allocated:Protocol.ChampionInfo.champStat)
 }
 
+// .Protocol.AccountInfo accountInfo = 5;
+inline bool ChampionInfo::_internal_has_accountinfo() const {
+  return this != internal_default_instance() && accountinfo_ != nullptr;
+}
+inline bool ChampionInfo::has_accountinfo() const {
+  return _internal_has_accountinfo();
+}
+inline void ChampionInfo::clear_accountinfo() {
+  if (GetArenaForAllocation() == nullptr && accountinfo_ != nullptr) {
+    delete accountinfo_;
+  }
+  accountinfo_ = nullptr;
+}
+inline const ::Protocol::AccountInfo& ChampionInfo::_internal_accountinfo() const {
+  const ::Protocol::AccountInfo* p = accountinfo_;
+  return p != nullptr ? *p : reinterpret_cast<const ::Protocol::AccountInfo&>(
+      ::Protocol::_AccountInfo_default_instance_);
+}
+inline const ::Protocol::AccountInfo& ChampionInfo::accountinfo() const {
+  // @@protoc_insertion_point(field_get:Protocol.ChampionInfo.accountInfo)
+  return _internal_accountinfo();
+}
+inline void ChampionInfo::unsafe_arena_set_allocated_accountinfo(
+    ::Protocol::AccountInfo* accountinfo) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(accountinfo_);
+  }
+  accountinfo_ = accountinfo;
+  if (accountinfo) {
+    
+  } else {
+    
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.ChampionInfo.accountInfo)
+}
+inline ::Protocol::AccountInfo* ChampionInfo::release_accountinfo() {
+  
+  ::Protocol::AccountInfo* temp = accountinfo_;
+  accountinfo_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::Protocol::AccountInfo* ChampionInfo::unsafe_arena_release_accountinfo() {
+  // @@protoc_insertion_point(field_release:Protocol.ChampionInfo.accountInfo)
+  
+  ::Protocol::AccountInfo* temp = accountinfo_;
+  accountinfo_ = nullptr;
+  return temp;
+}
+inline ::Protocol::AccountInfo* ChampionInfo::_internal_mutable_accountinfo() {
+  
+  if (accountinfo_ == nullptr) {
+    auto* p = CreateMaybeMessage<::Protocol::AccountInfo>(GetArenaForAllocation());
+    accountinfo_ = p;
+  }
+  return accountinfo_;
+}
+inline ::Protocol::AccountInfo* ChampionInfo::mutable_accountinfo() {
+  ::Protocol::AccountInfo* _msg = _internal_mutable_accountinfo();
+  // @@protoc_insertion_point(field_mutable:Protocol.ChampionInfo.accountInfo)
+  return _msg;
+}
+inline void ChampionInfo::set_allocated_accountinfo(::Protocol::AccountInfo* accountinfo) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete accountinfo_;
+  }
+  if (accountinfo) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper<::Protocol::AccountInfo>::GetOwningArena(accountinfo);
+    if (message_arena != submessage_arena) {
+      accountinfo = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, accountinfo, submessage_arena);
+    }
+    
+  } else {
+    
+  }
+  accountinfo_ = accountinfo;
+  // @@protoc_insertion_point(field_set_allocated:Protocol.ChampionInfo.accountInfo)
+}
+
+// .Protocol.PosInfo champPosInfo = 6;
+inline bool ChampionInfo::_internal_has_champposinfo() const {
+  return this != internal_default_instance() && champposinfo_ != nullptr;
+}
+inline bool ChampionInfo::has_champposinfo() const {
+  return _internal_has_champposinfo();
+}
+inline void ChampionInfo::clear_champposinfo() {
+  if (GetArenaForAllocation() == nullptr && champposinfo_ != nullptr) {
+    delete champposinfo_;
+  }
+  champposinfo_ = nullptr;
+}
+inline const ::Protocol::PosInfo& ChampionInfo::_internal_champposinfo() const {
+  const ::Protocol::PosInfo* p = champposinfo_;
+  return p != nullptr ? *p : reinterpret_cast<const ::Protocol::PosInfo&>(
+      ::Protocol::_PosInfo_default_instance_);
+}
+inline const ::Protocol::PosInfo& ChampionInfo::champposinfo() const {
+  // @@protoc_insertion_point(field_get:Protocol.ChampionInfo.champPosInfo)
+  return _internal_champposinfo();
+}
+inline void ChampionInfo::unsafe_arena_set_allocated_champposinfo(
+    ::Protocol::PosInfo* champposinfo) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(champposinfo_);
+  }
+  champposinfo_ = champposinfo;
+  if (champposinfo) {
+    
+  } else {
+    
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.ChampionInfo.champPosInfo)
+}
+inline ::Protocol::PosInfo* ChampionInfo::release_champposinfo() {
+  
+  ::Protocol::PosInfo* temp = champposinfo_;
+  champposinfo_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::Protocol::PosInfo* ChampionInfo::unsafe_arena_release_champposinfo() {
+  // @@protoc_insertion_point(field_release:Protocol.ChampionInfo.champPosInfo)
+  
+  ::Protocol::PosInfo* temp = champposinfo_;
+  champposinfo_ = nullptr;
+  return temp;
+}
+inline ::Protocol::PosInfo* ChampionInfo::_internal_mutable_champposinfo() {
+  
+  if (champposinfo_ == nullptr) {
+    auto* p = CreateMaybeMessage<::Protocol::PosInfo>(GetArenaForAllocation());
+    champposinfo_ = p;
+  }
+  return champposinfo_;
+}
+inline ::Protocol::PosInfo* ChampionInfo::mutable_champposinfo() {
+  ::Protocol::PosInfo* _msg = _internal_mutable_champposinfo();
+  // @@protoc_insertion_point(field_mutable:Protocol.ChampionInfo.champPosInfo)
+  return _msg;
+}
+inline void ChampionInfo::set_allocated_champposinfo(::Protocol::PosInfo* champposinfo) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete champposinfo_;
+  }
+  if (champposinfo) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper<::Protocol::PosInfo>::GetOwningArena(champposinfo);
+    if (message_arena != submessage_arena) {
+      champposinfo = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, champposinfo, submessage_arena);
+    }
+    
+  } else {
+    
+  }
+  champposinfo_ = champposinfo;
+  // @@protoc_insertion_point(field_set_allocated:Protocol.ChampionInfo.champPosInfo)
+}
+
 // -------------------------------------------------------------------
 
 // PosInfo
@@ -1327,195 +1375,9 @@ inline void PosInfo::set_yaw(float value) {
   // @@protoc_insertion_point(field_set:Protocol.PosInfo.yaw)
 }
 
-// -------------------------------------------------------------------
-
-// ChampionFieldInfo
-
-// .Protocol.AccountInfo accountInfo = 1;
-inline bool ChampionFieldInfo::_internal_has_accountinfo() const {
-  return this != internal_default_instance() && accountinfo_ != nullptr;
-}
-inline bool ChampionFieldInfo::has_accountinfo() const {
-  return _internal_has_accountinfo();
-}
-inline void ChampionFieldInfo::clear_accountinfo() {
-  if (GetArenaForAllocation() == nullptr && accountinfo_ != nullptr) {
-    delete accountinfo_;
-  }
-  accountinfo_ = nullptr;
-}
-inline const ::Protocol::AccountInfo& ChampionFieldInfo::_internal_accountinfo() const {
-  const ::Protocol::AccountInfo* p = accountinfo_;
-  return p != nullptr ? *p : reinterpret_cast<const ::Protocol::AccountInfo&>(
-      ::Protocol::_AccountInfo_default_instance_);
-}
-inline const ::Protocol::AccountInfo& ChampionFieldInfo::accountinfo() const {
-  // @@protoc_insertion_point(field_get:Protocol.ChampionFieldInfo.accountInfo)
-  return _internal_accountinfo();
-}
-inline void ChampionFieldInfo::unsafe_arena_set_allocated_accountinfo(
-    ::Protocol::AccountInfo* accountinfo) {
-  if (GetArenaForAllocation() == nullptr) {
-    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(accountinfo_);
-  }
-  accountinfo_ = accountinfo;
-  if (accountinfo) {
-    
-  } else {
-    
-  }
-  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.ChampionFieldInfo.accountInfo)
-}
-inline ::Protocol::AccountInfo* ChampionFieldInfo::release_accountinfo() {
-  
-  ::Protocol::AccountInfo* temp = accountinfo_;
-  accountinfo_ = nullptr;
-#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
-  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
-  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
-  if (GetArenaForAllocation() == nullptr) { delete old; }
-#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
-  if (GetArenaForAllocation() != nullptr) {
-    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
-  }
-#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
-  return temp;
-}
-inline ::Protocol::AccountInfo* ChampionFieldInfo::unsafe_arena_release_accountinfo() {
-  // @@protoc_insertion_point(field_release:Protocol.ChampionFieldInfo.accountInfo)
-  
-  ::Protocol::AccountInfo* temp = accountinfo_;
-  accountinfo_ = nullptr;
-  return temp;
-}
-inline ::Protocol::AccountInfo* ChampionFieldInfo::_internal_mutable_accountinfo() {
-  
-  if (accountinfo_ == nullptr) {
-    auto* p = CreateMaybeMessage<::Protocol::AccountInfo>(GetArenaForAllocation());
-    accountinfo_ = p;
-  }
-  return accountinfo_;
-}
-inline ::Protocol::AccountInfo* ChampionFieldInfo::mutable_accountinfo() {
-  ::Protocol::AccountInfo* _msg = _internal_mutable_accountinfo();
-  // @@protoc_insertion_point(field_mutable:Protocol.ChampionFieldInfo.accountInfo)
-  return _msg;
-}
-inline void ChampionFieldInfo::set_allocated_accountinfo(::Protocol::AccountInfo* accountinfo) {
-  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
-  if (message_arena == nullptr) {
-    delete accountinfo_;
-  }
-  if (accountinfo) {
-    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
-        ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper<::Protocol::AccountInfo>::GetOwningArena(accountinfo);
-    if (message_arena != submessage_arena) {
-      accountinfo = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
-          message_arena, accountinfo, submessage_arena);
-    }
-    
-  } else {
-    
-  }
-  accountinfo_ = accountinfo;
-  // @@protoc_insertion_point(field_set_allocated:Protocol.ChampionFieldInfo.accountInfo)
-}
-
-// .Protocol.PosInfo champPosInfo = 2;
-inline bool ChampionFieldInfo::_internal_has_champposinfo() const {
-  return this != internal_default_instance() && champposinfo_ != nullptr;
-}
-inline bool ChampionFieldInfo::has_champposinfo() const {
-  return _internal_has_champposinfo();
-}
-inline void ChampionFieldInfo::clear_champposinfo() {
-  if (GetArenaForAllocation() == nullptr && champposinfo_ != nullptr) {
-    delete champposinfo_;
-  }
-  champposinfo_ = nullptr;
-}
-inline const ::Protocol::PosInfo& ChampionFieldInfo::_internal_champposinfo() const {
-  const ::Protocol::PosInfo* p = champposinfo_;
-  return p != nullptr ? *p : reinterpret_cast<const ::Protocol::PosInfo&>(
-      ::Protocol::_PosInfo_default_instance_);
-}
-inline const ::Protocol::PosInfo& ChampionFieldInfo::champposinfo() const {
-  // @@protoc_insertion_point(field_get:Protocol.ChampionFieldInfo.champPosInfo)
-  return _internal_champposinfo();
-}
-inline void ChampionFieldInfo::unsafe_arena_set_allocated_champposinfo(
-    ::Protocol::PosInfo* champposinfo) {
-  if (GetArenaForAllocation() == nullptr) {
-    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(champposinfo_);
-  }
-  champposinfo_ = champposinfo;
-  if (champposinfo) {
-    
-  } else {
-    
-  }
-  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.ChampionFieldInfo.champPosInfo)
-}
-inline ::Protocol::PosInfo* ChampionFieldInfo::release_champposinfo() {
-  
-  ::Protocol::PosInfo* temp = champposinfo_;
-  champposinfo_ = nullptr;
-#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
-  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
-  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
-  if (GetArenaForAllocation() == nullptr) { delete old; }
-#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
-  if (GetArenaForAllocation() != nullptr) {
-    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
-  }
-#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
-  return temp;
-}
-inline ::Protocol::PosInfo* ChampionFieldInfo::unsafe_arena_release_champposinfo() {
-  // @@protoc_insertion_point(field_release:Protocol.ChampionFieldInfo.champPosInfo)
-  
-  ::Protocol::PosInfo* temp = champposinfo_;
-  champposinfo_ = nullptr;
-  return temp;
-}
-inline ::Protocol::PosInfo* ChampionFieldInfo::_internal_mutable_champposinfo() {
-  
-  if (champposinfo_ == nullptr) {
-    auto* p = CreateMaybeMessage<::Protocol::PosInfo>(GetArenaForAllocation());
-    champposinfo_ = p;
-  }
-  return champposinfo_;
-}
-inline ::Protocol::PosInfo* ChampionFieldInfo::mutable_champposinfo() {
-  ::Protocol::PosInfo* _msg = _internal_mutable_champposinfo();
-  // @@protoc_insertion_point(field_mutable:Protocol.ChampionFieldInfo.champPosInfo)
-  return _msg;
-}
-inline void ChampionFieldInfo::set_allocated_champposinfo(::Protocol::PosInfo* champposinfo) {
-  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
-  if (message_arena == nullptr) {
-    delete champposinfo_;
-  }
-  if (champposinfo) {
-    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
-        ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper<::Protocol::PosInfo>::GetOwningArena(champposinfo);
-    if (message_arena != submessage_arena) {
-      champposinfo = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
-          message_arena, champposinfo, submessage_arena);
-    }
-    
-  } else {
-    
-  }
-  champposinfo_ = champposinfo;
-  // @@protoc_insertion_point(field_set_allocated:Protocol.ChampionFieldInfo.champPosInfo)
-}
-
 #ifdef __GNUC__
   #pragma GCC diagnostic pop
 #endif  // __GNUC__
-// -------------------------------------------------------------------
-
 // -------------------------------------------------------------------
 
 // -------------------------------------------------------------------

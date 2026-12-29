@@ -17,9 +17,16 @@
      - string / datetime members have Set<Column> / Get<Column>
      - datetime to string : ToString(row.GetCreateDate(), L"%Y-%m-%d") (DBBind.h)
 -------------------------------------------------------------*/
-{%- for proc in procs if proc.row %}
+namespace SP
+{
+    {%- for proc in procs if proc.row %}
+    class {{proc.name}};
+    {%- endfor %}
+}
+{% for proc in procs if proc.row%}
 struct {{proc.row}}
 {
+    using SPType = SP::{{proc.name}};
 {%- for field in proc.fields %}
   {%- if field.type == 'nvarchar' %}
     // truncated to fit the buffer, always null terminated
@@ -63,7 +70,8 @@ struct {{proc.row}}
 };
 {% endfor %}
 
+
 namespace SP
 {
-	{{gen_procedures() | indent}}
+    {{gen_procedures() | indent}}
 };

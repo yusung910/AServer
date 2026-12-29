@@ -13,57 +13,60 @@ void Login::OnCSLoginReq(const PlayerSessionRef& pPlayerSession, Protocol::CSLog
     if (pPlayerSession == nullptr)
         return;
 
-    DBRow<SP::GetAccount> cRow;
-    cRow.SetAccountStr(StringUtils::ToUtf8(cPkt.accountstr()));
-    cRow.SetAccountPass(StringUtils::ToUtf8(cPkt.accountpass()));
+    FGetAccount cParam;
+    cParam.SetAccountStr(StringUtils::ToUtf8(cPkt.accountstr()));
+    cParam.SetAccountPass(StringUtils::ToUtf8(cPkt.accountpass()));
 
     uint64 ui64SessionID = pPlayerSession->GetSessionID();
 
     if (pPlayerSession->TryBeginLogin())
     {
-        if (RequestDB<SP::GetAccount>(DBType::Account, pPlayerSession, cRow, &Login::OnGetAccountResult, ui64SessionID) == false)
-            SendLoginAck(ui64SessionID, false, 0, nullptr);
+        if (RequestDB<FGetAccount>(DBType::Account, pPlayerSession, cParam, &Login::OnGetAccountResult) == false)
+            SendLoginAck(pPlayerSession, false, 0);
     }
 
 }
 
-void Login::OnGetAccountResult(bool bIsSuccess, DBRow<SP::GetAccount>& cRow, uint64 i64SessionID)
+void Login::OnGetAccountResult(bool bIsSuccess, const PlayerSessionRef& pSession, FGetAccount& cParam, FGetAccount* cRow)
 {
-    auto pPlayerSession = g_pSessionManager->Find(i64SessionID);
-    if (pPlayerSession == nullptr)
-        return;
-
     if (bIsSuccess == false)
     {
-        DBRow<SP::InsertAccount> cInsertRow;
-        cInsertRow.SetAccountStr(cRow.GetAccountStr());
-        cInsertRow.SetAccountPass(cRow.GetAccountPass());
-        if (RequestDB<SP::InsertAccount>(DBType::Account, pPlayerSession, std::move(cInsertRow), &Login::OnInsertAccountResult, i64SessionID) == false)
+        SendLoginAck(pSession, false, 0);
+        return;
+    }
+
+    if (cRow == nullptr)
+    {
+        FInsertAccount cInsertParam;
+        cInsertParam.SetAccountStr(cParam.GetAccountStr());
+        cInsertParam.SetAccountPass(cParam.GetAccountPass());
+        if (RequestDB<FInsertAccount>(DBType::Account, pSession, cInsertParam, &Login::OnInsertAccountResult) == false)
         {
-            SendLoginAck(i64SessionID, false, 0, nullptr);
+            SendLoginAck(pSession, false, 0);
         }
         return;
     }
 
-    SendLoginAck(i64SessionID, true, cRow.m_i64AccountSeq, cRow.GetAccountStr());
+    SendLoginAck(pSession, true, cRow->m_i64AccountSeq);
 }
 
-void Login::OnInsertAccountResult(bool bIsSuccess, DBRow<SP::InsertAccount>& cRow, uint64 i64SessionID)
+void Login::OnInsertAccountResult(bool bIsSuccess, const PlayerSessionRef& pSession, FInsertAccount& cParam, FInsertAccount* cRow)
 {
-    SendLoginAck(i64SessionID, bIsSuccess, cRow.m_i64Identity, cRow.GetAccountStr());
+    const bool bIsCreated = bIsSuccess && cRow != nullptr;
+    auto i64AccountSeq = ((bIsCreated) ? cRow->m_i64AccountSeq : 0);
+    SendLoginAck(pSession, bIsCreated, i64AccountSeq);
 }
 
-void Login::SendLoginAck(uint64 i64SessionID, bool bIsSuccess, int64 i64AccountSeq, const WCHAR* szAccountName)
+void Login::SendLoginAck(const PlayerSessionRef& pSession, bool bIsSuccess, uint64 i64AccountSeq)
 {
-    auto pcSession = g_pSessionManager->Find(i64SessionID);
-    if (pcSession == nullptr)
+    if (pSession == nullptr)
         return;
 
     if (bIsSuccess)
     {
         //로그인이 됐으면 생성된 캐릭터가 있으면 반환한다.
-        pcSession->CompleteLogin(i64AccountSeq);
-        g_pLobby->DoAsync([i64SessionID]() {g_pLobby->RequestChampionList(i64SessionID); });
+        pSession->CompleteLogin(i64AccountSeq);
+        g_pLobby->DoAsync([pSession]() {g_pLobby->RequestChampionList(pSession); });
         return;
     }
 
@@ -74,7 +77,7 @@ void Login::SendLoginAck(uint64 i64SessionID, bool bIsSuccess, int64 i64AccountS
     pcAccountInfo->set_accountseq(i64AccountSeq);
 
     auto pSendBuffer = ClientPacketHandler::MakeSendBuffer(cPkt);
-    g_pSessionManager->Send(i64SessionID, pSendBuffer);
-
-    pcSession->FailLogin();
+    pSession->Send(pSendBuffer);
+    
+    pSession->FailLogin();
 }

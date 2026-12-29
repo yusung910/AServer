@@ -5,12 +5,14 @@ class Lobby : public TaskQueue
 {
 public:
     Lobby();
-    void RequestChampionList(uint64 i64SessionID);
+    void RequestChampionList(const PlayerSessionRef& pSession);
     void RequestChampionCreate(uint64 i64SessionID, Protocol::CSCreateChampionReq cPkt);
+    void RequestEnterGame(const PlayerSessionRef& pPlayerSession, Protocol::CSEnterGameReq cPkt);
 
 private:
-    void SendChampionList(bool bIsSuccess, Vector<DBRow<SP::GetChampions>>& cRows, uint64 i64SessionID, uint64 i64AccountSeq);
-    void SendCreatedChampionInfo(bool bIsSuccess, DBRow<SP::InsertChampion>& cRows, uint64 i64SessionID);
+    void SendChampionList(bool bIsSuccess, const PlayerSessionRef& pSession, FGetChampionList& cParam, Vector<FGetChampionList>& cRows);
+    void SendCreatedChampionInfo(bool bIsSuccess, const PlayerSessionRef& pSession, FInsertChampion& cParam, FInsertChampion* cRow);
+    void OnGetChampInfo(bool bIsSuccess, const PlayerSessionRef& pSession, FGetChampionInfo& cParam, FGetChampionInfo* cRow);
 };
 
 extern LobbyRef g_pLobby;

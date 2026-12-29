@@ -58,7 +58,7 @@
                     );
 
                     -- 생성된 AccountSeq를 결과셋으로 반환 (C++: Out_Identity)
-                    SELECT SCOPE_IDENTITY();
+                    SELECT SCOPE_IDENTITY() as AccountSeq;
                     RETURN 0;
                 END TRY
                 BEGIN CATCH

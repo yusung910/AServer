@@ -1,6 +1,8 @@
 #pragma once
 #include <cstdint>
 #include <string>
+#include "Position.h"
+
 namespace Common
 {
     enum class ChampionType : std::uint8_t
@@ -26,6 +28,7 @@ namespace Common
         std::string strChampName; //utf-8
         ChampionType eChampType = ChampionType::None;
         ChampionStat cChampStat;
+        Position cPos;
     };
 
     constexpr bool IsValid(ChampionType type)

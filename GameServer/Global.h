@@ -6,5 +6,6 @@ enum class ESessionState :uint8
     Connected,
     LoggingIn,
     Authenticated,
+    EnteringGame,
     InGame
 };

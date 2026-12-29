@@ -107,28 +107,27 @@ message CSMoveReq
 {
 	uint64 champID = 1;
 	uint64 clientTick = 2;
-	ChampionFieldInfo champFieldInfo = 3;
+	ChampionInfo champInfo = 3;
 }
 
 message SCMoveNtf
 {
 	uint64 champID = 1;
 	uint64 clientTick = 2;
-	ChampionFieldInfo champFieldInfo = 3;
+	ChampionInfo champInfo = 3;
 }
 
 message SCSpawnNtf
 {
 	uint64 champID = 1;
 	uint64 clientTick = 2;
-	ChampionFieldInfo champFieldInfo = 3;
+	ChampionInfo champInfo = 3;
 }
 
 message SCDespawnNtf
 {
 	uint64 champID = 1;
 	uint64 clientTick = 2;
-	ChampionFieldInfo champFieldInfo = 3;
 }
 
 message CSChatReq
@@ -141,6 +140,6 @@ message CSChatReq
 message SCChatAck
 {
 	string message = 1;
-	ChampionFieldInfo champInfo = 2;
+	ChampionInfo champInfo = 2;
 	uint64 clientTick = 3;
 }

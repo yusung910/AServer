@@ -24,13 +24,21 @@ public:
 
 public:
     bool TryBeginLogin();
-    void CompleteLogin(uint64 i64Seq);
+    void CompleteLogin(uint64 i64AccountSeq);
     void FailLogin();
 
     ESessionState GetState() { return m_eState.load(); }
     uint64 GetAccountSeq() { return m_i64AccountSeq.load(); }
 
+    bool IsLogin();
+
+public:
+    bool TryBeginEnterGame();
+    void CompleteEnterGame(uint64 i64ChampSeq);
+    void FailEntergame();
+
 private:
     Atomic<ESessionState> m_eState = ESessionState::Connected;
     Atomic<uint64> m_i64AccountSeq = 0;
+    Atomic<uint64> m_i64ChampSeq = 0;
 };

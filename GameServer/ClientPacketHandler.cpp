@@ -39,8 +39,16 @@ bool Handle_CSLoginReq(PacketSessionRef& pSession, Protocol::CSLoginReq& cPkt)
 
 bool Handle_CSEnterGameReq(PacketSessionRef& pSession, Protocol::CSEnterGameReq& cPkt)
 {
+    if (pSession == nullptr)
+        return false;
+
+    auto pcPlayerSession = g_pSessionManager->Find(pSession->GetSessionID());
+    if (pcPlayerSession == nullptr)
+        return false;
     // TODO
-    g_pZone->DoAsync([pSession, cPkt] {g_pZone->OnEnterGame(pSession->GetSessionID(), cPkt); });
+    g_pLobby->DoAsync([pcPlayerSession, cPkt] {
+        g_pLobby->RequestEnterGame(pcPlayerSession, cPkt);
+    });
     return true;
 }
 

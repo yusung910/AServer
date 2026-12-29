@@ -608,6 +608,7 @@ void DBSynchronizer::CompareColumns(DBModel::TableRef pDBTable, DBModel::ColumnR
 
 	DBModel::Column cNewColumn = *pDBColumn;
 	cNewColumn.m_strDefault = L"";
+    cNewColumn.m_bIdentity = false;
 	cNewColumn.m_eType = pXmlColumn->m_eType;
 	cNewColumn.m_iMaxLength = pXmlColumn->m_iMaxLength;
 	cNewColumn.m_strTypeText = pXmlColumn->m_strTypeText;

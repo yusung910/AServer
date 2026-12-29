@@ -9,10 +9,10 @@ public:
     void OnCSLoginReq(const PlayerSessionRef& pPlayerSession, Protocol::CSLoginReq cPkt);
 
 private:
-    void OnGetAccountResult(bool bIsSuccess, DBRow<SP::GetAccount>& cRow, uint64 i64SessionID);
-    void OnInsertAccountResult(bool bIsSuccess, DBRow<SP::InsertAccount>& cRow, uint64 i64SessionID);
+    void OnGetAccountResult(bool bIsSuccess, const PlayerSessionRef& pSession, FGetAccount& cParam, FGetAccount* cRow);
+    void OnInsertAccountResult(bool bIsSuccess, const PlayerSessionRef& pSession, FInsertAccount& cParam, FInsertAccount* cRow);
 
-    void SendLoginAck(uint64 i64SessionID, bool bIsSuccess, int64 i64AccountSeq, const WCHAR* szAccountID);
+    void SendLoginAck(const PlayerSessionRef& pSession, bool bIsSuccess, uint64 i64AccountSeq);
     
 private:
 

@@ -2,6 +2,9 @@
 #include "Task.h"
 #include "LockQueue.h"
 #include "TaskTimer.h"
+#include "DBConnection.h"
+
+class DBConnection;
 
 class TaskQueue : public std::enable_shared_from_this<TaskQueue>
 {
@@ -32,13 +35,18 @@ public:
         g_pTaskTimer->Reserve(i64TickAfter, shared_from_this(), pTask);
     };
 
-    template<typename SPType, typename OwnerType, typename... FnArgs, typename... CallArgs>
-    bool RequestDB(DBType eType, const SessionRef& pSession, DBRow<SPType> cRow,
-        void (OwnerType::* fnCallback)(bool, DBRow<SPType>&, uint64, FnArgs...), CallArgs&&... args);
+    template<typename RowType, typename OwnerType, typename SessionType>
+    bool RequestDB(DBType eType, const std::shared_ptr<SessionType>& pSession, RowType cParam,
+        void (OwnerType::* fnCallback)(bool, const std::shared_ptr<SessionType>&, RowType&, RowType*));
 
-    template<typename SPType, typename OwnerType, typename... FnArgs, typename... CallArgs>
-    bool RequestDB(DBType eType, const SessionRef& pSession, DBRow<SPType> cParam,
-        void (OwnerType::* fnCallback)(bool, Vector<DBRow<SPType>>&, uint64, FnArgs...), CallArgs&&... args);
+    template<typename RowType, typename OwnerType, typename SessionType>
+    bool RequestDB(DBType eType, const std::shared_ptr<SessionType>& pSession, RowType cParam,
+        void (OwnerType::* fnCallback)(bool, const std::shared_ptr<SessionType>&, RowType&, Vector<RowType>&));
+
+    template<typename RowType, typename FnOnRow>
+    static bool ExecuteDBRows(DBConnection& cConn, const RowType& cParam, FnOnRow&& fnOnRow);
+
+
 public:
     void Push(TaskRef pcTask, bool bIsPushOnly = false);
     void Execute();
