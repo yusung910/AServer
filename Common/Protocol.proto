@@ -105,28 +105,28 @@ message SCEnterGameAck
 
 message CSMoveReq
 {
-	uint64 champID = 1;
+	uint64 champSeq = 1;
 	uint64 clientTick = 2;
 	ChampionInfo champInfo = 3;
 }
 
 message SCMoveNtf
 {
-	uint64 champID = 1;
+	uint64 champSeq = 1;
 	uint64 clientTick = 2;
 	ChampionInfo champInfo = 3;
 }
 
 message SCSpawnNtf
 {
-	uint64 champID = 1;
+	uint64 champSeq = 1;
 	uint64 clientTick = 2;
 	ChampionInfo champInfo = 3;
 }
 
 message SCDespawnNtf
 {
-	uint64 champID = 1;
+	uint64 champSeq = 1;
 	uint64 clientTick = 2;
 }
 

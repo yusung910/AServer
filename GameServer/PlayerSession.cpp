@@ -1,25 +1,26 @@
 #include "pch.h"
 #include "PlayerSession.h"
+#include "SessionData.h"
+
 #include "PlayerSessionManager.h"
 #include "ClientPacketHandler.h"
 #include "Lobby.h"
 #include "Login.h"
+#include "Zone.h"
 
 void PlayerSession::OnConnected()
 {
-    g_pSessionManager->Add(std::static_pointer_cast<PlayerSession>(shared_from_this()));
+    PushAccept();
 }
+
 void PlayerSession::OnDisconnected()
 {
-    g_pSessionManager->Remove(std::static_pointer_cast<PlayerSession>(shared_from_this()));
+    PushClose();
 }
 
 void PlayerSession::OnRecvPacket(BYTE* pBuffer, int32 iLen)
 {
-    PacketSessionRef pSession = GetPacketSessionRef();
-    PacketHeader* pcHeader = reinterpret_cast<PacketHeader*>(pBuffer);
-
-    ClientPacketHandler::HandlePacket(pSession, pBuffer, iLen);
+    PushPacket(pBuffer, iLen);
 }
 
 void PlayerSession::OnSend(int32 iLen)
@@ -64,4 +65,30 @@ void PlayerSession::CompleteEnterGame(uint64 i64ChampSeq)
 void PlayerSession::FailEntergame()
 {
     m_eState.store(ESessionState::Authenticated);
+}
+
+void PlayerSession::PushAccept()
+{
+    SessionDataRef pData = MakeShared<SessionData>();
+    pData->eType = ESessionData::Accept;
+    pData->pSession = std::static_pointer_cast<PlayerSession>(shared_from_this());
+    g_pSessionDataQueue->Push(pData);
+}
+
+void PlayerSession::PushPacket(BYTE * pBuffer, int32 iLen)
+{
+    SessionDataRef pData = MakeShared<SessionData>();
+    pData->eType = ESessionData::Packet;
+    pData->pSession = std::static_pointer_cast<PlayerSession>(shared_from_this());
+    pData->vecPacket.assign(pBuffer, pBuffer + iLen);
+    g_pSessionDataQueue->Push(pData);
+}
+
+
+void PlayerSession::PushClose()
+{
+    SessionDataRef pData = MakeShared<SessionData>();
+    pData->eType = ESessionData::Close;
+    pData->pSession = std::static_pointer_cast<PlayerSession>(shared_from_this());
+    g_pSessionDataQueue->Push(pData);
 }

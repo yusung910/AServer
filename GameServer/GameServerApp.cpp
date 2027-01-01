@@ -18,9 +18,11 @@
 #include "Lobby.h"
 #include "Zone.h"
 
+std::shared_ptr<SessionDataQueue> g_pSessionDataQueue = nullptr;
 enum
 {
-    WORKER_TICK = 64
+    WORKER_TICK = 64,
+    LOGIC_TICK = 20
 };
 
 
@@ -56,6 +58,7 @@ void GameServerApp::Shutdown()
     // ④ 로직 워커 종료
     s_bServerRunning.store(false);
     g_pThreadManager->Join();
+    Process(); // 남은 로직 처리
 
     // ⑤ 순환 참조 끊기
     m_pGameService->ReleaseService();
@@ -65,6 +68,7 @@ void GameServerApp::Shutdown()
     g_pLogin = nullptr;
     g_pSessionManager = nullptr;
     g_pZone = nullptr;
+    g_pSessionDataQueue = nullptr;
 }
 
 void GameServerApp::InitConsole()
@@ -102,6 +106,7 @@ void GameServerApp::InitDB()
 void GameServerApp::InitContents()
 {
     ClientPacketHandler::Init();
+    g_pSessionDataQueue = MakeShared<SessionDataQueue>();
     g_pLogin = MakeShared<Login>();
     g_pLobby = MakeShared<Lobby>();
     g_pZone = MakeShared<Zone>();
@@ -122,10 +127,15 @@ void GameServerApp::StartNetwork()
 
 void GameServerApp::LaunchWorkers()
 {
+    s_bServerRunning.store(true);
+
+    g_pThreadManager->Launch([this]() {
+        LogicLoop();
+    });
+
     const uint32 iWorkerCount = ThreadManager::GetCoreCount();
     for (uint32 i = 0; i < iWorkerCount; i++)
     {
-        s_bServerRunning.store(true);   // 스레드 띄우기 전에
         g_pThreadManager->Launch([this]() {
             WorkerLoop();
         });
@@ -157,14 +167,69 @@ void GameServerApp::StartInputThread()
 void GameServerApp::WorkerLoop()
 {
     while (s_bServerRunning)
-    {
-        l_i64EndTickCount = ::GetTickCount64() + WORKER_TICK;
         m_pGameService->GetIOCPCore()->Dispatch(10);
+}
 
-        ThreadManager::DistributeReservedTasks();
-
-        ThreadManager::DoGlobalTaskQueue();
+void GameServerApp::LogicLoop()
+{
+    while (s_bServerRunning)
+    {
+        const uint64 i64StartTick = ::GetTickCount64();
+        Process();
+        const uint64 i64Elapsed = ::GetTickCount64() - i64StartTick;
+        if (i64Elapsed < LOGIC_TICK)
+            std::this_thread::sleep_for(std::chrono::milliseconds(LOGIC_TICK - i64Elapsed));
     }
+}
+
+void GameServerApp::Process()
+{
+    l_i64EndTickCount = ::GetTickCount64() + WORKER_TICK;
+    ThreadManager::DistributeReservedTasks();   // 타이머
+    ThreadManager::DoGlobalTaskQueue();         // DB 결과
+    ProcessSession();                           // 세션 데이터 처리
+}
+
+void GameServerApp::ProcessSession()
+{
+    Vector<SessionDataRef> vecDatas;
+    g_pSessionDataQueue->PopAll(OUT vecDatas);
+
+    for (const SessionDataRef& pData : vecDatas)
+    {
+        switch (pData->eType)
+        {
+        case ESessionData::Accept: ProcessAccept(pData->pSession); break;
+        case ESessionData::Packet: ProcessPacket(pData); break;
+        case ESessionData::Close:  ProcessClose(pData->pSession); break;
+        }
+    }
+}
+
+void GameServerApp::ProcessAccept(const PlayerSessionRef& pSession)
+{
+    if (pSession->IsConnected() == false)
+        return;
+
+    g_pSessionManager->Add(pSession);
+}
+
+void GameServerApp::ProcessPacket(const SessionDataRef& pData)
+{
+    if (pData->pSession->IsConnected() == false)
+        return;
+
+    PacketSessionRef pSession = pData->pSession;
+    ClientPacketHandler::HandlePacket(pSession, pData->vecPacket.data(), static_cast<int32>(pData->vecPacket.size()));
+}
+
+void GameServerApp::ProcessClose(const PlayerSessionRef& pSession)
+{
+    const uint64 i64SessionID = pSession->GetSessionID();
+    g_pZone->DoAsync([i64SessionID]() {
+        g_pZone->Leave(i64SessionID);
+    });
+    g_pSessionManager->Remove(pSession);
 }
 
 void GameServerApp::MonitorLoop()

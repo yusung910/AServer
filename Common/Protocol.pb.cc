@@ -146,7 +146,7 @@ PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT SCEnterGameAckDefaultTypeIntern
 constexpr CSMoveReq::CSMoveReq(
   ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized)
   : champinfo_(nullptr)
-  , champid_(uint64_t{0u})
+  , champseq_(uint64_t{0u})
   , clienttick_(uint64_t{0u}){}
 struct CSMoveReqDefaultTypeInternal {
   constexpr CSMoveReqDefaultTypeInternal()
@@ -160,7 +160,7 @@ PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT CSMoveReqDefaultTypeInternal _C
 constexpr SCMoveNtf::SCMoveNtf(
   ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized)
   : champinfo_(nullptr)
-  , champid_(uint64_t{0u})
+  , champseq_(uint64_t{0u})
   , clienttick_(uint64_t{0u}){}
 struct SCMoveNtfDefaultTypeInternal {
   constexpr SCMoveNtfDefaultTypeInternal()
@@ -174,7 +174,7 @@ PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT SCMoveNtfDefaultTypeInternal _S
 constexpr SCSpawnNtf::SCSpawnNtf(
   ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized)
   : champinfo_(nullptr)
-  , champid_(uint64_t{0u})
+  , champseq_(uint64_t{0u})
   , clienttick_(uint64_t{0u}){}
 struct SCSpawnNtfDefaultTypeInternal {
   constexpr SCSpawnNtfDefaultTypeInternal()
@@ -187,7 +187,7 @@ struct SCSpawnNtfDefaultTypeInternal {
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT SCSpawnNtfDefaultTypeInternal _SCSpawnNtf_default_instance_;
 constexpr SCDespawnNtf::SCDespawnNtf(
   ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized)
-  : champid_(uint64_t{0u})
+  : champseq_(uint64_t{0u})
   , clienttick_(uint64_t{0u}){}
 struct SCDespawnNtfDefaultTypeInternal {
   constexpr SCDespawnNtfDefaultTypeInternal()
@@ -303,7 +303,7 @@ const ::PROTOBUF_NAMESPACE_ID::uint32 TableStruct_Protocol_2eproto::offsets[] PR
   ~0u,  // no _extensions_
   ~0u,  // no _oneof_case_
   ~0u,  // no _weak_field_map_
-  PROTOBUF_FIELD_OFFSET(::Protocol::CSMoveReq, champid_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::CSMoveReq, champseq_),
   PROTOBUF_FIELD_OFFSET(::Protocol::CSMoveReq, clienttick_),
   PROTOBUF_FIELD_OFFSET(::Protocol::CSMoveReq, champinfo_),
   ~0u,  // no _has_bits_
@@ -311,7 +311,7 @@ const ::PROTOBUF_NAMESPACE_ID::uint32 TableStruct_Protocol_2eproto::offsets[] PR
   ~0u,  // no _extensions_
   ~0u,  // no _oneof_case_
   ~0u,  // no _weak_field_map_
-  PROTOBUF_FIELD_OFFSET(::Protocol::SCMoveNtf, champid_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::SCMoveNtf, champseq_),
   PROTOBUF_FIELD_OFFSET(::Protocol::SCMoveNtf, clienttick_),
   PROTOBUF_FIELD_OFFSET(::Protocol::SCMoveNtf, champinfo_),
   ~0u,  // no _has_bits_
@@ -319,7 +319,7 @@ const ::PROTOBUF_NAMESPACE_ID::uint32 TableStruct_Protocol_2eproto::offsets[] PR
   ~0u,  // no _extensions_
   ~0u,  // no _oneof_case_
   ~0u,  // no _weak_field_map_
-  PROTOBUF_FIELD_OFFSET(::Protocol::SCSpawnNtf, champid_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::SCSpawnNtf, champseq_),
   PROTOBUF_FIELD_OFFSET(::Protocol::SCSpawnNtf, clienttick_),
   PROTOBUF_FIELD_OFFSET(::Protocol::SCSpawnNtf, champinfo_),
   ~0u,  // no _has_bits_
@@ -327,7 +327,7 @@ const ::PROTOBUF_NAMESPACE_ID::uint32 TableStruct_Protocol_2eproto::offsets[] PR
   ~0u,  // no _extensions_
   ~0u,  // no _oneof_case_
   ~0u,  // no _weak_field_map_
-  PROTOBUF_FIELD_OFFSET(::Protocol::SCDespawnNtf, champid_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::SCDespawnNtf, champseq_),
   PROTOBUF_FIELD_OFFSET(::Protocol::SCDespawnNtf, clienttick_),
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::Protocol::CSChatReq, _internal_metadata_),
@@ -401,19 +401,20 @@ const char descriptor_table_protodef_Protocol_2eproto[] PROTOBUF_SECTION_VARIABL
   "rotocol.ChampionInfo\"\"\n\016CSEnterGameReq\022\020"
   "\n\010champSeq\030\001 \001(\004\"N\n\016SCEnterGameAck\022\021\n\tis"
   "Success\030\001 \001(\010\022)\n\tchampInfo\030\002 \001(\0132\026.Proto"
-  "col.ChampionInfo\"[\n\tCSMoveReq\022\017\n\007champID"
-  "\030\001 \001(\004\022\022\n\nclientTick\030\002 \001(\004\022)\n\tchampInfo\030"
-  "\003 \001(\0132\026.Protocol.ChampionInfo\"[\n\tSCMoveN"
-  "tf\022\017\n\007champID\030\001 \001(\004\022\022\n\nclientTick\030\002 \001(\004\022"
-  ")\n\tchampInfo\030\003 \001(\0132\026.Protocol.ChampionIn"
-  "fo\"\\\n\nSCSpawnNtf\022\017\n\007champID\030\001 \001(\004\022\022\n\ncli"
-  "entTick\030\002 \001(\004\022)\n\tchampInfo\030\003 \001(\0132\026.Proto"
-  "col.ChampionInfo\"3\n\014SCDespawnNtf\022\017\n\007cham"
-  "pID\030\001 \001(\004\022\022\n\nclientTick\030\002 \001(\004\"D\n\tCSChatR"
-  "eq\022\022\n\nAccountSeq\030\001 \001(\004\022\017\n\007message\030\002 \001(\t\022"
-  "\022\n\nclientTick\030\003 \001(\004\"[\n\tSCChatAck\022\017\n\007mess"
-  "age\030\001 \001(\t\022)\n\tchampInfo\030\002 \001(\0132\026.Protocol."
-  "ChampionInfo\022\022\n\nclientTick\030\003 \001(\004b\006proto3"
+  "col.ChampionInfo\"\\\n\tCSMoveReq\022\020\n\010champSe"
+  "q\030\001 \001(\004\022\022\n\nclientTick\030\002 \001(\004\022)\n\tchampInfo"
+  "\030\003 \001(\0132\026.Protocol.ChampionInfo\"\\\n\tSCMove"
+  "Ntf\022\020\n\010champSeq\030\001 \001(\004\022\022\n\nclientTick\030\002 \001("
+  "\004\022)\n\tchampInfo\030\003 \001(\0132\026.Protocol.Champion"
+  "Info\"]\n\nSCSpawnNtf\022\020\n\010champSeq\030\001 \001(\004\022\022\n\n"
+  "clientTick\030\002 \001(\004\022)\n\tchampInfo\030\003 \001(\0132\026.Pr"
+  "otocol.ChampionInfo\"4\n\014SCDespawnNtf\022\020\n\010c"
+  "hampSeq\030\001 \001(\004\022\022\n\nclientTick\030\002 \001(\004\"D\n\tCSC"
+  "hatReq\022\022\n\nAccountSeq\030\001 \001(\004\022\017\n\007message\030\002 "
+  "\001(\t\022\022\n\nclientTick\030\003 \001(\004\"[\n\tSCChatAck\022\017\n\007"
+  "message\030\001 \001(\t\022)\n\tchampInfo\030\002 \001(\0132\026.Proto"
+  "col.ChampionInfo\022\022\n\nclientTick\030\003 \001(\004b\006pr"
+  "oto3"
   ;
 static const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable*const descriptor_table_Protocol_2eproto_deps[2] = {
   &::descriptor_table_Enum_2eproto,
@@ -421,7 +422,7 @@ static const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable*const descriptor
 };
 static ::PROTOBUF_NAMESPACE_ID::internal::once_flag descriptor_table_Protocol_2eproto_once;
 const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable descriptor_table_Protocol_2eproto = {
-  false, false, 1160, descriptor_table_protodef_Protocol_2eproto, "Protocol.proto", 
+  false, false, 1164, descriptor_table_protodef_Protocol_2eproto, "Protocol.proto", 
   &descriptor_table_Protocol_2eproto_once, descriptor_table_Protocol_2eproto_deps, 2, 16,
   schemas, file_default_instances, TableStruct_Protocol_2eproto::offsets,
   file_level_metadata_Protocol_2eproto, file_level_enum_descriptors_Protocol_2eproto, file_level_service_descriptors_Protocol_2eproto,
@@ -2625,9 +2626,9 @@ CSMoveReq::CSMoveReq(const CSMoveReq& from)
   } else {
     champinfo_ = nullptr;
   }
-  ::memcpy(&champid_, &from.champid_,
+  ::memcpy(&champseq_, &from.champseq_,
     static_cast<size_t>(reinterpret_cast<char*>(&clienttick_) -
-    reinterpret_cast<char*>(&champid_)) + sizeof(clienttick_));
+    reinterpret_cast<char*>(&champseq_)) + sizeof(clienttick_));
   // @@protoc_insertion_point(copy_constructor:Protocol.CSMoveReq)
 }
 
@@ -2670,9 +2671,9 @@ void CSMoveReq::Clear() {
     delete champinfo_;
   }
   champinfo_ = nullptr;
-  ::memset(&champid_, 0, static_cast<size_t>(
+  ::memset(&champseq_, 0, static_cast<size_t>(
       reinterpret_cast<char*>(&clienttick_) -
-      reinterpret_cast<char*>(&champid_)) + sizeof(clienttick_));
+      reinterpret_cast<char*>(&champseq_)) + sizeof(clienttick_));
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
 
@@ -2682,10 +2683,10 @@ const char* CSMoveReq::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::
     ::PROTOBUF_NAMESPACE_ID::uint32 tag;
     ptr = ::PROTOBUF_NAMESPACE_ID::internal::ReadTag(ptr, &tag);
     switch (tag >> 3) {
-      // uint64 champID = 1;
+      // uint64 champSeq = 1;
       case 1:
         if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 8)) {
-          champid_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          champseq_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
           CHK_(ptr);
         } else goto handle_unusual;
         continue;
@@ -2732,10 +2733,10 @@ failure:
   ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
   (void) cached_has_bits;
 
-  // uint64 champID = 1;
-  if (this->_internal_champid() != 0) {
+  // uint64 champSeq = 1;
+  if (this->_internal_champseq() != 0) {
     target = stream->EnsureSpace(target);
-    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteUInt64ToArray(1, this->_internal_champid(), target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteUInt64ToArray(1, this->_internal_champseq(), target);
   }
 
   // uint64 clientTick = 2;
@@ -2775,11 +2776,11 @@ size_t CSMoveReq::ByteSizeLong() const {
         *champinfo_);
   }
 
-  // uint64 champID = 1;
-  if (this->_internal_champid() != 0) {
+  // uint64 champSeq = 1;
+  if (this->_internal_champseq() != 0) {
     total_size += 1 +
       ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::UInt64Size(
-        this->_internal_champid());
+        this->_internal_champseq());
   }
 
   // uint64 clientTick = 2;
@@ -2820,8 +2821,8 @@ void CSMoveReq::MergeFrom(const CSMoveReq& from) {
   if (from._internal_has_champinfo()) {
     _internal_mutable_champinfo()->::Protocol::ChampionInfo::MergeFrom(from._internal_champinfo());
   }
-  if (from._internal_champid() != 0) {
-    _internal_set_champid(from._internal_champid());
+  if (from._internal_champseq() != 0) {
+    _internal_set_champseq(from._internal_champseq());
   }
   if (from._internal_clienttick() != 0) {
     _internal_set_clienttick(from._internal_clienttick());
@@ -2891,9 +2892,9 @@ SCMoveNtf::SCMoveNtf(const SCMoveNtf& from)
   } else {
     champinfo_ = nullptr;
   }
-  ::memcpy(&champid_, &from.champid_,
+  ::memcpy(&champseq_, &from.champseq_,
     static_cast<size_t>(reinterpret_cast<char*>(&clienttick_) -
-    reinterpret_cast<char*>(&champid_)) + sizeof(clienttick_));
+    reinterpret_cast<char*>(&champseq_)) + sizeof(clienttick_));
   // @@protoc_insertion_point(copy_constructor:Protocol.SCMoveNtf)
 }
 
@@ -2936,9 +2937,9 @@ void SCMoveNtf::Clear() {
     delete champinfo_;
   }
   champinfo_ = nullptr;
-  ::memset(&champid_, 0, static_cast<size_t>(
+  ::memset(&champseq_, 0, static_cast<size_t>(
       reinterpret_cast<char*>(&clienttick_) -
-      reinterpret_cast<char*>(&champid_)) + sizeof(clienttick_));
+      reinterpret_cast<char*>(&champseq_)) + sizeof(clienttick_));
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
 
@@ -2948,10 +2949,10 @@ const char* SCMoveNtf::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::
     ::PROTOBUF_NAMESPACE_ID::uint32 tag;
     ptr = ::PROTOBUF_NAMESPACE_ID::internal::ReadTag(ptr, &tag);
     switch (tag >> 3) {
-      // uint64 champID = 1;
+      // uint64 champSeq = 1;
       case 1:
         if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 8)) {
-          champid_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          champseq_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
           CHK_(ptr);
         } else goto handle_unusual;
         continue;
@@ -2998,10 +2999,10 @@ failure:
   ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
   (void) cached_has_bits;
 
-  // uint64 champID = 1;
-  if (this->_internal_champid() != 0) {
+  // uint64 champSeq = 1;
+  if (this->_internal_champseq() != 0) {
     target = stream->EnsureSpace(target);
-    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteUInt64ToArray(1, this->_internal_champid(), target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteUInt64ToArray(1, this->_internal_champseq(), target);
   }
 
   // uint64 clientTick = 2;
@@ -3041,11 +3042,11 @@ size_t SCMoveNtf::ByteSizeLong() const {
         *champinfo_);
   }
 
-  // uint64 champID = 1;
-  if (this->_internal_champid() != 0) {
+  // uint64 champSeq = 1;
+  if (this->_internal_champseq() != 0) {
     total_size += 1 +
       ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::UInt64Size(
-        this->_internal_champid());
+        this->_internal_champseq());
   }
 
   // uint64 clientTick = 2;
@@ -3086,8 +3087,8 @@ void SCMoveNtf::MergeFrom(const SCMoveNtf& from) {
   if (from._internal_has_champinfo()) {
     _internal_mutable_champinfo()->::Protocol::ChampionInfo::MergeFrom(from._internal_champinfo());
   }
-  if (from._internal_champid() != 0) {
-    _internal_set_champid(from._internal_champid());
+  if (from._internal_champseq() != 0) {
+    _internal_set_champseq(from._internal_champseq());
   }
   if (from._internal_clienttick() != 0) {
     _internal_set_clienttick(from._internal_clienttick());
@@ -3157,9 +3158,9 @@ SCSpawnNtf::SCSpawnNtf(const SCSpawnNtf& from)
   } else {
     champinfo_ = nullptr;
   }
-  ::memcpy(&champid_, &from.champid_,
+  ::memcpy(&champseq_, &from.champseq_,
     static_cast<size_t>(reinterpret_cast<char*>(&clienttick_) -
-    reinterpret_cast<char*>(&champid_)) + sizeof(clienttick_));
+    reinterpret_cast<char*>(&champseq_)) + sizeof(clienttick_));
   // @@protoc_insertion_point(copy_constructor:Protocol.SCSpawnNtf)
 }
 
@@ -3202,9 +3203,9 @@ void SCSpawnNtf::Clear() {
     delete champinfo_;
   }
   champinfo_ = nullptr;
-  ::memset(&champid_, 0, static_cast<size_t>(
+  ::memset(&champseq_, 0, static_cast<size_t>(
       reinterpret_cast<char*>(&clienttick_) -
-      reinterpret_cast<char*>(&champid_)) + sizeof(clienttick_));
+      reinterpret_cast<char*>(&champseq_)) + sizeof(clienttick_));
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
 
@@ -3214,10 +3215,10 @@ const char* SCSpawnNtf::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID:
     ::PROTOBUF_NAMESPACE_ID::uint32 tag;
     ptr = ::PROTOBUF_NAMESPACE_ID::internal::ReadTag(ptr, &tag);
     switch (tag >> 3) {
-      // uint64 champID = 1;
+      // uint64 champSeq = 1;
       case 1:
         if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 8)) {
-          champid_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          champseq_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
           CHK_(ptr);
         } else goto handle_unusual;
         continue;
@@ -3264,10 +3265,10 @@ failure:
   ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
   (void) cached_has_bits;
 
-  // uint64 champID = 1;
-  if (this->_internal_champid() != 0) {
+  // uint64 champSeq = 1;
+  if (this->_internal_champseq() != 0) {
     target = stream->EnsureSpace(target);
-    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteUInt64ToArray(1, this->_internal_champid(), target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteUInt64ToArray(1, this->_internal_champseq(), target);
   }
 
   // uint64 clientTick = 2;
@@ -3307,11 +3308,11 @@ size_t SCSpawnNtf::ByteSizeLong() const {
         *champinfo_);
   }
 
-  // uint64 champID = 1;
-  if (this->_internal_champid() != 0) {
+  // uint64 champSeq = 1;
+  if (this->_internal_champseq() != 0) {
     total_size += 1 +
       ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::UInt64Size(
-        this->_internal_champid());
+        this->_internal_champseq());
   }
 
   // uint64 clientTick = 2;
@@ -3352,8 +3353,8 @@ void SCSpawnNtf::MergeFrom(const SCSpawnNtf& from) {
   if (from._internal_has_champinfo()) {
     _internal_mutable_champinfo()->::Protocol::ChampionInfo::MergeFrom(from._internal_champinfo());
   }
-  if (from._internal_champid() != 0) {
-    _internal_set_champid(from._internal_champid());
+  if (from._internal_champseq() != 0) {
+    _internal_set_champseq(from._internal_champseq());
   }
   if (from._internal_clienttick() != 0) {
     _internal_set_clienttick(from._internal_clienttick());
@@ -3407,17 +3408,17 @@ SCDespawnNtf::SCDespawnNtf(::PROTOBUF_NAMESPACE_ID::Arena* arena,
 SCDespawnNtf::SCDespawnNtf(const SCDespawnNtf& from)
   : ::PROTOBUF_NAMESPACE_ID::Message() {
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
-  ::memcpy(&champid_, &from.champid_,
+  ::memcpy(&champseq_, &from.champseq_,
     static_cast<size_t>(reinterpret_cast<char*>(&clienttick_) -
-    reinterpret_cast<char*>(&champid_)) + sizeof(clienttick_));
+    reinterpret_cast<char*>(&champseq_)) + sizeof(clienttick_));
   // @@protoc_insertion_point(copy_constructor:Protocol.SCDespawnNtf)
 }
 
 inline void SCDespawnNtf::SharedCtor() {
 ::memset(reinterpret_cast<char*>(this) + static_cast<size_t>(
-    reinterpret_cast<char*>(&champid_) - reinterpret_cast<char*>(this)),
+    reinterpret_cast<char*>(&champseq_) - reinterpret_cast<char*>(this)),
     0, static_cast<size_t>(reinterpret_cast<char*>(&clienttick_) -
-    reinterpret_cast<char*>(&champid_)) + sizeof(clienttick_));
+    reinterpret_cast<char*>(&champseq_)) + sizeof(clienttick_));
 }
 
 SCDespawnNtf::~SCDespawnNtf() {
@@ -3447,9 +3448,9 @@ void SCDespawnNtf::Clear() {
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
 
-  ::memset(&champid_, 0, static_cast<size_t>(
+  ::memset(&champseq_, 0, static_cast<size_t>(
       reinterpret_cast<char*>(&clienttick_) -
-      reinterpret_cast<char*>(&champid_)) + sizeof(clienttick_));
+      reinterpret_cast<char*>(&champseq_)) + sizeof(clienttick_));
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
 
@@ -3459,10 +3460,10 @@ const char* SCDespawnNtf::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_I
     ::PROTOBUF_NAMESPACE_ID::uint32 tag;
     ptr = ::PROTOBUF_NAMESPACE_ID::internal::ReadTag(ptr, &tag);
     switch (tag >> 3) {
-      // uint64 champID = 1;
+      // uint64 champSeq = 1;
       case 1:
         if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 8)) {
-          champid_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          champseq_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
           CHK_(ptr);
         } else goto handle_unusual;
         continue;
@@ -3502,10 +3503,10 @@ failure:
   ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
   (void) cached_has_bits;
 
-  // uint64 champID = 1;
-  if (this->_internal_champid() != 0) {
+  // uint64 champSeq = 1;
+  if (this->_internal_champseq() != 0) {
     target = stream->EnsureSpace(target);
-    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteUInt64ToArray(1, this->_internal_champid(), target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteUInt64ToArray(1, this->_internal_champseq(), target);
   }
 
   // uint64 clientTick = 2;
@@ -3530,11 +3531,11 @@ size_t SCDespawnNtf::ByteSizeLong() const {
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
 
-  // uint64 champID = 1;
-  if (this->_internal_champid() != 0) {
+  // uint64 champSeq = 1;
+  if (this->_internal_champseq() != 0) {
     total_size += 1 +
       ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::UInt64Size(
-        this->_internal_champid());
+        this->_internal_champseq());
   }
 
   // uint64 clientTick = 2;
@@ -3572,8 +3573,8 @@ void SCDespawnNtf::MergeFrom(const SCDespawnNtf& from) {
   ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
   (void) cached_has_bits;
 
-  if (from._internal_champid() != 0) {
-    _internal_set_champid(from._internal_champid());
+  if (from._internal_champseq() != 0) {
+    _internal_set_champseq(from._internal_champseq());
   }
   if (from._internal_clienttick() != 0) {
     _internal_set_clienttick(from._internal_clienttick());
@@ -3598,9 +3599,9 @@ void SCDespawnNtf::InternalSwap(SCDespawnNtf* other) {
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
       PROTOBUF_FIELD_OFFSET(SCDespawnNtf, clienttick_)
       + sizeof(SCDespawnNtf::clienttick_)
-      - PROTOBUF_FIELD_OFFSET(SCDespawnNtf, champid_)>(
-          reinterpret_cast<char*>(&champid_),
-          reinterpret_cast<char*>(&other->champid_));
+      - PROTOBUF_FIELD_OFFSET(SCDespawnNtf, champseq_)>(
+          reinterpret_cast<char*>(&champseq_),
+          reinterpret_cast<char*>(&other->champseq_));
 }
 
 ::PROTOBUF_NAMESPACE_ID::Metadata SCDespawnNtf::GetMetadata() const {

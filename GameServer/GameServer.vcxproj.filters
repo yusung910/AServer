@@ -13,35 +13,38 @@
     <Filter Include="2_PacketHandler">
       <UniqueIdentifier>{1271c4a1-1e46-49ea-8ed6-0909e3fada9b}</UniqueIdentifier>
     </Filter>
-    <Filter Include="3_Entity">
+    <Filter Include="3_Session">
+      <UniqueIdentifier>{4fd3425e-ed5a-4903-a3ca-8e7a16474ef6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="4_Entity">
       <UniqueIdentifier>{ac9273dc-5a24-4e00-a833-6882d2532813}</UniqueIdentifier>
     </Filter>
-    <Filter Include="3_Entity\0_PC">
+    <Filter Include="4_Entity\0_PC">
       <UniqueIdentifier>{e884331b-d6fa-4460-b3f4-0d422d04164f}</UniqueIdentifier>
     </Filter>
-    <Filter Include="4_Contents">
+    <Filter Include="5_Contents">
       <UniqueIdentifier>{03799611-58fd-458d-885a-54ea1d3a2ba8}</UniqueIdentifier>
     </Filter>
-    <Filter Include="4_Contents\0_PreGame">
+    <Filter Include="5_Contents\0_PreGame">
       <UniqueIdentifier>{6c9b0cfa-d81e-4be7-bd06-f7926982add7}</UniqueIdentifier>
     </Filter>
-    <Filter Include="5_DB">
-      <UniqueIdentifier>{cc5f2213-7ef6-4cd8-9491-89a952526df7}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="6_ServerConfig">
-      <UniqueIdentifier>{e8c2eb26-f2c4-4307-a96b-3c7dc60d8e3c}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="4_Contents\1_Chat">
+    <Filter Include="5_Contents\1_Chat">
       <UniqueIdentifier>{0e54c5d2-195e-4072-acd0-615332aae2e7}</UniqueIdentifier>
     </Filter>
-    <Filter Include="4_Contents\2_InGame">
+    <Filter Include="5_Contents\2_InGame">
       <UniqueIdentifier>{9ac36179-b8e8-48d1-b323-5f5509bb0e06}</UniqueIdentifier>
     </Filter>
-    <Filter Include="5_DB\Config">
+    <Filter Include="6_DB">
+      <UniqueIdentifier>{cc5f2213-7ef6-4cd8-9491-89a952526df7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="6_DB\Config">
       <UniqueIdentifier>{8db95c0f-7cac-4f8f-87f9-011dba04fae8}</UniqueIdentifier>
     </Filter>
-    <Filter Include="5_DB\Schema">
+    <Filter Include="6_DB\Schema">
       <UniqueIdentifier>{9a44d095-5518-4087-9aa8-02c82681c767}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="7_ServerConfig">
+      <UniqueIdentifier>{e8c2eb26-f2c4-4307-a96b-3c7dc60d8e3c}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -54,29 +57,29 @@
     <ClCompile Include="ClientPacketHandler.cpp">
       <Filter>2_PacketHandler</Filter>
     </ClCompile>
-    <ClCompile Include="PlayerSession.cpp">
-      <Filter>2_PacketHandler</Filter>
-    </ClCompile>
-    <ClCompile Include="PlayerSessionManager.cpp">
-      <Filter>2_PacketHandler</Filter>
-    </ClCompile>
     <ClCompile Include="PC.cpp">
-      <Filter>3_Entity\0_PC</Filter>
+      <Filter>4_Entity\0_PC</Filter>
     </ClCompile>
     <ClCompile Include="Lobby.cpp">
-      <Filter>4_Contents\0_PreGame</Filter>
+      <Filter>5_Contents\0_PreGame</Filter>
     </ClCompile>
     <ClCompile Include="Login.cpp">
-      <Filter>4_Contents\0_PreGame</Filter>
+      <Filter>5_Contents\0_PreGame</Filter>
     </ClCompile>
     <ClCompile Include="Chat.cpp">
-      <Filter>4_Contents\1_Chat</Filter>
+      <Filter>5_Contents\1_Chat</Filter>
     </ClCompile>
     <ClCompile Include="GameServerApp.cpp">
       <Filter>0_Main</Filter>
     </ClCompile>
     <ClCompile Include="Zone.cpp">
-      <Filter>4_Contents\2_InGame</Filter>
+      <Filter>5_Contents\2_InGame</Filter>
+    </ClCompile>
+    <ClCompile Include="PlayerSession.cpp">
+      <Filter>3_Session</Filter>
+    </ClCompile>
+    <ClCompile Include="PlayerSessionManager.cpp">
+      <Filter>3_Session</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -86,46 +89,49 @@
     <ClInclude Include="ClientPacketHandler.h">
       <Filter>2_PacketHandler</Filter>
     </ClInclude>
-    <ClInclude Include="PlayerSession.h">
-      <Filter>2_PacketHandler</Filter>
-    </ClInclude>
-    <ClInclude Include="PlayerSessionManager.h">
-      <Filter>2_PacketHandler</Filter>
-    </ClInclude>
     <ClInclude Include="PC.h">
-      <Filter>3_Entity\0_PC</Filter>
+      <Filter>4_Entity\0_PC</Filter>
     </ClInclude>
     <ClInclude Include="GenProcedures.h">
-      <Filter>5_DB</Filter>
+      <Filter>6_DB</Filter>
     </ClInclude>
     <ClInclude Include="Lobby.h">
-      <Filter>4_Contents\0_PreGame</Filter>
+      <Filter>5_Contents\0_PreGame</Filter>
     </ClInclude>
     <ClInclude Include="Login.h">
-      <Filter>4_Contents\0_PreGame</Filter>
+      <Filter>5_Contents\0_PreGame</Filter>
     </ClInclude>
     <ClInclude Include="Global.h">
       <Filter>1_Private</Filter>
     </ClInclude>
     <ClInclude Include="Chat.h">
-      <Filter>4_Contents\1_Chat</Filter>
+      <Filter>5_Contents\1_Chat</Filter>
     </ClInclude>
     <ClInclude Include="GameServerApp.h">
       <Filter>0_Main</Filter>
     </ClInclude>
     <ClInclude Include="Zone.h">
-      <Filter>4_Contents\2_InGame</Filter>
+      <Filter>5_Contents\2_InGame</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayerSession.h">
+      <Filter>3_Session</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayerSessionManager.h">
+      <Filter>3_Session</Filter>
+    </ClInclude>
+    <ClInclude Include="SessionData.h">
+      <Filter>3_Session</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Xml Include="Config\DBConfig.xml">
-      <Filter>5_DB\Config</Filter>
+      <Filter>6_DB\Config</Filter>
     </Xml>
     <Xml Include="DBSchema\Game.xml">
-      <Filter>5_DB\Schema</Filter>
+      <Filter>6_DB\Schema</Filter>
     </Xml>
     <Xml Include="DBSchema\Account.xml">
-      <Filter>5_DB\Schema</Filter>
+      <Filter>6_DB\Schema</Filter>
     </Xml>
   </ItemGroup>
 </Project>

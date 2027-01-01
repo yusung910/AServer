@@ -1759,7 +1759,7 @@ class CSMoveReq final :
 
   enum : int {
     kChampInfoFieldNumber = 3,
-    kChampIDFieldNumber = 1,
+    kChampSeqFieldNumber = 1,
     kClientTickFieldNumber = 2,
   };
   // .Protocol.ChampionInfo champInfo = 3;
@@ -1780,13 +1780,13 @@ class CSMoveReq final :
       ::Protocol::ChampionInfo* champinfo);
   ::Protocol::ChampionInfo* unsafe_arena_release_champinfo();
 
-  // uint64 champID = 1;
-  void clear_champid();
-  ::PROTOBUF_NAMESPACE_ID::uint64 champid() const;
-  void set_champid(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  // uint64 champSeq = 1;
+  void clear_champseq();
+  ::PROTOBUF_NAMESPACE_ID::uint64 champseq() const;
+  void set_champseq(::PROTOBUF_NAMESPACE_ID::uint64 value);
   private:
-  ::PROTOBUF_NAMESPACE_ID::uint64 _internal_champid() const;
-  void _internal_set_champid(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  ::PROTOBUF_NAMESPACE_ID::uint64 _internal_champseq() const;
+  void _internal_set_champseq(::PROTOBUF_NAMESPACE_ID::uint64 value);
   public:
 
   // uint64 clientTick = 2;
@@ -1806,7 +1806,7 @@ class CSMoveReq final :
   typedef void InternalArenaConstructable_;
   typedef void DestructorSkippable_;
   ::Protocol::ChampionInfo* champinfo_;
-  ::PROTOBUF_NAMESPACE_ID::uint64 champid_;
+  ::PROTOBUF_NAMESPACE_ID::uint64 champseq_;
   ::PROTOBUF_NAMESPACE_ID::uint64 clienttick_;
   mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   friend struct ::TableStruct_Protocol_2eproto;
@@ -1929,7 +1929,7 @@ class SCMoveNtf final :
 
   enum : int {
     kChampInfoFieldNumber = 3,
-    kChampIDFieldNumber = 1,
+    kChampSeqFieldNumber = 1,
     kClientTickFieldNumber = 2,
   };
   // .Protocol.ChampionInfo champInfo = 3;
@@ -1950,13 +1950,13 @@ class SCMoveNtf final :
       ::Protocol::ChampionInfo* champinfo);
   ::Protocol::ChampionInfo* unsafe_arena_release_champinfo();
 
-  // uint64 champID = 1;
-  void clear_champid();
-  ::PROTOBUF_NAMESPACE_ID::uint64 champid() const;
-  void set_champid(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  // uint64 champSeq = 1;
+  void clear_champseq();
+  ::PROTOBUF_NAMESPACE_ID::uint64 champseq() const;
+  void set_champseq(::PROTOBUF_NAMESPACE_ID::uint64 value);
   private:
-  ::PROTOBUF_NAMESPACE_ID::uint64 _internal_champid() const;
-  void _internal_set_champid(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  ::PROTOBUF_NAMESPACE_ID::uint64 _internal_champseq() const;
+  void _internal_set_champseq(::PROTOBUF_NAMESPACE_ID::uint64 value);
   public:
 
   // uint64 clientTick = 2;
@@ -1976,7 +1976,7 @@ class SCMoveNtf final :
   typedef void InternalArenaConstructable_;
   typedef void DestructorSkippable_;
   ::Protocol::ChampionInfo* champinfo_;
-  ::PROTOBUF_NAMESPACE_ID::uint64 champid_;
+  ::PROTOBUF_NAMESPACE_ID::uint64 champseq_;
   ::PROTOBUF_NAMESPACE_ID::uint64 clienttick_;
   mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   friend struct ::TableStruct_Protocol_2eproto;
@@ -2099,7 +2099,7 @@ class SCSpawnNtf final :
 
   enum : int {
     kChampInfoFieldNumber = 3,
-    kChampIDFieldNumber = 1,
+    kChampSeqFieldNumber = 1,
     kClientTickFieldNumber = 2,
   };
   // .Protocol.ChampionInfo champInfo = 3;
@@ -2120,13 +2120,13 @@ class SCSpawnNtf final :
       ::Protocol::ChampionInfo* champinfo);
   ::Protocol::ChampionInfo* unsafe_arena_release_champinfo();
 
-  // uint64 champID = 1;
-  void clear_champid();
-  ::PROTOBUF_NAMESPACE_ID::uint64 champid() const;
-  void set_champid(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  // uint64 champSeq = 1;
+  void clear_champseq();
+  ::PROTOBUF_NAMESPACE_ID::uint64 champseq() const;
+  void set_champseq(::PROTOBUF_NAMESPACE_ID::uint64 value);
   private:
-  ::PROTOBUF_NAMESPACE_ID::uint64 _internal_champid() const;
-  void _internal_set_champid(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  ::PROTOBUF_NAMESPACE_ID::uint64 _internal_champseq() const;
+  void _internal_set_champseq(::PROTOBUF_NAMESPACE_ID::uint64 value);
   public:
 
   // uint64 clientTick = 2;
@@ -2146,7 +2146,7 @@ class SCSpawnNtf final :
   typedef void InternalArenaConstructable_;
   typedef void DestructorSkippable_;
   ::Protocol::ChampionInfo* champinfo_;
-  ::PROTOBUF_NAMESPACE_ID::uint64 champid_;
+  ::PROTOBUF_NAMESPACE_ID::uint64 champseq_;
   ::PROTOBUF_NAMESPACE_ID::uint64 clienttick_;
   mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   friend struct ::TableStruct_Protocol_2eproto;
@@ -2268,16 +2268,16 @@ class SCDespawnNtf final :
   // accessors -------------------------------------------------------
 
   enum : int {
-    kChampIDFieldNumber = 1,
+    kChampSeqFieldNumber = 1,
     kClientTickFieldNumber = 2,
   };
-  // uint64 champID = 1;
-  void clear_champid();
-  ::PROTOBUF_NAMESPACE_ID::uint64 champid() const;
-  void set_champid(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  // uint64 champSeq = 1;
+  void clear_champseq();
+  ::PROTOBUF_NAMESPACE_ID::uint64 champseq() const;
+  void set_champseq(::PROTOBUF_NAMESPACE_ID::uint64 value);
   private:
-  ::PROTOBUF_NAMESPACE_ID::uint64 _internal_champid() const;
-  void _internal_set_champid(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  ::PROTOBUF_NAMESPACE_ID::uint64 _internal_champseq() const;
+  void _internal_set_champseq(::PROTOBUF_NAMESPACE_ID::uint64 value);
   public:
 
   // uint64 clientTick = 2;
@@ -2296,7 +2296,7 @@ class SCDespawnNtf final :
   template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
   typedef void InternalArenaConstructable_;
   typedef void DestructorSkippable_;
-  ::PROTOBUF_NAMESPACE_ID::uint64 champid_;
+  ::PROTOBUF_NAMESPACE_ID::uint64 champseq_;
   ::PROTOBUF_NAMESPACE_ID::uint64 clienttick_;
   mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   friend struct ::TableStruct_Protocol_2eproto;
@@ -3372,24 +3372,24 @@ inline void SCEnterGameAck::set_allocated_champinfo(::Protocol::ChampionInfo* ch
 
 // CSMoveReq
 
-// uint64 champID = 1;
-inline void CSMoveReq::clear_champid() {
-  champid_ = uint64_t{0u};
+// uint64 champSeq = 1;
+inline void CSMoveReq::clear_champseq() {
+  champseq_ = uint64_t{0u};
 }
-inline ::PROTOBUF_NAMESPACE_ID::uint64 CSMoveReq::_internal_champid() const {
-  return champid_;
+inline ::PROTOBUF_NAMESPACE_ID::uint64 CSMoveReq::_internal_champseq() const {
+  return champseq_;
 }
-inline ::PROTOBUF_NAMESPACE_ID::uint64 CSMoveReq::champid() const {
-  // @@protoc_insertion_point(field_get:Protocol.CSMoveReq.champID)
-  return _internal_champid();
+inline ::PROTOBUF_NAMESPACE_ID::uint64 CSMoveReq::champseq() const {
+  // @@protoc_insertion_point(field_get:Protocol.CSMoveReq.champSeq)
+  return _internal_champseq();
 }
-inline void CSMoveReq::_internal_set_champid(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+inline void CSMoveReq::_internal_set_champseq(::PROTOBUF_NAMESPACE_ID::uint64 value) {
   
-  champid_ = value;
+  champseq_ = value;
 }
-inline void CSMoveReq::set_champid(::PROTOBUF_NAMESPACE_ID::uint64 value) {
-  _internal_set_champid(value);
-  // @@protoc_insertion_point(field_set:Protocol.CSMoveReq.champID)
+inline void CSMoveReq::set_champseq(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+  _internal_set_champseq(value);
+  // @@protoc_insertion_point(field_set:Protocol.CSMoveReq.champSeq)
 }
 
 // uint64 clientTick = 2;
@@ -3502,24 +3502,24 @@ inline void CSMoveReq::set_allocated_champinfo(::Protocol::ChampionInfo* champin
 
 // SCMoveNtf
 
-// uint64 champID = 1;
-inline void SCMoveNtf::clear_champid() {
-  champid_ = uint64_t{0u};
+// uint64 champSeq = 1;
+inline void SCMoveNtf::clear_champseq() {
+  champseq_ = uint64_t{0u};
 }
-inline ::PROTOBUF_NAMESPACE_ID::uint64 SCMoveNtf::_internal_champid() const {
-  return champid_;
+inline ::PROTOBUF_NAMESPACE_ID::uint64 SCMoveNtf::_internal_champseq() const {
+  return champseq_;
 }
-inline ::PROTOBUF_NAMESPACE_ID::uint64 SCMoveNtf::champid() const {
-  // @@protoc_insertion_point(field_get:Protocol.SCMoveNtf.champID)
-  return _internal_champid();
+inline ::PROTOBUF_NAMESPACE_ID::uint64 SCMoveNtf::champseq() const {
+  // @@protoc_insertion_point(field_get:Protocol.SCMoveNtf.champSeq)
+  return _internal_champseq();
 }
-inline void SCMoveNtf::_internal_set_champid(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+inline void SCMoveNtf::_internal_set_champseq(::PROTOBUF_NAMESPACE_ID::uint64 value) {
   
-  champid_ = value;
+  champseq_ = value;
 }
-inline void SCMoveNtf::set_champid(::PROTOBUF_NAMESPACE_ID::uint64 value) {
-  _internal_set_champid(value);
-  // @@protoc_insertion_point(field_set:Protocol.SCMoveNtf.champID)
+inline void SCMoveNtf::set_champseq(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+  _internal_set_champseq(value);
+  // @@protoc_insertion_point(field_set:Protocol.SCMoveNtf.champSeq)
 }
 
 // uint64 clientTick = 2;
@@ -3632,24 +3632,24 @@ inline void SCMoveNtf::set_allocated_champinfo(::Protocol::ChampionInfo* champin
 
 // SCSpawnNtf
 
-// uint64 champID = 1;
-inline void SCSpawnNtf::clear_champid() {
-  champid_ = uint64_t{0u};
+// uint64 champSeq = 1;
+inline void SCSpawnNtf::clear_champseq() {
+  champseq_ = uint64_t{0u};
 }
-inline ::PROTOBUF_NAMESPACE_ID::uint64 SCSpawnNtf::_internal_champid() const {
-  return champid_;
+inline ::PROTOBUF_NAMESPACE_ID::uint64 SCSpawnNtf::_internal_champseq() const {
+  return champseq_;
 }
-inline ::PROTOBUF_NAMESPACE_ID::uint64 SCSpawnNtf::champid() const {
-  // @@protoc_insertion_point(field_get:Protocol.SCSpawnNtf.champID)
-  return _internal_champid();
+inline ::PROTOBUF_NAMESPACE_ID::uint64 SCSpawnNtf::champseq() const {
+  // @@protoc_insertion_point(field_get:Protocol.SCSpawnNtf.champSeq)
+  return _internal_champseq();
 }
-inline void SCSpawnNtf::_internal_set_champid(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+inline void SCSpawnNtf::_internal_set_champseq(::PROTOBUF_NAMESPACE_ID::uint64 value) {
   
-  champid_ = value;
+  champseq_ = value;
 }
-inline void SCSpawnNtf::set_champid(::PROTOBUF_NAMESPACE_ID::uint64 value) {
-  _internal_set_champid(value);
-  // @@protoc_insertion_point(field_set:Protocol.SCSpawnNtf.champID)
+inline void SCSpawnNtf::set_champseq(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+  _internal_set_champseq(value);
+  // @@protoc_insertion_point(field_set:Protocol.SCSpawnNtf.champSeq)
 }
 
 // uint64 clientTick = 2;
@@ -3762,24 +3762,24 @@ inline void SCSpawnNtf::set_allocated_champinfo(::Protocol::ChampionInfo* champi
 
 // SCDespawnNtf
 
-// uint64 champID = 1;
-inline void SCDespawnNtf::clear_champid() {
-  champid_ = uint64_t{0u};
+// uint64 champSeq = 1;
+inline void SCDespawnNtf::clear_champseq() {
+  champseq_ = uint64_t{0u};
 }
-inline ::PROTOBUF_NAMESPACE_ID::uint64 SCDespawnNtf::_internal_champid() const {
-  return champid_;
+inline ::PROTOBUF_NAMESPACE_ID::uint64 SCDespawnNtf::_internal_champseq() const {
+  return champseq_;
 }
-inline ::PROTOBUF_NAMESPACE_ID::uint64 SCDespawnNtf::champid() const {
-  // @@protoc_insertion_point(field_get:Protocol.SCDespawnNtf.champID)
-  return _internal_champid();
+inline ::PROTOBUF_NAMESPACE_ID::uint64 SCDespawnNtf::champseq() const {
+  // @@protoc_insertion_point(field_get:Protocol.SCDespawnNtf.champSeq)
+  return _internal_champseq();
 }
-inline void SCDespawnNtf::_internal_set_champid(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+inline void SCDespawnNtf::_internal_set_champseq(::PROTOBUF_NAMESPACE_ID::uint64 value) {
   
-  champid_ = value;
+  champseq_ = value;
 }
-inline void SCDespawnNtf::set_champid(::PROTOBUF_NAMESPACE_ID::uint64 value) {
-  _internal_set_champid(value);
-  // @@protoc_insertion_point(field_set:Protocol.SCDespawnNtf.champID)
+inline void SCDespawnNtf::set_champseq(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+  _internal_set_champseq(value);
+  // @@protoc_insertion_point(field_set:Protocol.SCDespawnNtf.champSeq)
 }
 
 // uint64 clientTick = 2;

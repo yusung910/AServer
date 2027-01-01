@@ -1,5 +1,6 @@
 #pragma once
 #include "CorePCH.h"
+#include "SessionData.h"
 
 class GameServerApp
 {
@@ -19,6 +20,14 @@ private:
     void LaunchWorkers();    // 코어 수만큼 WorkerLoop 실행
     void StartInputThread(); // exit / crash 명령 처리
     void WorkerLoop();       // 지금의 DoWorkerTask
+    void LogicLoop();
+
+    void Process();
+    void ProcessSession();
+    void ProcessAccept(const PlayerSessionRef& pSession);
+    void ProcessPacket(const SessionDataRef& pData);
+    void ProcessClose(const PlayerSessionRef& pSession);
+
     void MonitorLoop();      // ProcessMonitor + CSVWriter
 
     static BOOL WINAPI ConsoleCtrlHandler(DWORD dwType);

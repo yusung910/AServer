@@ -18,35 +18,23 @@ void Zone::OnEnterGame(PCRef pcChampion)
         return;
 
     m_mapPlayers.emplace(pPlayerSession->GetSessionID(), pcChampion);
-    Protocol::SCEnterGameAck cAck;
-    Common::ChampionData cChampData = pcChampion->m_cChampData;
 
-    cAck.set_issuccess(true);
+    pPlayerSession->CompleteEnterGame(pcChampion->m_cChampData.i64ChampSeq);
 
-    auto champInfo = cAck.mutable_champinfo();
-    champInfo->set_champseq(cChampData.i64ChampSeq);
-    champInfo->set_champname(cChampData.strChampName);
-    champInfo->set_champtype(static_cast<int32>(pcChampion->m_cChampData.eChampType));
-
-    auto champStat = champInfo->mutable_champstat();
-    champStat->set_strength(cChampData.cChampStat.iStrength);
-    champStat->set_dexterity(cChampData.cChampStat.iDexterity);
-    champStat->set_intelligence(cChampData.cChampStat.iIntelligence);
-    champStat->set_vitality(cChampData.cChampStat.iVitality);
-
-    auto champPos = champInfo->mutable_champposinfo();
-    champPos->set_x(cChampData.cPos.x);
-    champPos->set_y(cChampData.cPos.y);
-    champPos->set_z(cChampData.cPos.z);
-    champPos->set_yaw(cChampData.cPos.yaw);
-
-    pPlayerSession->Send(ClientPacketHandler::MakeSendBuffer(cAck));
-
-    pPlayerSession->CompleteEnterGame(cChampData.i64ChampSeq);
+    SendEnterGameAck(pcChampion);
 }
 
-void Zone::Leave(PCRef pcChampion)
+void Zone::Leave(uint64 i64SessionID)
 {
+    auto pcPC = FindPCBySessionID(i64SessionID);
+    if (pcPC == nullptr)
+        return;
+
+    Protocol::SCDespawnNtf cNtf;
+    cNtf.set_champseq(pcPC->m_cChampData.i64ChampSeq);
+
+    m_mapPlayers.erase(i64SessionID);
+    Broadcast(ClientPacketHandler::MakeSendBuffer(cNtf));
 }
 
 void Zone::Move(PCRef pcChampion)
@@ -56,6 +44,43 @@ void Zone::Move(PCRef pcChampion)
 void Zone::Broadcast(SendBufferRef pcSendBuffer)
 {
 
+}
+
+void Zone::FillChampionInfo(const Common::ChampionData& cData, Protocol::ChampionInfo* pcInfo)
+{
+    pcInfo->set_champseq(cData.i64ChampSeq);
+    pcInfo->set_champname(cData.strChampName);
+    pcInfo->set_champtype(static_cast<int32>(cData.eChampType));
+
+    auto champStat = pcInfo->mutable_champstat();
+    champStat->set_strength(cData.cChampStat.iStrength);
+    champStat->set_dexterity(cData.cChampStat.iDexterity);
+    champStat->set_intelligence(cData.cChampStat.iIntelligence);
+    champStat->set_vitality(cData.cChampStat.iVitality);
+
+    auto champPos = pcInfo->mutable_champposinfo();
+    champPos->set_x(cData.cPos.x);
+    champPos->set_y(cData.cPos.y);
+    champPos->set_z(cData.cPos.z);
+    champPos->set_yaw(cData.cPos.yaw);
+}
+
+void Zone::SendEnterGameAck(const PCRef & pcChamp)
+{
+    Protocol::SCEnterGameAck cAck;
+    cAck.set_issuccess(true);
+    FillChampionInfo(pcChamp->m_cChampData, cAck.mutable_champinfo());
+
+    pcChamp->m_pSession->Send(ClientPacketHandler::MakeSendBuffer(cAck));
+
+}
+
+PCRef Zone::FindPCBySessionID(uint64 i64SessionID)
+{
+    auto pcIter = m_mapPlayers.find(i64SessionID);
+    if (pcIter == m_mapPlayers.end())
+        return nullptr;
+    return pcIter->second;
 }
 
 

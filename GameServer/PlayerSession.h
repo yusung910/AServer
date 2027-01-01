@@ -37,6 +37,12 @@ public:
     void CompleteEnterGame(uint64 i64ChampSeq);
     void FailEntergame();
 
+
+private:
+    void PushAccept();
+    void PushPacket(BYTE* pBuffer, int32 iLen);
+    void PushClose();
+
 private:
     Atomic<ESessionState> m_eState = ESessionState::Connected;
     Atomic<uint64> m_i64AccountSeq = 0;

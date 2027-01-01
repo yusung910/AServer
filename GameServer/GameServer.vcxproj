@@ -209,6 +209,7 @@
     <ClInclude Include="PlayerSessionManager.h" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="ClientPacketHandler.h" />
+    <ClInclude Include="SessionData.h" />
     <ClInclude Include="Zone.h" />
   </ItemGroup>
   <ItemGroup>
